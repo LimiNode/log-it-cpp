@@ -466,6 +466,14 @@ payloads through a callback. `LOGIT_WITH_PROMETHEUS` /
 backends. See the dedicated guides above for setup and platform/package
 limitations.
 
+For `MdbxLogger::read_recent_result(limit, period_ms, order)`, a positive
+limit selects the newest matching rows by timestamp and sequence before
+applying the requested display order. The reverse cursor decodes only those
+rows. A corrupt selected row fails the read without a partial result. Older
+rows outside the selection are not inspected. Use a zero limit to read and
+validate every row in the time window. Reads are synchronous and do not drain
+queued writes.
+
 - **Console stream routing and cleanup**:
 
 `ConsoleLogger::Config::routes` can route level ranges to `std::cout`,

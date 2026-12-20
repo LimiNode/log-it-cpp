@@ -259,7 +259,7 @@ jobs:
       - name: Build MDBX
         run: cmake --build build-mdbx --parallel 2
       - name: Test MDBX
-        run: ctest --test-dir build-mdbx --output-on-failure -R mdbx_logger_test
+        run: ctest --test-dir build-mdbx --output-on-failure -R '^mdbx_logger_.*test$'
       - name: Upload logs
         if: failure()
         uses: actions/upload-artifact@v4

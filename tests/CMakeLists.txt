@@ -68,6 +68,7 @@ else()
         memory_logger_callback_test.cpp
         memory_logger_concurrency_test.cpp
         memory_logger_integration_test.cpp
+        mdbx_logger_recent_test.cpp
         mdbx_logger_test.cpp
         mdc_ndc_context_test.cpp
         mpsc_ring_any_test.cpp
@@ -138,7 +139,7 @@ else()
         list(REMOVE_ITEM TEST_SOURCES prometheus_registry_test.cpp)
     endif()
     if(NOT LOGIT_WITH_MDBX)
-        list(REMOVE_ITEM TEST_SOURCES mdbx_logger_test.cpp)
+        list(REMOVE_ITEM TEST_SOURCES mdbx_logger_test.cpp mdbx_logger_recent_test.cpp)
     endif()
     if(LOGIT_WITH_PROMETHEUS AND NOT LOGIT_WITH_PROMETHEUS_SERVER)
         list(REMOVE_ITEM TEST_SOURCES prometheus_http_server_logger_test.cpp)
@@ -148,6 +149,9 @@ else()
         add_executable(${test_name} ${test_src})
         target_link_libraries(${test_name} PRIVATE log-it-cpp)
         add_test(NAME ${test_name} COMMAND ${test_name})
+        if(test_name STREQUAL "mdbx_logger_recent_test")
+            set_tests_properties(${test_name} PROPERTIES TIMEOUT 60)
+        endif()
         if(test_name STREQUAL "file_logger_external_cmd_compression_test")
             set_tests_properties(${test_name} PROPERTIES SKIP_RETURN_CODE 77)
         endif()
