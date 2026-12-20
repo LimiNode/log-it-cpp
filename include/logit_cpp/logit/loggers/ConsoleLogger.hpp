@@ -63,7 +63,8 @@ namespace logit {
     /// - Synchronous or asynchronous operation.
     /// - Configurable output stream: defaults to `std::cout`; can be redirected to
     ///   any `std::ostream&` (e.g. `std::cerr`, a file stream). The lifetime of the
-    ///   target stream is owned by the caller.
+    ///   target stream is owned by the caller. Keep replaced routes alive through
+    ///   the next wait() or shutdown() since queued writes retain their original target.
     /// - Optional level-based routing via `Config::routes`: maps log level ranges
     ///   to specific streams so diagnostics can be split from regular output.
     ///   When `routes` is empty, every record is written to the primary stream.
@@ -172,7 +173,8 @@ namespace logit {
             {
                 std::unique_lock<std::mutex> lock(m_mutex);
                 if (m_shutdown.load(std::memory_order_acquire)) return;
-                wait_for_pending_enqueues(lock);
+                wait_for_pending_dispatches(lock);
+                if (m_shutdown.load(std::memory_order_acquire)) return;
                 m_config = config;
                 if (m_config.async && m_config.use_dedicated_executor) {
                     if (!m_executor) {
@@ -180,11 +182,13 @@ namespace logit {
                     }
                     configure_executor(m_executor, m_config);
                 } else if (m_executor) {
-                    old_executor = m_executor;
-                    m_executor.reset();
+                    old_executor.swap(m_executor);
+                    // A concurrent drain must include this retiring executor.
+                    ++m_pending_dispatches;
                 }
             }
             if (old_executor) {
+                PendingDispatch retiring(*this);
                 old_executor->shutdown();
             }
         }
@@ -206,70 +210,46 @@ namespace logit {
         /// \param message The formatted log message.
         void log(const LogRecord& record, const std::string& message) override {
             if (m_shutdown.load(std::memory_order_acquire)) return;
+            std::unique_lock<std::mutex> lock(m_mutex);
+            if (m_shutdown.load(std::memory_order_acquire)) return;
+            m_last_log_ts = record.timestamp_ms;
+            const auto executor = m_executor;
+            const bool async = m_config.async;
+            const auto color = m_config.default_color;
 #ifdef __EMSCRIPTEN__
-            std::unique_lock<std::mutex> lock(m_mutex);
-            if (m_shutdown.load(std::memory_order_acquire)) return;
-            m_last_log_ts = record.timestamp_ms;
-            const int lvl = static_cast<int>(record.log_level);
-            std::shared_ptr<detail::SingleThreadExecutor> executor = m_executor;
-            if (!m_config.async) {
+            const int level = static_cast<int>(record.log_level);
+            const auto write = [this, level, color](const std::string& text) {
+                std::lock_guard<std::mutex> output_lock(m_output_mutex);
 #   if defined(LOGIT_EM_BROWSER_COLORS)
-                log_ansi_js(lvl, message.c_str(), text_color_to_css(m_config.default_color));
+                log_ansi_js(level, text.c_str(), text_color_to_css(color));
 #   else
-                log_level(lvl, message.c_str());
+                (void)color;
+                log_level(level, text.c_str());
 #   endif
-                return;
-            }
-            auto msg_copy = std::string(message);
-            const auto def_color = m_config.default_color;
-            ++m_pending_enqueues;
-            lock.unlock();
-            PendingEnqueue pending_enqueue(*this);
-            if (executor) {
-                executor->add_task([this, lvl, msg_copy, def_color]() {
-                    std::lock_guard<std::mutex> inner_lock(m_mutex);
-#   if defined(LOGIT_EM_BROWSER_COLORS)
-                    log_ansi_js(lvl, msg_copy.c_str(), text_color_to_css(def_color));
-#   else
-                    log_level(lvl, msg_copy.c_str());
-#   endif
-                });
-            } else {
-                detail::TaskExecutor::get_instance().add_task([this, lvl, msg_copy, def_color]() {
-                    std::lock_guard<std::mutex> inner_lock(m_mutex);
-#   if defined(LOGIT_EM_BROWSER_COLORS)
-                    log_ansi_js(lvl, msg_copy.c_str(), text_color_to_css(def_color));
-#   else
-                    log_level(lvl, msg_copy.c_str());
-#   endif
-                });
-            }
-            return;
+            };
 #else
-            std::unique_lock<std::mutex> lock(m_mutex);
-            if (m_shutdown.load(std::memory_order_acquire)) return;
-            m_last_log_ts = record.timestamp_ms;
-            std::shared_ptr<detail::SingleThreadExecutor> executor = m_executor;
-            std::ostream* stream = select_stream_for(record.log_level);
-            if (!m_config.async) {
-                write_colored_message(*stream, message);
+            std::ostream* const stream = select_stream_for(record.log_level);
+            const auto write = [this, stream, color](const std::string& text) {
+                std::lock_guard<std::mutex> output_lock(m_output_mutex);
+                write_colored_message(*stream, text, color);
+            };
+#endif
+            if (async && !executor) m_shared_pending = true;
+            ++m_pending_dispatches;
+            lock.unlock();
+
+            PendingDispatch pending(*this);
+            if (!async) {
+                write(message);
                 return;
             }
-            ++m_pending_enqueues;
-            lock.unlock();
-            PendingEnqueue pending_enqueue(*this);
+            // Only the executor's overflow policy may backpressure an async producer.
+            auto task = [write, message]() { write(message); };
             if (executor) {
-                executor->add_task([this, stream, message](){
-                    std::lock_guard<std::mutex> lock(m_mutex);
-                    write_colored_message(*stream, message);
-                });
+                executor->add_task(std::move(task));
             } else {
-                detail::TaskExecutor::get_instance().add_task([this, stream, message](){
-                    std::lock_guard<std::mutex> lock(m_mutex);
-                    write_colored_message(*stream, message);
-                });
+                detail::TaskExecutor::get_instance().add_task(std::move(task));
             }
-#endif
         }
 
         /// \brief Retrieves a string parameter from the logger.
@@ -330,47 +310,45 @@ namespace logit {
         /// \brief Waits for all asynchronous tasks to complete.
         /// If asynchronous logging is enabled, waits for all pending log messages to be written.
         void wait() override {
-            std::unique_lock<std::mutex> lock(m_mutex);
-            wait_for_pending_enqueues(lock);
-            std::shared_ptr<detail::SingleThreadExecutor> executor = m_executor;
-            if (!m_config.async) return;
-            lock.unlock();
-            if (executor) {
-                executor->wait();
-            } else {
-                detail::TaskExecutor::get_instance().wait();
-            }
+            drain(false);
         }
 
-        /// \brief Stops the dedicated executor after draining pending messages.
+        /// \brief Rejects new messages and drains writes from all previous configurations.
         void shutdown() override {
-            if (m_shutdown.exchange(true, std::memory_order_acq_rel)) return;
-            std::shared_ptr<detail::SingleThreadExecutor> executor;
-            bool async = false;
-            {
-                std::unique_lock<std::mutex> lock(m_mutex);
-                wait_for_pending_enqueues(lock);
-                async = m_config.async;
-                executor = m_executor;
-                m_executor.reset();
-            }
-            if (executor) {
-                executor->shutdown();
-            } else if (async) {
-                detail::TaskExecutor::get_instance().wait();
-            }
+            m_shutdown.store(true, std::memory_order_release);
+            drain(true);
         }
 
     private:
-        mutable std::mutex m_mutex;     ///< Mutex to protect console output
+        mutable std::mutex m_mutex;    ///< Configuration and in-progress dispatches.
+        std::mutex m_output_mutex;     ///< Serializes physical writes across executor changes.
+        std::mutex m_drain_mutex;      ///< Serializes drain snapshots, never acquired by producers.
+        bool m_shared_pending = false; ///< Shared work may survive a change to sync or dedicated mode.
         Config             m_config;    ///< Configuration for the console logger.
         std::ostream*      m_stream;    ///< Primary output stream; lifetime owned by the caller.
         std::atomic<int64_t> m_last_log_ts = ATOMIC_VAR_INIT(0);
         std::atomic<int>    m_log_level = ATOMIC_VAR_INIT(static_cast<int>(LogLevel::LOG_LVL_TRACE));
         std::atomic<bool> m_shutdown = ATOMIC_VAR_INIT(false);
         std::shared_ptr<detail::SingleThreadExecutor> m_executor;
-        std::condition_variable m_enqueue_cv;
-        std::size_t m_pending_enqueues = 0;
+        std::condition_variable m_dispatch_cv;
+        std::size_t m_pending_dispatches = 0;
+
+        void drain(bool stop) {
+            std::lock_guard<std::mutex> draining(m_drain_mutex);
+            std::unique_lock<std::mutex> lock(m_mutex);
+            wait_for_pending_dispatches(lock);
+            const auto executor = m_executor;
+            if (stop) m_executor.reset();
+            const bool shared = m_shared_pending;
+            m_shared_pending = false;
+            lock.unlock();
+
+            if (executor) {
+                if (stop) executor->shutdown();
+                else executor->wait();
+            }
+            if (shared) detail::TaskExecutor::get_instance().wait();
+        }
 
         /// \brief Selects the target stream for a given log level.
         /// \details Uses Config::routes when non-empty; falls back to the
@@ -401,18 +379,20 @@ namespace logit {
         }
 
         /// \brief Writes one formatted message to a stream, applying colors
-        /// when supported. Must be called under m_mutex.
-        void write_colored_message(std::ostream& stream, const std::string& message) const {
+        /// when supported. Must be called under m_output_mutex.
+        void write_colored_message(std::ostream& stream, const std::string& message, TextColor color) const {
 #       ifdef __EMSCRIPTEN__
             (void)stream;
             (void)message;
+            (void)color;
 #       elif defined(_WIN32)
             if (is_standard_console_stream(stream)) {
-                handle_ansi_colors_windows(message, stream);
+                handle_ansi_colors_windows(message, stream, color);
             } else {
                 stream << message << std::endl;
             }
 #       else
+            (void)color;
             stream << message << std::endl;
 #       endif
         }
@@ -438,32 +418,25 @@ namespace logit {
             return config;
         }
 
-        class PendingEnqueue {
+        class PendingDispatch {
         public:
-            explicit PendingEnqueue(ConsoleLogger& logger) : m_logger(&logger) {}
-            ~PendingEnqueue() {
-                if (m_logger) {
-                    m_logger->finish_pending_enqueue();
-                }
-            }
-            PendingEnqueue(const PendingEnqueue&) = delete;
-            PendingEnqueue& operator=(const PendingEnqueue&) = delete;
+            explicit PendingDispatch(ConsoleLogger& logger) : m_logger(logger) {}
+            ~PendingDispatch() { m_logger.finish_pending_dispatch(); }
+            PendingDispatch(const PendingDispatch&) = delete;
+            PendingDispatch& operator=(const PendingDispatch&) = delete;
 
         private:
-            ConsoleLogger* m_logger;
+            ConsoleLogger& m_logger;
         };
 
-        void wait_for_pending_enqueues(std::unique_lock<std::mutex>& lock) {
-            m_enqueue_cv.wait(lock, [this]() { return m_pending_enqueues == 0; });
+        void wait_for_pending_dispatches(std::unique_lock<std::mutex>& lock) {
+            m_dispatch_cv.wait(lock, [this]() { return m_pending_dispatches == 0; });
         }
 
-        void finish_pending_enqueue() {
+        void finish_pending_dispatch() {
             std::lock_guard<std::mutex> lock(m_mutex);
-            if (m_pending_enqueues > 0) {
-                --m_pending_enqueues;
-            }
-            if (m_pending_enqueues == 0) {
-                m_enqueue_cv.notify_all();
+            if (--m_pending_dispatches == 0) {
+                m_dispatch_cv.notify_all();
             }
         }
 
@@ -517,7 +490,8 @@ namespace logit {
         /// \brief Handle ANSI color codes in the message for Windows console.
         /// \param message The message containing ANSI color codes.
         /// \param stream Target output stream (std::cout or std::cerr).
-        void handle_ansi_colors_windows(const std::string& message, std::ostream& stream) const {
+        /// \param color Default color captured when the message was submitted.
+        void handle_ansi_colors_windows(const std::string& message, std::ostream& stream, TextColor color) const {
             std::string::size_type start = 0;
             std::string::size_type pos = 0;
 
@@ -536,7 +510,7 @@ namespace logit {
                 if (end_pos != std::string::npos) {
                     // Extract the ANSI code
                     std::string ansi_code = message.substr(pos + 2, end_pos - pos - 2);
-                    apply_color_from_ansi_code(ansi_code, handle_stdout);
+                    apply_color_from_ansi_code(ansi_code, handle_stdout, color);
 
                     // Update position
                     start = end_pos + 1;
@@ -552,14 +526,15 @@ namespace logit {
             if (!message.empty()) stream << std::endl;
 
             // Reset the console color to default
-            SetConsoleTextAttribute(handle_stdout, static_cast<WORD>(text_color_to_win_color(m_config.default_color)));
+            SetConsoleTextAttribute(handle_stdout, static_cast<WORD>(text_color_to_win_color(color)));
         }
 
         /// \brief Apply color based on ANSI code for Windows console.
         /// \param ansi_code The ANSI code string.
         /// \param handle_stdout The console handle.
-        void apply_color_from_ansi_code(const std::string& ansi_code, HANDLE handle_stdout) const {
-            WORD color_value = static_cast<WORD>(text_color_to_win_color(m_config.default_color)); // Default color
+        /// \param color Default color for reset and unknown codes.
+        void apply_color_from_ansi_code(const std::string& ansi_code, HANDLE handle_stdout, TextColor color) const {
+            WORD color_value = static_cast<WORD>(text_color_to_win_color(color)); // Default color
             const int code = std::stoi(ansi_code);
             switch (code) {
                 case 30: color_value = static_cast<WORD>(WinColor::Black); break;
@@ -622,7 +597,7 @@ namespace logit {
             // No persistent console color in browsers
             return;
 #           elif defined(_WIN32)
-            handle_ansi_colors_windows(std::string(), *m_stream);
+            handle_ansi_colors_windows(std::string(), *m_stream, m_config.default_color);
 #           else
             *m_stream << to_string(m_config.default_color);
 #           endif

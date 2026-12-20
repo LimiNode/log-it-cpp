@@ -15,6 +15,7 @@ else()
         backend_shutdown_terminal_test.cpp
         compiled_level_runtime_caveat_test.cpp
         compiled_level_test.cpp
+        console_logger_async_output_test.cpp
         console_logger_dedicated_config_test.cpp
         console_logger_stream_test.cpp
         crash_logger_test.cpp
@@ -139,6 +140,9 @@ else()
             if(WIN32)
                 target_link_libraries(${test_name} PRIVATE ws2_32 wsock32)
             endif()
+        endif()
+        if(test_name STREQUAL "console_logger_async_output_test")
+            set_tests_properties(${test_name} PROPERTIES TIMEOUT 40 LABELS "tsan")
         endif()
         if(test_name STREQUAL "backpressure_policy_test" OR
            test_name STREQUAL "backpressure_ordering_test")
