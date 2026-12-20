@@ -33,9 +33,7 @@ namespace logit_test {
 extern "C" void logit_test::fake_exit(int code) { g_exit_code = code; }
 
 #define _exit ::logit_test::fake_exit
-#define private public
 #include <logit.hpp>
-#undef private
 #undef _exit
 
 int main() {
@@ -67,9 +65,11 @@ int main() {
     std::string marker;
 
 #ifdef _WIN32
-    auto& active_logger = logit::CrashLogger::active_logger();
-    logit::CrashLogger* crash_logger = active_logger.load(std::memory_order_acquire);
-    if (crash_logger == nullptr) {
+    // Retrieve the installed filter and restore the process state before invoking it.
+    const auto previous = ::SetUnhandledExceptionFilter(nullptr);
+    logit::CrashLogger::install_exception_handler();
+    const auto filter = ::SetUnhandledExceptionFilter(previous);
+    if (!filter) {
         LOGIT_SHUTDOWN();
         return 1;
     }
@@ -79,21 +79,28 @@ int main() {
     EXCEPTION_POINTERS pointers{};
     pointers.ExceptionRecord = &record;
 
-    (void)logit::CrashLogger::exception_filter(&pointers);
+    (void)filter(&pointers);
     expected_exit_code = EXIT_FAILURE;
 
     std::ostringstream marker_builder;
     marker_builder << "\n== CRASH EXCEPTION 0x" << std::uppercase << std::hex << record.ExceptionCode << " ==\n";
     marker = marker_builder.str();
 #else
-    logit::CrashLogger* crash_logger = logit::CrashLogger::s_active_logger.load(std::memory_order_acquire);
-    if (crash_logger == nullptr) {
+    constexpr int kSignalNumber = SIGABRT;
+    struct sigaction previous{};
+    struct sigaction installed{};
+    if (sigaction(kSignalNumber, nullptr, &previous) != 0) {
+        LOGIT_SHUTDOWN();
+        return 1;
+    }
+    logit::CrashLogger::install_signal_handler(kSignalNumber);
+    if (sigaction(kSignalNumber, &previous, &installed) != 0 ||
+            !(installed.sa_flags & SA_SIGINFO) || !installed.sa_sigaction) {
         LOGIT_SHUTDOWN();
         return 1;
     }
 
-    constexpr int kSignalNumber = SIGABRT;
-    logit::CrashLogger::signal_handler(kSignalNumber, nullptr, nullptr);
+    installed.sa_sigaction(kSignalNumber, nullptr, nullptr);
     expected_exit_code = 128 + kSignalNumber;
     marker = "\n== CRASH SIGNAL " + std::to_string(kSignalNumber) + " ==\n";
 #endif

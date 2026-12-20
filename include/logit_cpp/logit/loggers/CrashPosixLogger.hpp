@@ -26,6 +26,17 @@ namespace logit {
 
 #if defined(__unix__) || defined(__APPLE__) || defined(__linux__)
 
+    namespace detail {
+        /// \brief Shares one constant-initialized slot across C++11 translation units.
+        template<class T>
+        struct CrashPosixSlot {
+            static std::atomic<T*> active;
+        };
+
+        template<class T>
+        std::atomic<T*> CrashPosixSlot<T>::active{nullptr};
+    }
+
     /// \class CrashPosixLogger
     /// \ingroup LogBackends
     /// \brief Maintains an in-memory ring buffer of recent messages and dumps it on crashes.
@@ -66,7 +77,7 @@ namespace logit {
                 m_fd = ::open(m_log_path.c_str(), flags, static_cast<mode_t>(S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH));
             }
 #endif
-            s_active_logger.store(this, std::memory_order_release);
+            ActiveSlot::active.store(this, std::memory_order_release);
         }
 
         CrashPosixLogger(const CrashPosixLogger&) = delete;
@@ -75,7 +86,7 @@ namespace logit {
         /// \brief Close the crash log descriptor on destruction.
         ~CrashPosixLogger() override {
             CrashPosixLogger* expected = this;
-            s_active_logger.compare_exchange_strong(
+            ActiveSlot::active.compare_exchange_strong(
                     expected, nullptr, std::memory_order_release, std::memory_order_relaxed);
             if (m_fd >= 0) {
                 ::close(m_fd);
@@ -188,7 +199,7 @@ namespace logit {
         static void signal_handler(int signo, siginfo_t* info, void* context) {
             (void)info;
             (void)context;
-            CrashPosixLogger* logger = s_active_logger.load(std::memory_order_acquire);
+            CrashPosixLogger* logger = ActiveSlot::active.load(std::memory_order_acquire);
             if (logger != nullptr) {
                 logger->write_snapshot(signo);
             }
@@ -286,7 +297,7 @@ namespace logit {
         std::atomic<int> m_log_level{static_cast<int>(LogLevel::LOG_LVL_TRACE)};
         std::array<char, kMaxBufferSize> m_buffer{};
 
-        inline static std::atomic<CrashPosixLogger*> s_active_logger{nullptr};
+        using ActiveSlot = detail::CrashPosixSlot<CrashPosixLogger>;
     };
 
 #else // Stub for non-POSIX systems
