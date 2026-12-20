@@ -12,6 +12,7 @@
 #include "detail/TaskExecutor.hpp"
 #include <memory>
 #include <mutex>
+#include <condition_variable>
 #include <sstream>
 #include <atomic>
 #include <cstddef>
@@ -391,13 +392,7 @@ namespace logit {
         /// \param param Logger parameter to retrieve.
         /// \return Requested parameter as a string, or empty string if unsupported.
         std::string get_string_param(int logger_index, const LoggerParam& param) const {
-            if (m_shutdown) return std::string();
-            LoggerReadLock lock(m_loggers_mx);
-            if (logger_index >= 0 && logger_index < static_cast<int>(m_loggers.size()) && m_loggers[logger_index]) {
-                const auto& strategy = m_loggers[logger_index];
-                return strategy->logger->get_string_param(param);
-            }
-            return std::string();
+            return read_parameter(logger_index, param, &ILogger::get_string_param);
         }
 
         /// \brief Retrieves an integer parameter from a logger.
@@ -405,13 +400,7 @@ namespace logit {
         /// \param param Logger parameter to retrieve.
         /// \return Requested parameter as an integer, or 0 if unsupported.
         int64_t get_int_param(int logger_index, const LoggerParam& param) const {
-            if (m_shutdown) return 0;
-            LoggerReadLock lock(m_loggers_mx);
-            if (logger_index >= 0 && logger_index < static_cast<int>(m_loggers.size()) && m_loggers[logger_index]) {
-                const auto& strategy = m_loggers[logger_index];
-                return strategy->logger->get_int_param(param);
-            }
-            return 0;
+            return read_parameter(logger_index, param, &ILogger::get_int_param);
         }
 
         /// \brief Retrieves a floating-point parameter from a logger.
@@ -419,13 +408,7 @@ namespace logit {
         /// \param param Logger parameter to retrieve.
         /// \return Requested parameter as a double, or 0.0 if unsupported.
         double get_float_param(int logger_index, const LoggerParam& param) const {
-            if (m_shutdown) return 0.0;
-            LoggerReadLock lock(m_loggers_mx);
-            if (logger_index >= 0 && logger_index < static_cast<int>(m_loggers.size()) && m_loggers[logger_index]) {
-                const auto& strategy = m_loggers[logger_index];
-                return strategy->logger->get_float_param(param);
-            }
-            return 0.0;
+            return read_parameter(logger_index, param, &ILogger::get_float_param);
         }
 
         /// \brief Retrieves buffered formatted messages from a logger.
@@ -704,6 +687,10 @@ namespace logit {
                 // Shutdown and registry writers share this linearization boundary.
                 m_shutdown.store(true, std::memory_order_release);
             }
+            {
+                std::unique_lock<std::mutex> lock(m_parameter_mutex);
+                m_parameters_idle.wait(lock, [this]() { return m_parameter_readers == 0; });
+            }
             for (const auto& strategy : *snapshot) {
                 if (!strategy || !strategy->logger) continue;
                 std::lock_guard<std::mutex> exec_lock(strategy->exec_mx);
@@ -780,6 +767,28 @@ namespace logit {
             return std::shared_ptr<LoggerStrategy>();
         }
 
+        // A last-file query can wait for disk I/O. Pin the strategy without
+        // holding the registry lock and drain admitted queries before teardown.
+        template<class T>
+        T read_parameter(int index, const LoggerParam& param,
+                         T (ILogger::*getter)(const LoggerParam&) const) const {
+            const auto strategy = get_strategy_snapshot(index);
+            if (!strategy || !strategy->logger) return T();
+            {
+                std::lock_guard<std::mutex> lock(m_parameter_mutex);
+                if (m_shutdown.load(std::memory_order_acquire)) return T();
+                ++m_parameter_readers;
+            }
+            struct Completion {
+                const Logger& owner;
+                ~Completion() {
+                    std::lock_guard<std::mutex> lock(owner.m_parameter_mutex);
+                    if (--owner.m_parameter_readers == 0) owner.m_parameters_idle.notify_all();
+                }
+            } completion{*this};
+            return (strategy->logger.get()->*getter)(param);
+        }
+
         static bool registration_capacity_available(
                 std::size_t current_count, std::size_t batch_count) noexcept {
             const std::size_t limit = static_cast<std::size_t>(INT_MAX);
@@ -852,6 +861,9 @@ namespace logit {
         std::map<std::string, int> m_configured_ids; ///< Stable indices of configured entries only.
         std::shared_ptr<const StrategyList> m_loggers_snapshot; ///< Immutable read-mostly strategy list.
         mutable LoggerMutex m_loggers_mx;                        ///< Protects access to logger strategies.
+        mutable std::mutex m_parameter_mutex;
+        mutable std::condition_variable m_parameters_idle;
+        mutable std::size_t m_parameter_readers = 0;
         std::atomic<bool> m_shutdown = ATOMIC_VAR_INIT(false); ///< Flag indicating if shutdown was requested.
         RegistrationAllocationStage m_registration_allocation_failure =
                 RegistrationAllocationStage::None; ///< Private cold-path allocation-failure seam.

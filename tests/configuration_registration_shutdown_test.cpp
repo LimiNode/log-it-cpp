@@ -1,6 +1,52 @@
 #include "configuration_registration_test_support.hpp"
 
+#include <stdexcept>
+
 namespace {
+
+class ReadingLogger final : public registration_test::ProbeLogger {
+public:
+    std::string get_string_param(const logit::LoggerParam&) const override {
+        reading.arrive_and_wait();
+        return "completed";
+    }
+
+    std::int64_t get_int_param(const logit::LoggerParam&) const override {
+        throw std::runtime_error("getter failed");
+    }
+
+    mutable registration_test::Gate reading;
+};
+
+void read_during_registration() {
+    auto& logger = logit::Logger::get_instance();
+    auto probe = std::make_shared<ReadingLogger>();
+    auto value = registration_test::batch("reader");
+    value.loggers[0].logger = probe;
+    registration_test::Result output;
+    logit::ConfigurationDiagnostics diagnostics;
+    REG_REQUIRE(registration_test::append(value, output, diagnostics));
+    try {
+        logger.get_int_param(0, logit::LoggerParam::DroppedLogCount);
+        REG_REQUIRE(false);
+    } catch (const std::runtime_error&) {
+        // An exceptional getter must retire its read before shutdown too.
+    }
+
+    std::string result;
+    std::thread reader([&]() { result = LOGIT_GET_LAST_FILE_PATH(0); });
+    probe->reading.wait_until_entered();
+    REG_REQUIRE(registration_test::append(registration_test::batch("other"), output, diagnostics));
+    REG_REQUIRE(output->indices.at("other") == 1);
+    std::thread stop([&]() { logger.shutdown(); });
+    while (!registration_test::Access::stopping(logger)) std::this_thread::yield();
+    REG_REQUIRE(probe->shutdowns == 0);
+    REG_REQUIRE(LOGIT_GET_LAST_FILE_PATH(0).empty());
+    probe->reading.release();
+    reader.join();
+    stop.join();
+    REG_REQUIRE(result == "completed" && probe->shutdowns == 1);
+}
 
 void registration_wins() {
     auto& logger = logit::Logger::get_instance();
@@ -78,5 +124,6 @@ int main(int argc, char** argv) {
     REG_REQUIRE(argc == 2);
     if (std::string(argv[1]) == "registration-wins") registration_wins();
     else if (std::string(argv[1]) == "shutdown-wins") shutdown_wins();
+    else if (std::string(argv[1]) == "parameter-read") read_during_registration();
     else REG_REQUIRE(false);
 }

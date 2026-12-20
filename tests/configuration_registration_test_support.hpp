@@ -15,6 +15,10 @@
 namespace logit { namespace detail {
 
 struct LoggerRegistrationTestAccess {
+    static bool stopping(const Logger& logger) {
+        return logger.m_shutdown.load(std::memory_order_acquire);
+    }
+
     static std::shared_ptr<const void> snapshot(Logger& logger) {
         const auto value = std::atomic_load_explicit(
                 &logger.m_loggers_snapshot, std::memory_order_acquire);

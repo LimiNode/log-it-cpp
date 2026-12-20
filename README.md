@@ -492,6 +492,18 @@ streams removed by `set_config()`. These calls drain earlier configurations
 too. Synchronous writes, retiring a dedicated worker and draining can still
 wait indefinitely for an unresponsive stream.
 
+The string and numeric parameter APIs release the registry lock before calling
+the backend. A slow last-file query allows another thread to register loggers.
+Shutdown closes admission and waits for active parameter reads before stopping
+the backends. A custom getter must return before its caller shuts down the
+registry. Calling shutdown from the getter itself would wait for that same read.
+
+`LOGIT_WAIT()` can delay new submissions to `FileLogger`, `UniqueFileLogger`
+and `WindowsDebugLogger` while they drain. It has no fixed deadline. Memory
+subscribers and Prometheus payload callbacks with `emit_on_log=true` run on
+the caller's thread. Keep blocking callbacks and global waits off latency-sensitive
+request paths.
+
 - **Rotating File Logs**:
 
   Automatic file rotation based on size with optional asynchronous compression using gzip or zstd.

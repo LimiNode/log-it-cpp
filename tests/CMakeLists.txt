@@ -196,7 +196,7 @@ else()
 
     add_executable(configuration_registration_shutdown_test configuration_registration_shutdown_test.cpp)
     target_link_libraries(configuration_registration_shutdown_test PRIVATE log-it-cpp)
-    foreach(order registration-wins shutdown-wins)
+    foreach(order registration-wins shutdown-wins parameter-read)
         add_test(NAME configuration_registration_${order}
                  COMMAND configuration_registration_shutdown_test ${order})
         set_tests_properties(configuration_registration_${order} PROPERTIES TIMEOUT 30)
