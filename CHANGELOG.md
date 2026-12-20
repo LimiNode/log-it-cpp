@@ -2,23 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [v1.1.0] - Unreleased
 
 ### Added
 
 - Added transparent `.gz` and `.zst` reads for persisted file APIs when the
   corresponding compression feature is enabled.
-- Added a non-public binary log record format and reader research prototype;
-  no production binary backend is enabled yet.
+- Added a non-public binary log record format and reader research prototype.
 - Added the parser-neutral configuration model, diagnostics, structural
   validation, and side-effect-free materialization contract for Configuration
-  Loading v1. JSON/properties parsing and logger instantiation remain separate
-  follow-up layers.
+  Loading v1.
 - Added side-effect-free built-in configuration validation and default
   materialization for file, memory, MDBX, OTLP, and Prometheus plans.
-- Added a binding/resolution and atomic caller-visible publication contract for
-  materialized runtime logger plans; factory side effects are not transactional,
-  and parser frontends and hot reload remain outside this layer.
+- Added typed binding resolution and preparation of runtime logger and
+  formatter pairs. Factory side effects such as opening files occur before
+  publication and cannot be rolled back by the registry.
 - Added a built-in runtime factory that converts materialized file, memory,
   OTLP, and Prometheus plans into logger instances using typed bindings.
 - Added MDBX runtime factory support when the optional MDBX backend is enabled.
@@ -28,11 +26,34 @@ All notable changes to this project will be documented in this file.
   the parser-neutral configuration model without performing runtime side effects.
 - Added C++11 append-only atomic registration of prepared backend/formatter
   batches with per-ID routing options and immutable ID-to-index results.
+  Existing `add_logger` calls, indices and logging macros remain supported.
+  Properties files, live replacement and hot reload are outside this API.
+
+### Changed
+
+- Async console jobs capture their output stream, color, timestamp and text
+  at submission. A slow write leaves configuration available to producers.
+  Keep caller-owned streams alive until `wait()` or `shutdown()` returns.
+  Queue limits still apply and a stalled stream can delay shutdown indefinitely.
+- Positive MDBX recent-read limits now decode only the newest matching rows.
+  Errors in selected rows fail the read. A zero limit still reads and validates
+  the entire time window. This change does not expire or remove records.
+- Release builds keep assertions enabled in the test targets. Installed users
+  retain control of `NDEBUG`.
 
 ### Fixed
 
 - Fixed legacy logger registration exception safety by constructing the new
   registry snapshot before live mutation, and serialized registration with shutdown.
+- Rejected prepared aliases without shared ownership. Parameter reads release
+  the registry before calling a backend and finish before backend shutdown.
+- Fixed last-file queries hanging after `UniqueFileLogger` drops a queued
+  write. Each producer sees its last successfully written file or an empty
+  result if none succeeded.
+- Restored strict C++11 support for the shared POSIX crash handler and fixed
+  the crash test with JSON enabled.
+- Corrected the MDBX clear regression to check the stored preview and full
+  payload separately.
 - Fixed a race in the MPSC `TaskExecutor::wait()` completion barrier that could
   allow a wait to return before the final accepted task completed.
 

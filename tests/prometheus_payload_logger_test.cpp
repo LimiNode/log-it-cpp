@@ -34,7 +34,11 @@ int main() {
         assert(payload.find("# TYPE logit_last_log_timestamp_ms gauge") != std::string::npos);
         assert(payload.find("# TYPE logit_time_since_last_log_ms gauge") != std::string::npos);
         assert(payload.find("# TYPE logit_build_info gauge") != std::string::npos);
+#ifdef LOGIT_VERSION
         assert(payload.find("version=") != std::string::npos);
+#else
+        assert(payload.find("version=\"1.1.0\"") != std::string::npos);
+#endif
         assert(payload.find("compiler=") != std::string::npos);
 
         logger->shutdown();

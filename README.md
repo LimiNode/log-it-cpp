@@ -1059,6 +1059,12 @@ executors evict the oldest queued task under `DropOldest`.
 
 ## Installation
 
+For the [1.1.0 candidate](CHANGELOG.md), build from the reviewed commit.
+The [vcpkg overlay](vcpkg-overlay/ports/log-it-cpp) tracks the last published
+tag. CI tests each candidate with a temporary port pinned to its commit
+and archive checksum. Update the published port only after verifying the
+release tag and its archive.
+
 LogIt++ itself is header-only. When consumed through the CMake target, enabled
 optional features may add transitive compile and link dependencies. Choose one
 of the following integration paths.

@@ -160,7 +160,7 @@ namespace logit {
 #ifdef LOGIT_VERSION
                 s.labels.push_back({"version", LOGIT_VERSION});
 #else
-                s.labels.push_back({"version", "1.0.2"});
+                s.labels.push_back({"version", "1.1.0"});
 #endif
 #if defined(__GNUC__) && !defined(__clang__)
                 s.labels.push_back({"compiler", "gcc"});
