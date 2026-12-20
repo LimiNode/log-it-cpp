@@ -128,8 +128,10 @@ either commits the whole batch for shutdown to observe, or fails unchanged.
 
 The same complete backend/formatter object cannot appear in different strategies,
 including legacy entries and earlier batches, regardless of concurrency capability.
-A combined backend/formatter in one strategy requires shared ownership of one
-control block. Distinct objects sharing a control block are allowed. Retained
+Each pointer needs an ownership control block. An alias of an empty `shared_ptr`
+is rejected even if its stored address is non-null. The caller must ensure the
+owner keeps the pointed-to object alive. A combined backend and formatter must
+share one control block. Distinct objects can also share an owner. Retained
 prepared-set pointers preserve lifetime, not permission for unsynchronized direct
 invocation, mutation, or shutdown. Destroying the prepared set does not remove
 registered entries. `Logger::add_logger(unique_ptr, unique_ptr, bool)` remains

@@ -33,6 +33,18 @@ void invalid_manual_sets() {
 }
 
 void alias_validation() {
+    // An alias of an empty shared_ptr can point at a live object without
+    // extending its lifetime. Neither role may be published in that state.
+    auto borrowed = registration_test::batch("borrowed");
+    const auto owned = borrowed.loggers[0];
+    const std::shared_ptr<void> empty;
+    borrowed.loggers[0].logger = std::shared_ptr<logit::ILogger>(empty, owned.logger.get());
+    registration_test::expect_rejected(borrowed);
+    borrowed.loggers[0] = owned;
+    borrowed.loggers[0].formatter = std::shared_ptr<logit::ILogFormatter>(empty, owned.formatter.get());
+    registration_test::expect_rejected(borrowed);
+    REG_REQUIRE(registration_test::probe(owned)->capability_calls == 0);
+
     for (int concurrent = 0; concurrent != 2; ++concurrent) {
         auto value = registration_test::batch("alias-a");
         registration_test::probe(value.loggers[0])->concurrent = concurrent != 0;

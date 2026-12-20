@@ -143,10 +143,12 @@ namespace logit {
                     diagnostics.add(ConfigurationErrorCode::DuplicateLoggerId,
                                     path + ".id", "Logger ID occurs more than once in this batch");
                 }
-                if (!entry.logger || !entry.formatter) {
+                // An alias of an empty shared_ptr has an address but no owner.
+                const bool valid_logger = entry.logger && entry.logger.use_count() != 0;
+                if (!valid_logger || !entry.formatter || entry.formatter.use_count() == 0) {
                     diagnostics.add(ConfigurationErrorCode::InvalidValue,
-                                    path + (!entry.logger ? ".logger" : ".formatter"),
-                                    "Prepared backend and formatter must be non-null");
+                                    path + (!valid_logger ? ".logger" : ".formatter"),
+                                    "Prepared backend and formatter require non-null shared owners");
                 }
                 if (entry.level < LogLevel::LOG_LVL_TRACE ||
                     entry.level > LogLevel::LOG_LVL_FATAL) {
