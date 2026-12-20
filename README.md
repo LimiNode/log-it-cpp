@@ -458,6 +458,10 @@ LOGIT_INFO("processing order");
 
 - **Structured and telemetry backends**:
 
+For asynchronous `OtlpHttpLogger`, `wait()` covers queued records, serialization,
+all payload chunks and HTTP retries through the final callback.
+`FailedExportCount` counts failed attempts even if a retry succeeds.
+
 Optional `LOGIT_WITH_MDBX` persists structured records and payloads through
 `mdbx-containers`. `LOGIT_WITH_OTLP` enables OTLP exporters: `OtlpHttpLogger`
 sends HTTP requests through kurlyk, while `OtlpPayloadLogger` delivers serialized

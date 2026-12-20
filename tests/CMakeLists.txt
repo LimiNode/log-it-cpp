@@ -169,6 +169,9 @@ else()
             target_include_directories(${test_name} PRIVATE
                 "${CMAKE_CURRENT_SOURCE_DIR}/../external/kurlyk/external/Simple-Web-Server")
         endif()
+        if(test_name STREQUAL "otlp_http_logger_callback_test")
+            set_tests_properties(${test_name} PROPERTIES TIMEOUT 60)
+        endif()
         if(LOGIT_WITH_PROMETHEUS_SERVER AND test_name STREQUAL "prometheus_http_server_logger_test")
             if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../external/Simple-Web-Server/server_http.hpp")
                 target_include_directories(${test_name} PRIVATE

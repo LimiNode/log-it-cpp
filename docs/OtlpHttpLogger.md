@@ -6,6 +6,13 @@
 
 The backend is disabled by default and requires the optional [`kurlyk`](https://github.com/LimiNode/kurlyk) dependency.
 
+For asynchronous export, `wait()` covers the input queue, the batch being
+encoded and submitted (including split payloads), and all pending HTTP
+callbacks. Retries occupy one request slot until the final callback.
+`FailedExportCount` counts failed attempts even if a retry succeeds.
+Graceful shutdown drains the backlog by default. Setting
+`cancel_on_shutdown=true` permits pending work to be discarded on shutdown.
+
 ## CMake
 
 ```bash
