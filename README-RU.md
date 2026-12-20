@@ -232,6 +232,10 @@ result возвращает `ok == false`. Используйте `MemoryLogger`
 
 ### Структурированные и telemetry-бэкенды
 
+В асинхронном режиме `OtlpHttpLogger::wait()` ждёт обработки очереди,
+сериализации, отправки всех частей пакета и окончательного ответа HTTP с учётом
+повторов. `FailedExportCount` учитывает неудачные попытки и при успешном повторе.
+
 Опциональный `LOGIT_WITH_MDBX` сохраняет структурированные записи и большие
 payload в MDBX через `mdbx-containers`. `LOGIT_WITH_OTLP` включает OTLP-экспортёры:
 `OtlpHttpLogger` отправляет HTTP через kurlyk, а `OtlpPayloadLogger` передаёт

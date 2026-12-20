@@ -177,7 +177,7 @@ namespace logit {
             }
         }
 
-        /// \brief Waits until queued and in-flight exports finish.
+        /// \brief Waits for queued records, batch submission and HTTP callbacks.
         void wait() override {
             if (!m_config.async) {
                 return;
@@ -185,7 +185,7 @@ namespace logit {
 
             std::unique_lock<std::mutex> lock(m_state->mutex);
             m_state->cv.wait(lock, [this]() {
-                return m_state->queue.empty() && m_state->http_in_flight == 0;
+                return m_state->queue.empty() && !m_submitting && m_state->http_in_flight == 0;
             });
         }
 
@@ -275,6 +275,7 @@ namespace logit {
         std::thread m_worker;                ///< Export worker thread.
 
         std::shared_ptr<OtlpHttpLoggerState> m_state;
+        bool m_submitting = false; ///< Single worker owns a batch, protected by m_state->mutex.
 
         std::atomic<int> m_log_level = ATOMIC_VAR_INIT(static_cast<int>(LogLevel::LOG_LVL_TRACE));
         std::atomic<int64_t> m_last_log_ts = ATOMIC_VAR_INIT(0);
@@ -322,11 +323,19 @@ namespace logit {
                         m_state->queue.pop_front();
                     }
 
+                    // Encoding and gaps between chunks can both have zero HTTP
+                    // requests in flight. Publish ownership before unlocking.
+                    m_submitting = !batch.empty();
                     m_state->space_cv.notify_all();
                 }
 
                 if (!batch.empty()) {
                     submit_batch_async(batch);
+                    {
+                        std::lock_guard<std::mutex> lock(m_state->mutex);
+                        m_submitting = false;
+                    }
+                    m_state->cv.notify_all();
                 }
             }
         }
@@ -401,6 +410,11 @@ namespace logit {
                             std::lock_guard<std::mutex> lock(state->mutex);
                             if (!response || response->status_code < 200 || response->status_code >= 300) {
                                 state->failed_exports.fetch_add(1);
+                            }
+                            // Kurlyk reports each failed attempt. The same
+                            // request keeps its slot until the final callback.
+                            if (response && !response->ready) {
+                                return;
                             }
                             if (state->http_in_flight > 0) {
                                 --state->http_in_flight;
