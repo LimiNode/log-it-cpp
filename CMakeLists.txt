@@ -273,6 +273,11 @@ if(LOGIT_WITH_ZSTD)
         find_package(ZSTD QUIET)
     endif()
     if(NOT TARGET ZSTD::ZSTD AND LOGIT_USE_SUBMODULES)
+        # A dependency may have enabled BUILD_TESTING. The bundled zstd tools
+        # are excluded from ALL, so only register their tests on explicit opt-in.
+        if(NOT DEFINED ZSTD_BUILD_TESTS)
+            set(ZSTD_BUILD_TESTS OFF)
+        endif()
         add_subdirectory(external/zstd/build/cmake EXCLUDE_FROM_ALL)
         if(TARGET libzstd_static)
             add_library(ZSTD::ZSTD ALIAS libzstd_static)
