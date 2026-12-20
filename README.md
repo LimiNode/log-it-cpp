@@ -1055,7 +1055,11 @@ the rows above document the canonical public families.
 For `UniqueFileLogger`, the last-file queries wait for the calling producer's
 writes to finish or be discarded. They return the last successfully written
 file, or an empty string if none exists. Rejection, eviction and failed writes
-preserve the previous path. A clear resets the history. The shared MPSC ring
+preserve the previous path. A new producer starts with empty history even
+when the OS reuses a thread ID. A forwarded record carries only the original
+thread ID. For last-file tracking, the original thread must log or query its
+path directly before it exits so the backend can identify its lifetime.
+A clear resets the history. The shared MPSC ring
 rejects the incoming task for both drop policies. The shared deque and dedicated
 executors evict the oldest queued task under `DropOldest`.
 

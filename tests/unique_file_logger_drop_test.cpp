@@ -1,5 +1,6 @@
 #include <atomic>
 #include <chrono>
+#include <cstdlib>
 #include <cstdint>
 #include <future>
 #include <thread>
@@ -41,6 +42,52 @@ namespace {
         std::ifstream input(path.c_str(), std::ios::binary);
         std::string text;
         return std::getline(input, text) && text == expected;
+    }
+
+    // The local static outlives the atexit callback. The producer's thread-local
+    // state, however, may already have been destroyed by the second call.
+    void write_at_exit() {
+        static logit::UniqueFileLogger logger("unique-exit-" +
+            std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()), false);
+        const logit::LogRecord record(logit::LogLevel::LOG_LVL_INFO, test_clock(),
+            "test.cpp", 1, "exit", "exit", "", -1, false);
+        logger.log(record, "exit");
+        assert(!logger.get_string_param(logit::LoggerParam::LastFilePath).empty());
+        assert(logger.clear_logs(logit::LogClearOptions()).ok);
+    }
+
+    void successive_producers(int index) {
+        // A dispatcher forwarding a record must not claim its origin's path.
+        auto* logger = LOGIT_GET_LOGGER_AS(index, logit::UniqueFileLogger);
+        assert(logger);
+        const auto forward = [&](const std::string& message) {
+            const logit::LogRecord record(logit::LogLevel::LOG_LVL_INFO, test_clock(),
+                "test.cpp", 1, "forward", message, "", index, false);
+            std::thread dispatcher([&] {
+                logger->log(record, message);
+                assert(last_file_is(index, ""));
+            });
+            dispatcher.join();
+            assert(last_file_is(index, message));
+        };
+        forward("forwarded");
+
+        // A platform may recycle the native ID as soon as the previous thread
+        // joins. No new producer may inherit that thread's successful path.
+        for (int i = 0; i != 4; ++i) {
+            std::thread next([&] {
+                assert(last_file_is(index, ""));
+                if (i % 2 == 0) {
+                    LOGIT_STREAM_INFO_TO(index) << "producer-" << i;
+                    assert(last_file_is(index, "producer-" + std::to_string(i)));
+                } else {
+                    forward("forwarded-" + std::to_string(i));
+                }
+            });
+            next.join();
+        }
+        assert(last_file_is(index, "forwarded"));
+        assert(LOGIT_CLEAR_LOGGER(index).ok);
     }
 
     void exercise(int index, bool dedicated, logit::QueuePolicy policy) {
@@ -119,6 +166,8 @@ namespace {
 }
 
 int main() {
+    write_at_exit();
+    assert(std::atexit(write_at_exit) == 0);
     LOGIT_SET_MAX_QUEUE(2);
     for (int index = 0; index != 2; ++index) {
         logit::UniqueFileLogger::Config config;
@@ -129,6 +178,7 @@ int main() {
         LOGIT_ADD_UNIQUE_FILE_LOGGER_CONFIG_SINGLE_MODE(config, "%v");
         exercise(index, config.use_dedicated_executor, logit::QueuePolicy::DropNewest);
         exercise(index, config.use_dedicated_executor, logit::QueuePolicy::DropOldest);
+        successive_producers(index);
     }
     LOGIT_SHUTDOWN();
 }

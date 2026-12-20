@@ -49,7 +49,8 @@ All notable changes to this project will be documented in this file.
   the registry before calling a backend and finish before backend shutdown.
 - Fixed last-file queries hanging after `UniqueFileLogger` drops a queued
   write. Each producer sees its last successfully written file or an empty
-  result if none succeeded.
+  result if none succeeded. A reused thread ID no longer exposes the
+  previous producer's path to a new thread.
 - Restored strict C++11 support for the shared POSIX crash handler and fixed
   the crash test with JSON enabled.
 - Corrected the MDBX clear regression to check the stored preview and full

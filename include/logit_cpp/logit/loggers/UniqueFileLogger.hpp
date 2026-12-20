@@ -231,7 +231,11 @@ namespace logit {
             {
                 std::lock_guard<std::mutex> lock(m_thread_log_info_mutex);
                 auto& slot = m_thread_log_info[record.thread_id];
-                if (!slot) slot = std::make_shared<ThreadLogInfo>();
+                if (!slot || slot->retired()) {
+                    // Pending jobs keep the retired producer's state alive.
+                    slot = std::make_shared<ThreadLogInfo>();
+                }
+                if (record.thread_id == std::this_thread::get_id()) slot->bind_producer();
                 info = slot;
             }
             if (!m_config.async) {
@@ -371,6 +375,31 @@ namespace logit {
         std::unique_ptr<detail::SingleThreadExecutor> m_executor; ///< Dedicated executor (null = use global).
 
         struct ThreadLogInfo {
+            // A native ID can be reused after join. Bind only on direct access,
+            // never to a dispatcher forwarding another thread's record. Both
+            // methods run under m_thread_log_info_mutex.
+            void bind_producer() {
+                if (bound) return;
+                // A static destructor can still write synchronously after the
+                // calling thread's non-trivial thread-local objects are gone.
+                static thread_local bool finished = false;
+                if (finished) return;
+                struct Lifetime {
+                    std::shared_ptr<Producer> token = std::make_shared<Producer>();
+                    ~Lifetime() { finished = true; }
+                };
+                static thread_local const Lifetime lifetime;
+                producer = lifetime.token;
+                bound = true;
+            }
+
+            bool retired() const noexcept {
+                return bound && producer.expired();
+            }
+
+            struct Producer {};
+            std::weak_ptr<Producer> producer;
+            bool bound = false;
             std::mutex mutex;
             std::condition_variable done;
             std::size_t pending = 0;
@@ -765,8 +794,9 @@ namespace logit {
             {
                 std::lock_guard<std::mutex> lock(m_thread_log_info_mutex);
                 const auto it = m_thread_log_info.find(std::this_thread::get_id());
-                if (it == m_thread_log_info.end() || !it->second) return {};
+                if (it == m_thread_log_info.end() || !it->second || it->second->retired()) return {};
                 info = it->second;
+                info->bind_producer();
             }
             std::unique_lock<std::mutex> lock(info->mutex);
             info->done.wait(lock, [&info]() { return info->pending == 0; });
