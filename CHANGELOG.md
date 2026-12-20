@@ -56,6 +56,11 @@ All notable changes to this project will be documented in this file.
   payload separately.
 - Fixed a race in the MPSC `TaskExecutor::wait()` completion barrier that could
   allow a wait to return before the final accepted task completed.
+- Fixed early return from asynchronous `OtlpHttpLogger::wait()` while a
+  dequeued batch was being encoded or a retry was pending. Intermediate
+  HTTP failures count as attempts and keep the request slot until completion.
+- Fixed Release tests for OTLP callbacks and floating-point attributes.
+  Bundled zstd now registers its own tool tests only when explicitly enabled.
 
 ## [v1.0.2] - 2026-09-19
 
