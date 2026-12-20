@@ -1,3 +1,11 @@
+# Test sources use assert() for both operations and their postconditions.
+# Keep the override local to this directory, including optimized builds.
+if(MSVC)
+    add_compile_options(/UNDEBUG)
+else()
+    add_compile_options(-UNDEBUG)
+endif()
+
 if(LOGIT_EMSCRIPTEN)
     add_executable(ems_console ems/console_smoke.cpp)
     target_link_libraries(ems_console PRIVATE log-it-cpp)

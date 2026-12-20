@@ -255,9 +255,9 @@ jobs:
           submodules: true
       - run: git submodule update --init --recursive
       - name: Configure MDBX
-        run: cmake -S . -B build-mdbx -DLOGIT_CPP_BUILD_TESTS=ON -DLOGIT_CPP_BUILD_EXAMPLES=ON -DLOGIT_WITH_MDBX=ON -DLOGIT_USE_SUBMODULES=ON -DCMAKE_CXX_STANDARD=17
+        run: cmake -S . -B build-mdbx -DLOGIT_CPP_BUILD_TESTS=ON -DLOGIT_CPP_BUILD_EXAMPLES=ON -DLOGIT_WITH_MDBX=ON -DLOGIT_USE_SUBMODULES=ON -DCMAKE_CXX_STANDARD=17 -DCMAKE_BUILD_TYPE=Release
       - name: Build MDBX
-        run: cmake --build build-mdbx
+        run: cmake --build build-mdbx --parallel 2
       - name: Test MDBX
         run: ctest --test-dir build-mdbx --output-on-failure -R mdbx_logger_test
       - name: Upload logs

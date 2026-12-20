@@ -3,6 +3,10 @@
 
 #ifdef LOGIT_WITH_MDBX
 
+#ifdef NDEBUG
+#error "MDBX test assertions must remain enabled in optimized builds"
+#endif
+
 #include <cassert>
 #include <cstdio>
 #include <iostream>
