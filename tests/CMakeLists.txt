@@ -96,6 +96,7 @@ else()
         single_thread_executor_test.cpp
         task_executor_resize_race_test.cpp
         task_executor_wait_barrier_test.cpp
+        unique_file_logger_drop_test.cpp
         unique_file_logger_file_api_test.cpp
         unique_file_logger_set_queue_config_test.cpp
         windows_debug_logger_set_queue_config_test.cpp
@@ -153,7 +154,8 @@ else()
         if(test_name STREQUAL "logger_legacy_targeted_path_test")
             target_compile_definitions(${test_name} PRIVATE LOGIT_BENCH_LEGACY_REGISTRY=1)
         endif()
-        if(test_name STREQUAL "console_logger_async_output_test")
+        if(test_name STREQUAL "console_logger_async_output_test" OR
+           test_name STREQUAL "unique_file_logger_drop_test")
             set_tests_properties(${test_name} PROPERTIES TIMEOUT 40 LABELS "tsan")
         endif()
         if(test_name STREQUAL "task_executor_wait_barrier_test")

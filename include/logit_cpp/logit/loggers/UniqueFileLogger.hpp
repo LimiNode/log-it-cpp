@@ -9,6 +9,7 @@
 #include <iostream>
 #include <fstream>
 #include <mutex>
+#include <condition_variable>
 #include <atomic>
 #include <queue>
 #include <functional>
@@ -159,13 +160,7 @@ namespace logit {
                 std::lock_guard<std::mutex> lifecycle_lock(m_lifecycle_mutex);
                 if (m_shutdown.load(std::memory_order_acquire)) return;
 
-                if (m_config.async) {
-                    if (m_executor) {
-                        m_executor->wait();
-                    } else {
-                        detail::TaskExecutor::get_instance().wait();
-                    }
-                }
+                wait_locked();
 
                 {
                     std::lock_guard<std::mutex> lock(m_mutex);
@@ -206,8 +201,8 @@ namespace logit {
                 return false;
             }
 
-            std::lock_guard<std::mutex> lock(m_mutex);
-
+            // These fields and executor ownership are protected by the lifecycle
+            // lock. A policy change must not wait behind file I/O.
             m_config.queue_capacity = queue_capacity;
             m_config.queue_policy = queue_policy;
 
@@ -230,88 +225,23 @@ namespace logit {
         void log(const LogRecord& record, const std::string& message) override {
             std::lock_guard<std::mutex> lifecycle_lock(m_lifecycle_mutex);
             if (m_shutdown.load(std::memory_order_acquire)) return;
-            auto thread_id = record.thread_id;
             m_last_log_ts = record.timestamp_ms;
             m_last_log_mono_ts = LOGIT_MONOTONIC_MS();
+            std::shared_ptr<ThreadLogInfo> info;
+            {
+                std::lock_guard<std::mutex> lock(m_thread_log_info_mutex);
+                auto& slot = m_thread_log_info[record.thread_id];
+                if (!slot) slot = std::make_shared<ThreadLogInfo>();
+                info = slot;
+            }
             if (!m_config.async) {
-                std::lock_guard<std::mutex> lock(m_mutex);
-                std::string file_path;
-                try {
-                    file_path = write_log(message, record.timestamp_ms);
-                } catch (const std::exception& e) {
-                    file_path.clear();
-                    std::cerr << "Log error: " << e.what() << std::endl;
-                }
-
-                std::unique_lock<std::mutex> info_lock(m_thread_log_info_mutex);
-                auto it = m_thread_log_info.find(thread_id);
-                if (it == m_thread_log_info.end()) {
-                    if (!file_path.empty()) {
-                        m_thread_log_info[thread_id] = {0, file_path, get_file_name(file_path)};
-                    } else {
-                        m_thread_log_info[thread_id] = {0, "Not available", "Not available"};
-                    }
-                    return;
-                }
-
-                if (!file_path.empty()) {
-                    it->second.last_file_path = file_path;
-                    it->second.last_file_name = get_file_name(file_path);
-                } else {
-                    it->second.last_file_path = "Not available";
-                    it->second.last_file_name = "Not available";
-                }
-
-                m_pending_logs_cv.notify_all();
-                info_lock.unlock();
-
-                try {
-                    remove_old_logs();
-                } catch (const std::exception& e) {
-                    std::cerr << "Log error: " << e.what() << std::endl;
-                }
+                write_and_publish(*info, message, record.timestamp_ms);
                 return;
             }
 
-            std::unique_lock<std::mutex> info_lock(m_thread_log_info_mutex);
-            m_thread_log_info[thread_id].pending_logs++;
-            info_lock.unlock();
-
-            auto timestamp_ms = record.timestamp_ms;
-            auto async_task = [this, message, timestamp_ms, thread_id]() {
-                std::lock_guard<std::mutex> lock(m_mutex);
-                std::string file_path;
-                try {
-                    file_path = write_log(message, timestamp_ms);
-                } catch (const std::exception& e) {
-                    file_path.clear();
-                    std::cerr << "Async log error: " << e.what() << std::endl;
-                }
-
-                std::unique_lock<std::mutex> info_lock(m_thread_log_info_mutex);
-                auto it = m_thread_log_info.find(thread_id);
-                if (it == m_thread_log_info.end()) return;
-
-                if (!file_path.empty()) {
-                    it->second.last_file_path = file_path;
-                    it->second.last_file_name = get_file_name(file_path);
-                } else {
-                    it->second.last_file_path = "Not available";
-                    it->second.last_file_name = "Not available";
-                }
-                it->second.pending_logs--;
-
-                if (it->second.pending_logs == 0) {
-                    m_pending_logs_cv.notify_all();
-                }
-                info_lock.unlock();
-
-                try {
-                    remove_old_logs();
-                } catch (const std::exception& e) {
-                    std::cerr << "Async log error: " << e.what() << std::endl;
-                }
-            };
+            // Enqueue without the producer lock. Eviction can destroy another
+            // pending write for this same producer inside add_task().
+            PendingWrite async_task(*this, std::move(info), message, record.timestamp_ms);
             if (m_executor) {
                 m_executor->add_task(std::move(async_task));
             } else {
@@ -375,20 +305,15 @@ namespace logit {
         /// \brief Waits for all asynchronous tasks to complete.
         void wait() override {
             std::lock_guard<std::mutex> lifecycle_lock(m_lifecycle_mutex);
-            if (!m_config.async) return;
-            if (m_executor) {
-                m_executor->wait();
-            } else {
-                detail::TaskExecutor::get_instance().wait();
-            }
+            wait_locked();
         }
 
         /// \brief Clears managed unique log files.
         LogClearResult clear_logs(const LogClearOptions& options = LogClearOptions()) override {
             (void)options;
-            wait();
-
+            // Keep admission closed from the drain through the history reset.
             std::lock_guard<std::mutex> lifecycle_lock(m_lifecycle_mutex);
+            wait_locked();
             LogClearResult result;
             if (m_shutdown.load(std::memory_order_acquire)) {
                 result.ok = false;
@@ -446,25 +371,49 @@ namespace logit {
         std::unique_ptr<detail::SingleThreadExecutor> m_executor; ///< Dedicated executor (null = use global).
 
         struct ThreadLogInfo {
-            int pending_logs;
+            std::mutex mutex;
+            std::condition_variable done;
+            std::size_t pending = 0;
             std::string last_file_path;
-            std::string last_file_name;
-
-            ThreadLogInfo() : pending_logs(0) {}
-
-            ThreadLogInfo(
-                    const int pending_logs,
-                    const std::string last_file_path,
-                    const std::string last_file_name) :
-                pending_logs(pending_logs),
-                last_file_path(last_file_path),
-                last_file_name(last_file_name) {
-            }
         };
 
-        mutable std::mutex m_thread_log_info_mutex; ///< Mutex to protect access to thread log information.
-        mutable std::condition_variable m_pending_logs_cv; ///< Condition variable to wait for pending logs to finish.
-        std::unordered_map<std::thread::id, ThreadLogInfo> m_thread_log_info; ///< Map to store log information per thread.
+        // Each live copy owns one wait obligation. Moving a task transfers it.
+        // Destruction on rejection, eviction or failure uses only producer state,
+        // which outlives the logger if an executor retires its last copy later.
+        class PendingWrite {
+        public:
+            PendingWrite(UniqueFileLogger& logger, std::shared_ptr<ThreadLogInfo> info,
+                         const std::string& message, int64_t timestamp_ms)
+                : m_logger(logger), m_info(std::move(info)),
+                  m_message(message), m_timestamp_ms(timestamp_ms) {
+                std::lock_guard<std::mutex> lock(m_info->mutex);
+                ++m_info->pending;
+            }
+
+            PendingWrite(const PendingWrite& other)
+                : PendingWrite(other.m_logger, other.m_info, other.m_message, other.m_timestamp_ms) {}
+
+            PendingWrite(PendingWrite&&) = default;
+
+            ~PendingWrite() {
+                if (!m_info) return;
+                std::lock_guard<std::mutex> lock(m_info->mutex);
+                if (--m_info->pending == 0) m_info->done.notify_all();
+            }
+
+            void operator()() const {
+                m_logger.write_and_publish(*m_info, m_message, m_timestamp_ms);
+            }
+
+        private:
+            UniqueFileLogger& m_logger;
+            std::shared_ptr<ThreadLogInfo> m_info;
+            std::string m_message;
+            int64_t m_timestamp_ms;
+        };
+
+        mutable std::mutex m_thread_log_info_mutex;
+        std::unordered_map<std::thread::id, std::shared_ptr<ThreadLogInfo>> m_thread_log_info;
 
         std::atomic<int64_t> m_last_log_ts = ATOMIC_VAR_INIT(0); ///< Timestamp of the last log.
         std::atomic<int64_t> m_last_log_mono_ts = ATOMIC_VAR_INIT(0); ///< Timestamp of the last log.
@@ -488,6 +437,31 @@ namespace logit {
             config.queue_capacity = queue_capacity;
             config.queue_policy = queue_policy;
             return config;
+        }
+
+        void wait_locked() {
+            if (!m_config.async) return;
+            if (m_executor) {
+                m_executor->wait();
+            } else {
+                detail::TaskExecutor::get_instance().wait();
+            }
+        }
+
+        void write_and_publish(ThreadLogInfo& info, const std::string& message, int64_t timestamp_ms) {
+            std::lock_guard<std::mutex> lock(m_mutex);
+            try {
+                std::string path = write_log(message, timestamp_ms);
+                std::lock_guard<std::mutex> info_lock(info.mutex);
+                info.last_file_path.swap(path);
+            } catch (const std::exception& e) {
+                std::cerr << "Log error: " << e.what() << std::endl;
+            }
+            try {
+                remove_old_logs();
+            } catch (const std::exception& e) {
+                std::cerr << "Log error: " << e.what() << std::endl;
+            }
         }
 
         /// \brief Starts the logging process by initializing the directory and removing old logs.
@@ -533,6 +507,9 @@ namespace logit {
             }
             file.write(message.data(), message.size());
             file.close();
+            if (!file) {
+                throw std::runtime_error("Failed to write log file: " + file_path);
+            }
             return file_path;
         }
 
@@ -551,7 +528,8 @@ namespace logit {
         std::string format_timestamp(const int64_t& timestamp_ms) const {
             const auto dt = time_shield::to_date_time_ms<time_shield::DateTimeStruct>(timestamp_ms);
             char buffer[32] = {0};
-            snprintf(buffer, sizeof(buffer), "%lld-%.2d-%.2d_%.2d-%.2d-%.2d-%.3d", dt.year, dt.mon, dt.day, dt.hour, dt.min, dt.sec, dt.ms);
+            snprintf(buffer, sizeof(buffer), "%lld-%.2d-%.2d_%.2d-%.2d-%.2d-%.3d",
+                     static_cast<long long>(dt.year), dt.mon, dt.day, dt.hour, dt.min, dt.sec, dt.ms);
             return std::string(buffer);
         }
 
@@ -775,44 +753,24 @@ namespace logit {
             return LOGIT_CURRENT_TIMESTAMP_MS();
         }
 
-        /// \brief Retrieves the last log file name for the calling thread.
-        ///
-        /// This method waits until all pending log messages for the calling thread have been processed.
-        /// It then returns the name of the last file that the calling thread wrote a log message to.
-        ///
-        /// \return The last log file name for the calling thread, or an empty string if none exists.
+        /// \brief Returns the name of the last successful write by this producer.
         std::string get_last_log_file_name() const {
-            auto thread_id = std::this_thread::get_id();
-            std::unique_lock<std::mutex> lock(m_thread_log_info_mutex);
-            m_pending_logs_cv.wait(lock, [this, thread_id]() {
-                auto it = m_thread_log_info.find(thread_id);
-                return it == m_thread_log_info.end() || it->second.pending_logs == 0;
-            });
-            auto it = m_thread_log_info.find(thread_id);
-            if (it != m_thread_log_info.end()) {
-                return it->second.last_file_name;
-            }
-            return std::string();
+            const std::string path = get_last_log_file_path();
+            return path.empty() ? std::string() : get_file_name(path);
         }
 
-        /// \brief Retrieves the last log file path for the calling thread.
-        ///
-        /// This method waits until all pending log messages for the calling thread have been processed.
-        /// It then returns the path of the last file that the calling thread wrote a log message to.
-        ///
-        /// \return The last log file path for the calling thread, or an empty string if none exists.
+        /// \brief Waits for writes or discards and returns an empty path before the first success.
         std::string get_last_log_file_path() const {
-            auto thread_id = std::this_thread::get_id();
-            std::unique_lock<std::mutex> lock(m_thread_log_info_mutex);
-            m_pending_logs_cv.wait(lock, [this, thread_id]() {
-                auto it = m_thread_log_info.find(thread_id);
-                return it == m_thread_log_info.end() || it->second.pending_logs == 0;
-            });
-            auto it = m_thread_log_info.find(thread_id);
-            if (it != m_thread_log_info.end()) {
-                return it->second.last_file_path;
+            std::shared_ptr<ThreadLogInfo> info;
+            {
+                std::lock_guard<std::mutex> lock(m_thread_log_info_mutex);
+                const auto it = m_thread_log_info.find(std::this_thread::get_id());
+                if (it == m_thread_log_info.end() || !it->second) return {};
+                info = it->second;
             }
-            return std::string();
+            std::unique_lock<std::mutex> lock(info->mutex);
+            info->done.wait(lock, [&info]() { return info->pending == 0; });
+            return info->last_file_path;
         }
 
         /// \brief Retrieves the timestamp of the last log.

@@ -1028,6 +1028,13 @@ the rows above document the canonical public families.
 | `LOGIT_WAIT()` | Wait for all asynchronous loggers to finish. |
 | `LOGIT_SHUTDOWN()` | Shut down the logging system. |
 
+For `UniqueFileLogger`, the last-file queries wait for the calling producer's
+writes to finish or be discarded. They return the last successfully written
+file, or an empty string if none exists. Rejection, eviction and failed writes
+preserve the previous path. A clear resets the history. The shared MPSC ring
+rejects the incoming task for both drop policies. The shared deque and dedicated
+executors evict the oldest queued task under `DropOldest`.
+
 ---
 
 ## Installation
