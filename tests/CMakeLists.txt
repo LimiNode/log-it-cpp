@@ -18,6 +18,7 @@ else()
         compiled_level_test.cpp
         configuration_contract_test.cpp
         configuration_json_test.cpp
+        console_logger_async_output_test.cpp
         configuration_registration_test.cpp
         console_logger_dedicated_config_test.cpp
         console_logger_stream_test.cpp
@@ -143,6 +144,9 @@ else()
         endif()
         if(test_name STREQUAL "logger_legacy_targeted_path_test")
             target_compile_definitions(${test_name} PRIVATE LOGIT_BENCH_LEGACY_REGISTRY=1)
+        endif()
+        if(test_name STREQUAL "console_logger_async_output_test")
+            set_tests_properties(${test_name} PROPERTIES TIMEOUT 40 LABELS "tsan")
         endif()
         if(test_name STREQUAL "task_executor_wait_barrier_test")
             set_tests_properties(${test_name} PROPERTIES TIMEOUT 30)
