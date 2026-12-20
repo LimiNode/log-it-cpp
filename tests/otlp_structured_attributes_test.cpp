@@ -81,7 +81,16 @@ int main() {
         std::vector<logit::VariableValue> args;
         args.push_back(logit::VariableValue("px", 3.14));
         std::string json = serialize_single(make_item_with_args(args), config);
-        assert(json_contains(json, "\"key\":\"logit.arg.px\",\"value\":{\"doubleValue\":3.14}"));
+        // max_digits10 may include trailing digits. Require an unquoted
+        // number that round-trips exactly and consumes the entire token.
+        const std::string prefix = "\"key\":\"logit.arg.px\",\"value\":{\"doubleValue\":";
+        const auto start = json.find(prefix);
+        assert(start != std::string::npos);
+        const auto first = start + prefix.size();
+        std::size_t consumed = 0;
+        const double value = std::stod(json.substr(first), &consumed);
+        assert(value == 3.14);
+        assert(json.compare(first + consumed, 2, "}}") == 0);
     }
 
     // double NaN
