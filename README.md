@@ -473,6 +473,17 @@ limitations.
 `LOGIT_CLEAR_ALL_LOGGERS` clear supported in-memory or persisted records and
 return a `LogClearResult` describing the outcome.
 
+An asynchronous console write captures its stream, color and timestamp at
+submission. A stalled stream no longer holds the configuration lock. Producers
+can enqueue while capacity is available. The configured overflow policy still
+applies when full. Other tasks on the same worker still wait for that write.
+Use a dedicated executor to isolate a slow console from other backends.
+
+Keep caller-owned streams alive through `wait()` or `shutdown()`, including
+streams removed by `set_config()`. These calls drain earlier configurations
+too. Synchronous writes, retiring a dedicated worker and draining can still
+wait indefinitely for an unresponsive stream.
+
 - **Rotating File Logs**:
 
   Automatic file rotation based on size with optional asynchronous compression using gzip or zstd.
