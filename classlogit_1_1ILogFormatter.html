@@ -146,6 +146,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a45d99917eeb9e9f6901f986d2c82f29c" id="r_a45d99917eeb9e9f6901f986d2c82f29c"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45d99917eeb9e9f6901f986d2c82f29c">is_passthrough</a> () const noexcept</td></tr>
 <tr class="memdesc:a45d99917eeb9e9f6901f986d2c82f29c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates whether the formatter returns the message unchanged.  <br /></td></tr>
 <tr class="separator:a45d99917eeb9e9f6901f986d2c82f29c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4eb4413273a0a0eea7543e22e77297fb" id="r_a4eb4413273a0a0eea7543e22e77297fb"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4eb4413273a0a0eea7543e22e77297fb">supports_concurrent_format</a> () const noexcept</td></tr>
+<tr class="memdesc:a4eb4413273a0a0eea7543e22e77297fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates whether formatting may run concurrently with dispatch configuration.  <br /></td></tr>
+<tr class="separator:a4eb4413273a0a0eea7543e22e77297fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Interface for formatting log records. </p>
@@ -279,6 +282,36 @@ Public Member Functions</h2></td></tr>
 </dl>
 
 <p>Implemented in <a class="el" href="classlogit_1_1SimpleLogFormatter.html#a8537bca0caaec144f32e715a6f45f182">logit::SimpleLogFormatter</a>.</p>
+
+</div>
+</div>
+<a id="a4eb4413273a0a0eea7543e22e77297fb" name="a4eb4413273a0a0eea7543e22e77297fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eb4413273a0a0eea7543e22e77297fb">&#9670;&#160;</a></span>supports_concurrent_format()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool logit::ILogFormatter::supports_concurrent_format </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indicates whether formatting may run concurrently with dispatch configuration. </p>
+<p>Returning true opts this formatter into the <code><a class="el" href="classlogit_1_1Logger.html" title="Singleton class managing multiple loggers and formatters.">Logger</a></code> lock-elision path. Implementations must be safe for concurrent <code><a class="el" href="#ae513f0253954fd91a0cbbec91fe2d333" title="Formats a log record into a string.">format()</a></code> calls and for concurrent calls to their configuration methods, including <code><a class="el" href="#afa1b2041f08d8f4c3c1673d79d5b28e9" title="Sets the timestamp offset for log formatting.">set_timestamp_offset()</a></code>. The default keeps the existing serialized behavior for custom formatters. </p><dl class="section return"><dt>Returns</dt><dd>True only when concurrent formatting and reconfiguration are safe. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="ILogFormatter_8hpp_source.html#l00054">54</a> of file <a class="el" href="ILogFormatter_8hpp_source.html">ILogFormatter.hpp</a>.</p>
 
 </div>
 </div>

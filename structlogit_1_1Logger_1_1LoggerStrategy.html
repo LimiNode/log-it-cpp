@@ -124,18 +124,27 @@ $(function(){initNavTree('structlogit_1_1Logger_1_1LoggerStrategy.html',''); ini
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a8aa5132097aec9c2a87f31e27d71334a" id="r_a8aa5132097aec9c2a87f31e27d71334a"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classlogit_1_1ILogger.html">ILogger</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8aa5132097aec9c2a87f31e27d71334a">logger</a></td></tr>
-<tr class="memdesc:a8aa5132097aec9c2a87f31e27d71334a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The logger instance.  <br /></td></tr>
-<tr class="separator:a8aa5132097aec9c2a87f31e27d71334a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abaf5e1df5fa69c07fd7a6240a328263a" id="r_abaf5e1df5fa69c07fd7a6240a328263a"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classlogit_1_1ILogFormatter.html">ILogFormatter</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abaf5e1df5fa69c07fd7a6240a328263a">formatter</a></td></tr>
-<tr class="memdesc:abaf5e1df5fa69c07fd7a6240a328263a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The formatter instance.  <br /></td></tr>
-<tr class="separator:abaf5e1df5fa69c07fd7a6240a328263a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acab50cfb2dfccb432caccd103fff5ea3" id="r_acab50cfb2dfccb432caccd103fff5ea3"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classlogit_1_1ILogger.html">ILogger</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acab50cfb2dfccb432caccd103fff5ea3">logger</a></td></tr>
+<tr class="memdesc:acab50cfb2dfccb432caccd103fff5ea3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The logger instance.  <br /></td></tr>
+<tr class="separator:acab50cfb2dfccb432caccd103fff5ea3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9265e8cf65858c99fab0236f4eeebac9" id="r_a9265e8cf65858c99fab0236f4eeebac9"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classlogit_1_1ILogFormatter.html">ILogFormatter</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9265e8cf65858c99fab0236f4eeebac9">formatter</a></td></tr>
+<tr class="memdesc:a9265e8cf65858c99fab0236f4eeebac9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The formatter instance.  <br /></td></tr>
+<tr class="separator:a9265e8cf65858c99fab0236f4eeebac9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0dea953360b362f85834daed8bc37cf" id="r_ad0dea953360b362f85834daed8bc37cf"><td class="memItemLeft" align="right" valign="top">const void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0dea953360b362f85834daed8bc37cf">logger_identity</a> = nullptr</td></tr>
+<tr class="memdesc:ad0dea953360b362f85834daed8bc37cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most-derived backend object address.  <br /></td></tr>
+<tr class="separator:ad0dea953360b362f85834daed8bc37cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9ec45f5045353795696704c530a3591" id="r_ab9ec45f5045353795696704c530a3591"><td class="memItemLeft" align="right" valign="top">const void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9ec45f5045353795696704c530a3591">formatter_identity</a> = nullptr</td></tr>
+<tr class="memdesc:ab9ec45f5045353795696704c530a3591"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most-derived formatter object address.  <br /></td></tr>
+<tr class="separator:ab9ec45f5045353795696704c530a3591"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7dafd35fddef89f1a6abce8fac876fcd" id="r_a7dafd35fddef89f1a6abce8fac876fcd"><td class="memItemLeft" align="right" valign="top">std::atomic&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7dafd35fddef89f1a6abce8fac876fcd">single_mode</a> {false}</td></tr>
 <tr class="memdesc:a7dafd35fddef89f1a6abce8fac876fcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flag indicating if the logger is in single mode.  <br /></td></tr>
 <tr class="separator:a7dafd35fddef89f1a6abce8fac876fcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a809e6935ea3b3c17ca6fe2d5e8da3201" id="r_a809e6935ea3b3c17ca6fe2d5e8da3201"><td class="memItemLeft" align="right" valign="top">std::atomic&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a809e6935ea3b3c17ca6fe2d5e8da3201">enabled</a> {true}</td></tr>
 <tr class="memdesc:a809e6935ea3b3c17ca6fe2d5e8da3201"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flag indicating if the logger is enabled.  <br /></td></tr>
 <tr class="separator:a809e6935ea3b3c17ca6fe2d5e8da3201"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3414e26ef43afb95e6543d93daef17f" id="r_ae3414e26ef43afb95e6543d93daef17f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3414e26ef43afb95e6543d93daef17f">concurrent_dispatch</a> = false</td></tr>
+<tr class="memdesc:ae3414e26ef43afb95e6543d93daef17f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit formatter/backend lock-elision capability.  <br /></td></tr>
+<tr class="separator:ae3414e26ef43afb95e6543d93daef17f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a35f1350858616f7b4ec8430114362d2c" id="r_a35f1350858616f7b4ec8430114362d2c"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35f1350858616f7b4ec8430114362d2c">exec_mx</a></td></tr>
 <tr class="memdesc:a35f1350858616f7b4ec8430114362d2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Protects formatter+logger invocation.  <br /></td></tr>
 <tr class="separator:a35f1350858616f7b4ec8430114362d2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -143,8 +152,26 @@ Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Structure to hold a logger-formatter pair. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00550">550</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00710">710</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ae3414e26ef43afb95e6543d93daef17f" name="ae3414e26ef43afb95e6543d93daef17f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3414e26ef43afb95e6543d93daef17f">&#9670;&#160;</a></span>concurrent_dispatch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool logit::Logger::LoggerStrategy::concurrent_dispatch = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Explicit formatter/backend lock-elision capability. </p>
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00717">717</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a809e6935ea3b3c17ca6fe2d5e8da3201" name="a809e6935ea3b3c17ca6fe2d5e8da3201"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a809e6935ea3b3c17ca6fe2d5e8da3201">&#9670;&#160;</a></span>enabled</h2>
 
@@ -159,7 +186,7 @@ Public Attributes</h2></td></tr>
 
 <p>Flag indicating if the logger is enabled. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00554">554</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00716">716</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -185,43 +212,79 @@ Public Attributes</h2></td></tr>
 
 <p>Protects formatter+logger invocation. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00555">555</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00718">718</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
-<a id="abaf5e1df5fa69c07fd7a6240a328263a" name="abaf5e1df5fa69c07fd7a6240a328263a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abaf5e1df5fa69c07fd7a6240a328263a">&#9670;&#160;</a></span>formatter</h2>
+<a id="a9265e8cf65858c99fab0236f4eeebac9" name="a9265e8cf65858c99fab0236f4eeebac9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9265e8cf65858c99fab0236f4eeebac9">&#9670;&#160;</a></span>formatter</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::unique_ptr&lt;<a class="el" href="classlogit_1_1ILogFormatter.html">ILogFormatter</a>&gt; logit::Logger::LoggerStrategy::formatter</td>
+          <td class="memname">std::shared_ptr&lt;<a class="el" href="classlogit_1_1ILogFormatter.html">ILogFormatter</a>&gt; logit::Logger::LoggerStrategy::formatter</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>The formatter instance. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00552">552</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00712">712</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a8aa5132097aec9c2a87f31e27d71334a" name="a8aa5132097aec9c2a87f31e27d71334a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8aa5132097aec9c2a87f31e27d71334a">&#9670;&#160;</a></span>logger</h2>
+<a id="ab9ec45f5045353795696704c530a3591" name="ab9ec45f5045353795696704c530a3591"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9ec45f5045353795696704c530a3591">&#9670;&#160;</a></span>formatter_identity</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::unique_ptr&lt;<a class="el" href="classlogit_1_1ILogger.html">ILogger</a>&gt; logit::Logger::LoggerStrategy::logger</td>
+          <td class="memname">const void* logit::Logger::LoggerStrategy::formatter_identity = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Most-derived formatter object address. </p>
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00714">714</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acab50cfb2dfccb432caccd103fff5ea3" name="acab50cfb2dfccb432caccd103fff5ea3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acab50cfb2dfccb432caccd103fff5ea3">&#9670;&#160;</a></span>logger</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;<a class="el" href="classlogit_1_1ILogger.html">ILogger</a>&gt; logit::Logger::LoggerStrategy::logger</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>The logger instance. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00551">551</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00711">711</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ad0dea953360b362f85834daed8bc37cf" name="ad0dea953360b362f85834daed8bc37cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0dea953360b362f85834daed8bc37cf">&#9670;&#160;</a></span>logger_identity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const void* logit::Logger::LoggerStrategy::logger_identity = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Most-derived backend object address. </p>
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00713">713</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -239,7 +302,7 @@ Public Attributes</h2></td></tr>
 
 <p>Flag indicating if the logger is in single mode. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00553">553</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00715">715</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>

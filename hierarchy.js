@@ -18,7 +18,29 @@ var hierarchy =
     [ "logit::SyslogLogger::Config", "structlogit_1_1SyslogLogger_1_1Config.html", null ],
     [ "logit::UniqueFileLogger::Config", "structlogit_1_1UniqueFileLogger_1_1Config.html", null ],
     [ "logit::WindowsDebugLogger::Config", "structlogit_1_1WindowsDebugLogger_1_1Config.html", null ],
+    [ "logit::ConfigurationBindingResolver", "classlogit_1_1ConfigurationBindingResolver.html", null ],
+    [ "logit::ConfigurationBindingSet", "classlogit_1_1ConfigurationBindingSet.html", null ],
+    [ "logit::ConfigurationDiagnostic", "structlogit_1_1ConfigurationDiagnostic.html", null ],
+    [ "logit::ConfigurationDiagnostics", "classlogit_1_1ConfigurationDiagnostics.html", null ],
+    [ "logit::ConfigurationDocument", "structlogit_1_1ConfigurationDocument.html", null ],
+    [ "logit::ConfigurationFormatterSpec", "structlogit_1_1ConfigurationFormatterSpec.html", null ],
+    [ "logit::ConfigurationLoggerFactory", "classlogit_1_1ConfigurationLoggerFactory.html", [
+      [ "logit::BuiltinConfigurationLoggerFactory", "classlogit_1_1BuiltinConfigurationLoggerFactory.html", null ]
+    ] ],
+    [ "logit::ConfigurationLoggerSpec", "structlogit_1_1ConfigurationLoggerSpec.html", null ],
+    [ "logit::ConfigurationMaterializedLogger", "structlogit_1_1ConfigurationMaterializedLogger.html", null ],
+    [ "logit::ConfigurationMaterializer", "classlogit_1_1ConfigurationMaterializer.html", [
+      [ "logit::BuiltinConfigurationMaterializer", "classlogit_1_1BuiltinConfigurationMaterializer.html", null ]
+    ] ],
+    [ "logit::ConfigurationPlan", "structlogit_1_1ConfigurationPlan.html", null ],
+    [ "logit::ConfigurationPreparedLogger", "structlogit_1_1ConfigurationPreparedLogger.html", null ],
+    [ "logit::ConfigurationPreparedSet", "structlogit_1_1ConfigurationPreparedSet.html", null ],
+    [ "logit::ConfigurationRegistrationEntryOptions", "structlogit_1_1ConfigurationRegistrationEntryOptions.html", null ],
+    [ "logit::ConfigurationRegistrationResult", "structlogit_1_1ConfigurationRegistrationResult.html", null ],
+    [ "logit::ConfigurationStrategySpec", "structlogit_1_1ConfigurationStrategySpec.html", null ],
+    [ "logit::ConfigurationValue", "classlogit_1_1ConfigurationValue.html", null ],
     [ "logit::ConsoleStreamRoute", "structlogit_1_1ConsoleStreamRoute.html", null ],
+    [ "logit::ConfigurationBindingSet::Entry", "structlogit_1_1ConfigurationBindingSet_1_1Entry.html", null ],
     [ "logit::PrometheusRegistry::Entry", "structlogit_1_1PrometheusRegistry_1_1Entry.html", null ],
     [ "std::error_category", null, [
       [ "CustomErrorCategory", "classCustomErrorCategory.html", null ]
@@ -73,7 +95,9 @@ var hierarchy =
     [ "logit::PatternCompiler", "classlogit_1_1PatternCompiler.html", null ],
     [ "logit::MdbxLogger::Payload", "structlogit_1_1MdbxLogger_1_1Payload.html", null ],
     [ "logit::MdbxLogger::PayloadView", "structlogit_1_1MdbxLogger_1_1PayloadView.html", null ],
-    [ "logit::ConsoleLogger::PendingEnqueue", "classlogit_1_1ConsoleLogger_1_1PendingEnqueue.html", null ],
+    [ "logit::ConsoleLogger::PendingDispatch", "classlogit_1_1ConsoleLogger_1_1PendingDispatch.html", null ],
+    [ "logit::UniqueFileLogger::PendingWrite", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html", null ],
+    [ "logit::UniqueFileLogger::ThreadLogInfo::Producer", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo_1_1Producer.html", null ],
     [ "logit::PrometheusLabel", "structlogit_1_1PrometheusLabel.html", null ],
     [ "logit::PrometheusLoggerMetrics", "classlogit_1_1PrometheusLoggerMetrics.html", null ],
     [ "logit::PrometheusMetricFamily", "structlogit_1_1PrometheusMetricFamily.html", null ],

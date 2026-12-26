@@ -115,9 +115,9 @@ $(function(){initNavTree('md_docs_2adr_2README.html',''); initResizable(true); }
   <div class="headertitle"><div class="title">Architecture Decision Records</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md104"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md154"></a></p>
 <p>Architecture Decision Records (ADRs) capture decisions that should remain discoverable after the implementation or the original discussion changes. They complement the roadmap: the roadmap says <b>what is next</b>, while an ADR explains <b>why the current boundary or trade-off exists</b>.</p>
-<h1><a class="anchor" id="autotoc_md105"></a>
+<h1><a class="anchor" id="autotoc_md155"></a>
 Statuses</h1>
 <ul>
 <li><b>Proposed</b> — under discussion; do not treat it as a public contract.</li>
@@ -125,7 +125,7 @@ Statuses</h1>
 <li><b>Superseded</b> — replaced by a newer ADR; retain it for historical context.</li>
 <li><b>Rejected</b> — considered and intentionally not adopted.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md106"></a>
+<h1><a class="anchor" id="autotoc_md156"></a>
 Creating an ADR</h1>
 <ol type="1">
 <li>Copy <a class="el" href="md_docs_2adr_20000-template.html"><code>0000-template.md</code></a> to the next zero-padded number.</li>
@@ -134,14 +134,23 @@ Creating an ADR</h1>
 <li>Update the implementation and user-facing documentation in the same change when the decision changes a public contract.</li>
 <li>Link a superseding ADR instead of rewriting an accepted historical record.</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md107"></a>
+<h1><a class="anchor" id="autotoc_md157"></a>
 Accepted decisions</h1>
 <ul>
 <li><a class="el" href="md_docs_2adr_20001-aggregate-first-public-headers.html">0001 — Aggregate-first public headers and API boundary</a></li>
 <li><a class="el" href="md_docs_2adr_20002-async-executor-model.html">0002 — Shared and dedicated asynchronous executors</a></li>
 <li><a class="el" href="md_docs_2adr_20003-immutable-registry-snapshots.html">0003 — Immutable logger registry snapshots</a></li>
 <li><a class="el" href="md_docs_2adr_20004-timeshield-compatibility.html">0004 — TimeShield compatibility and dependency reuse</a></li>
-<li><a class="el" href="md_docs_2adr_20005-benchmark-methodology.html">0005 — Benchmark evidence and comparison methodology</a> </li>
+<li><a class="el" href="md_docs_2adr_20005-benchmark-methodology.html">0005 — Benchmark evidence and comparison methodology</a></li>
+<li><a class="el" href="md_docs_2adr_20006-concurrent-dispatch-capability.html">0006 — Explicit capability for concurrent dispatch</a></li>
+<li><a class="el" href="md_docs_2adr_20007-transparent-compressed-file-reads.html">0007 — Transparent compressed-file reads</a></li>
+<li><a class="el" href="md_docs_2adr_20008-binary-log-record-format-research.html">0008 — Binary log record format research prototype</a></li>
+<li><a class="el" href="md_docs_2adr_20010-atomic-configuration-registration.html">0010 — Atomic registration of prepared configuration batches</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md158"></a>
+Proposed decisions</h1>
+<ul>
+<li><a class="el" href="md_docs_2adr_20009-configuration-loading-contract.html">0009 — Versioned configuration loading contract</a> </li>
 </ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

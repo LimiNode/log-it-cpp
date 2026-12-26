@@ -14,5 +14,6 @@ var classlogit_1_1ILogger =
     [ "read_log_files", "classlogit_1_1ILogger.html#ac74aa9e900a879b498078511b9cbbd0d", null ],
     [ "set_log_level", "classlogit_1_1ILogger.html#a0bda3af704a3232afeae73b9a2718914", null ],
     [ "shutdown", "classlogit_1_1ILogger.html#ab697b6a9422289c968cdd210f1869c5c", null ],
+    [ "supports_concurrent_log", "classlogit_1_1ILogger.html#a0ad02948f58fee5f3698f29ec82d1d09", null ],
     [ "wait", "classlogit_1_1ILogger.html#a392e5820b55b8576c2aa5b12ff1f0b69", null ]
 ];

@@ -153,6 +153,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a311546f6633365365599eea2b23cc2bd" id="r_a311546f6633365365599eea2b23cc2bd"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a311546f6633365365599eea2b23cc2bd">log</a> (const <a class="el" href="structlogit_1_1LogRecord.html">LogRecord</a> &amp;record, const std::string &amp;message)=0</td></tr>
 <tr class="memdesc:a311546f6633365365599eea2b23cc2bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs a message.  <br /></td></tr>
 <tr class="separator:a311546f6633365365599eea2b23cc2bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ad02948f58fee5f3698f29ec82d1d09" id="r_a0ad02948f58fee5f3698f29ec82d1d09"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ad02948f58fee5f3698f29ec82d1d09">supports_concurrent_log</a> () const noexcept</td></tr>
+<tr class="memdesc:a0ad02948f58fee5f3698f29ec82d1d09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates whether backend dispatch may run concurrently.  <br /></td></tr>
+<tr class="separator:a0ad02948f58fee5f3698f29ec82d1d09"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38824613573247d24bb7d998955990a0" id="r_a38824613573247d24bb7d998955990a0"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38824613573247d24bb7d998955990a0">get_string_param</a> (const <a class="el" href="namespacelogit.html#a9e415ea803231f2d81a3632b507dff2c">LoggerParam</a> &amp;param) const =0</td></tr>
 <tr class="memdesc:a38824613573247d24bb7d998955990a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves a string parameter from the logger.  <br /></td></tr>
 <tr class="separator:a38824613573247d24bb7d998955990a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -260,7 +263,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classlogit_1_1FileLogger.html#a60db27d376f4b47c823178e65aae8f2b">logit::FileLogger</a>, <a class="el" href="classlogit_1_1MdbxLogger.html#a48ba81a9298053978e3ceed81ee2948f">logit::MdbxLogger</a>, <a class="el" href="classlogit_1_1MemoryLogger.html#aa2be84bd8c4b02dedc913f3f71bddadf">logit::MemoryLogger</a>, and <a class="el" href="classlogit_1_1UniqueFileLogger.html#ad4fb4acca698698d75a0242cb22566ae">logit::UniqueFileLogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00140">140</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00151">151</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -292,7 +295,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classlogit_1_1MemoryLogger.html#a879d96498ea713616e0ea2d95772525e">logit::MemoryLogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00098">98</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00109">109</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -324,7 +327,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classlogit_1_1MemoryLogger.html#a8726004b5dc9578f81f483d2c0242d6c">logit::MemoryLogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00090">90</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00101">101</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -494,7 +497,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classlogit_1_1FileLogger.html#a6f46fe3f4e8c664b4be2ddb0675a1ff7">logit::FileLogger</a>, and <a class="el" href="classlogit_1_1UniqueFileLogger.html#a7146ca243c46e746a6d11ebf8d4652a7">logit::UniqueFileLogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00107">107</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00118">118</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -573,7 +576,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classlogit_1_1FileLogger.html#abb68f1daec908dcd465c2afb8a78cb09">logit::FileLogger</a>, and <a class="el" href="classlogit_1_1UniqueFileLogger.html#a8f898ed11e1700178642f833d11c6aec">logit::UniqueFileLogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00116">116</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00127">127</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -611,7 +614,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classlogit_1_1FileLogger.html#ac967fccfa2a79441bccec58e020a6e0b">logit::FileLogger</a>, and <a class="el" href="classlogit_1_1UniqueFileLogger.html#a89ef27a69994f84ea767b0d597d27635">logit::UniqueFileLogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00128">128</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00139">139</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -678,7 +681,37 @@ Public Member Functions</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classlogit_1_1ConsoleLogger.html#a5d49349e9ed16dc53ef3124cb1523bbe">logit::ConsoleLogger</a>, <a class="el" href="classlogit_1_1FileLogger.html#ad73791bf4065548fe4e382354cf94c50">logit::FileLogger</a>, <a class="el" href="classlogit_1_1MdbxLogger.html#ad12316d17b32cf16f7962c0f8d439bde">logit::MdbxLogger</a>, <a class="el" href="classlogit_1_1OtlpHttpLogger.html#af93217322016e093b48083af7aac80db">logit::OtlpHttpLogger</a>, <a class="el" href="classlogit_1_1OtlpPayloadLogger.html#a0e3be6ad1e8ed7362a6ca54642dbe4cf">logit::OtlpPayloadLogger</a>, <a class="el" href="classlogit_1_1PrometheusHttpServerLogger.html#a362e5927a3d0933bbf05cf2c72cbe368">logit::PrometheusHttpServerLogger</a>, <a class="el" href="classlogit_1_1PrometheusPayloadLogger.html#af62167e331071af0b618a31eb4a584ae">logit::PrometheusPayloadLogger</a>, <a class="el" href="classlogit_1_1UniqueFileLogger.html#ae8d66ad1f5d473a0101bb5dcdce9273c">logit::UniqueFileLogger</a>, and <a class="el" href="classlogit_1_1WindowsDebugLogger.html#a236965daa6f35b28d153080ad2c32a98">logit::WindowsDebugLogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00159">159</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00170">170</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0ad02948f58fee5f3698f29ec82d1d09" name="a0ad02948f58fee5f3698f29ec82d1d09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ad02948f58fee5f3698f29ec82d1d09">&#9670;&#160;</a></span>supports_concurrent_log()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool logit::ILogger::supports_concurrent_log </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indicates whether backend dispatch may run concurrently. </p>
+<p>Returning true opts this backend into the <code><a class="el" href="classlogit_1_1Logger.html" title="Singleton class managing multiple loggers and formatters.">Logger</a></code> lock-elision path. Implementations must make <code><a class="el" href="#a311546f6633365365599eea2b23cc2bd" title="Logs a message.">log()</a></code>, <code><a class="el" href="#af3962470018af253768db2a03792a309" title="Gets the minimal log level for this logger.">get_log_level()</a></code>, <code><a class="el" href="#a0bda3af704a3232afeae73b9a2718914" title="Sets the minimal log level for this logger.">set_log_level()</a></code>, <code><a class="el" href="#ac8ec3e5feb1b7cb4dc934a69ce9080c7" title="Clears logger-owned buffered or persisted records when supported.">clear_logs()</a></code>, <code><a class="el" href="#a392e5820b55b8576c2aa5b12ff1f0b69" title="Waits for all asynchronous logging operations to complete.">wait()</a></code>, and <code><a class="el" href="#ab697b6a9422289c968cdd210f1869c5c" title="Stops logger-owned asynchronous resources after draining pending work.">shutdown()</a></code> safe when called concurrently, and must keep all owned resources alive until those operations complete. The default preserves serialized dispatch for existing and custom backends. </p><dl class="section return"><dt>Returns</dt><dd>True only when concurrent dispatch and lifecycle operations are safe. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="ILogger_8hpp_source.html#l00069">69</a> of file <a class="el" href="ILogger_8hpp_source.html">ILogger.hpp</a>.</p>
 
 </div>
 </div>

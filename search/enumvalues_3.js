@@ -16,5 +16,6 @@ var searchData=
   ['dropnewest_13',['DropNewest',['../namespacelogit_1_1detail.html#a77f1a331d383a8293d4a3e6efc49f5c2aeeea1e87070782ec3cdd75c78984baaa',1,'logit::detail']]],
   ['dropoldest_14',['DropOldest',['../namespacelogit_1_1detail.html#a77f1a331d383a8293d4a3e6efc49f5c2ae273dab723fc345684a50d971853ccbd',1,'logit::detail']]],
   ['droppedlogcount_15',['DroppedLogCount',['../namespacelogit.html#a9e415ea803231f2d81a3632b507dff2cab3f355afaf72e90fafc8b71e75fc34e0',1,'logit']]],
-  ['duration_5fval_16',['DURATION_VAL',['../structlogit_1_1VariableValue.html#aadabf80a158fd1569ca3f761c673c6e9a69d1ae3e7e14cdedc42556b0c4a51ca7',1,'logit::VariableValue']]]
+  ['duplicateloggerid_16',['DuplicateLoggerId',['../namespacelogit.html#a69711af411e555be0c2b0982c3eeeff5a0f78534c1aa69214e2a75f810c5d2735',1,'logit']]],
+  ['duration_5fval_17',['DURATION_VAL',['../structlogit_1_1VariableValue.html#aadabf80a158fd1569ca3f761c673c6e9a69d1ae3e7e14cdedc42556b0c4a51ca7',1,'logit::VariableValue']]]
 ];

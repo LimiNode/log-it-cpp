@@ -1,6 +1,7 @@
 var classlogit_1_1UniqueFileLogger =
 [
     [ "Config", "structlogit_1_1UniqueFileLogger_1_1Config.html", "structlogit_1_1UniqueFileLogger_1_1Config" ],
+    [ "PendingWrite", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html", "classlogit_1_1UniqueFileLogger_1_1PendingWrite" ],
     [ "ThreadLogInfo", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo" ],
     [ "UniqueFileSortKey", "structlogit_1_1UniqueFileLogger_1_1UniqueFileSortKey.html", "structlogit_1_1UniqueFileLogger_1_1UniqueFileSortKey" ],
     [ "UniqueFileLogger", "classlogit_1_1UniqueFileLogger.html#a55be631d8dc98d787b0f7173d75fb293", null ],
@@ -50,6 +51,8 @@ var classlogit_1_1UniqueFileLogger =
     [ "strip_compression_suffix_impl", "classlogit_1_1UniqueFileLogger.html#aeda04ea8d84990cd481485dde9d72e88", null ],
     [ "try_make_log_file_info", "classlogit_1_1UniqueFileLogger.html#a8e35e91a477f1074bf429a7f67e727c8", null ],
     [ "wait", "classlogit_1_1UniqueFileLogger.html#a1b3a66593d2baeca595a89e6099fdf11", null ],
+    [ "wait_locked", "classlogit_1_1UniqueFileLogger.html#a70c213d924e1fa18fd7d51bf3d844ddd", null ],
+    [ "write_and_publish", "classlogit_1_1UniqueFileLogger.html#aca68fb4c51aa3b0289f6f76528250424", null ],
     [ "write_log", "classlogit_1_1UniqueFileLogger.html#af98af47d7610715810ddfb3406f80cb6", null ],
     [ "m_config", "classlogit_1_1UniqueFileLogger.html#a51e753bc4ef7416ec77b60637940cf44", null ],
     [ "m_executor", "classlogit_1_1UniqueFileLogger.html#a1a23ae52d49181e3d72a2bce984e2a40", null ],
@@ -58,8 +61,7 @@ var classlogit_1_1UniqueFileLogger =
     [ "m_lifecycle_mutex", "classlogit_1_1UniqueFileLogger.html#adaa73e4242006c005ef7c0a262d3b77b", null ],
     [ "m_log_level", "classlogit_1_1UniqueFileLogger.html#aeda8ce043f7d9ac0f910723c69cf9d6b", null ],
     [ "m_mutex", "classlogit_1_1UniqueFileLogger.html#ab20e6941ff6b3df6f88ab076a74cab35", null ],
-    [ "m_pending_logs_cv", "classlogit_1_1UniqueFileLogger.html#a42488857596a0e952ab1bb3b32136cf1", null ],
     [ "m_shutdown", "classlogit_1_1UniqueFileLogger.html#a35d685abdf7266d2b701c76a7d6f69d2", null ],
-    [ "m_thread_log_info", "classlogit_1_1UniqueFileLogger.html#a46d2a7bd77db687022d3cfb1866707a1", null ],
+    [ "m_thread_log_info", "classlogit_1_1UniqueFileLogger.html#a9c2e8b3c70e4a59aabb6dd0754d73ad7", null ],
     [ "m_thread_log_info_mutex", "classlogit_1_1UniqueFileLogger.html#ae2bff072a4144569868d338dc85806cf", null ]
 ];

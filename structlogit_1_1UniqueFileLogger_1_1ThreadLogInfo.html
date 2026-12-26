@@ -113,6 +113,7 @@ $(function(){initNavTree('structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html'
 
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo-members.html">List of all members</a>  </div>
@@ -120,28 +121,39 @@ $(function(){initNavTree('structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html'
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo_1_1Producer.html">Producer</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a8ed48fe4915fdd5002e2d8f7a7d69c65" id="r_a8ed48fe4915fdd5002e2d8f7a7d69c65"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ed48fe4915fdd5002e2d8f7a7d69c65">ThreadLogInfo</a> ()</td></tr>
-<tr class="separator:a8ed48fe4915fdd5002e2d8f7a7d69c65"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb90506af827332cd9a5fe36402e68c1" id="r_adb90506af827332cd9a5fe36402e68c1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb90506af827332cd9a5fe36402e68c1">ThreadLogInfo</a> (const int <a class="el" href="#a8ad8de686335b1e5760ec431989d872d">pending_logs</a>, const std::string <a class="el" href="#a405bcbe200ad81dca3b9dc6cd60dbb34">last_file_path</a>, const std::string <a class="el" href="#af1e74e31fc4ce79525705de138ad9bcb">last_file_name</a>)</td></tr>
-<tr class="separator:adb90506af827332cd9a5fe36402e68c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ee5d05f8dba87c5089fc2c0aa26d876" id="r_a7ee5d05f8dba87c5089fc2c0aa26d876"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ee5d05f8dba87c5089fc2c0aa26d876">bind_producer</a> ()</td></tr>
+<tr class="separator:a7ee5d05f8dba87c5089fc2c0aa26d876"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46b65d2928d4e0e4a3cfff8857e004dc" id="r_a46b65d2928d4e0e4a3cfff8857e004dc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46b65d2928d4e0e4a3cfff8857e004dc">retired</a> () const noexcept</td></tr>
+<tr class="separator:a46b65d2928d4e0e4a3cfff8857e004dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a8ad8de686335b1e5760ec431989d872d" id="r_a8ad8de686335b1e5760ec431989d872d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ad8de686335b1e5760ec431989d872d">pending_logs</a></td></tr>
-<tr class="separator:a8ad8de686335b1e5760ec431989d872d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedc4c48e90c066b557ed065627087b5d" id="r_aedc4c48e90c066b557ed065627087b5d"><td class="memItemLeft" align="right" valign="top">std::weak_ptr&lt; <a class="el" href="structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo_1_1Producer.html">Producer</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedc4c48e90c066b557ed065627087b5d">producer</a></td></tr>
+<tr class="separator:aedc4c48e90c066b557ed065627087b5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a064f70353539e8695ff4f9962631486c" id="r_a064f70353539e8695ff4f9962631486c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a064f70353539e8695ff4f9962631486c">bound</a> = false</td></tr>
+<tr class="separator:a064f70353539e8695ff4f9962631486c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75082b63507e3ced0b6379dc6de42dab" id="r_a75082b63507e3ced0b6379dc6de42dab"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75082b63507e3ced0b6379dc6de42dab">mutex</a></td></tr>
+<tr class="separator:a75082b63507e3ced0b6379dc6de42dab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2264bb69d230868d024b11a356818787" id="r_a2264bb69d230868d024b11a356818787"><td class="memItemLeft" align="right" valign="top">std::condition_variable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2264bb69d230868d024b11a356818787">done</a></td></tr>
+<tr class="separator:a2264bb69d230868d024b11a356818787"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a223caf26a2afc0703fe541fd51bda6" id="r_a6a223caf26a2afc0703fe541fd51bda6"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a223caf26a2afc0703fe541fd51bda6">pending</a> = 0</td></tr>
+<tr class="separator:a6a223caf26a2afc0703fe541fd51bda6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a405bcbe200ad81dca3b9dc6cd60dbb34" id="r_a405bcbe200ad81dca3b9dc6cd60dbb34"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a405bcbe200ad81dca3b9dc6cd60dbb34">last_file_path</a></td></tr>
 <tr class="separator:a405bcbe200ad81dca3b9dc6cd60dbb34"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af1e74e31fc4ce79525705de138ad9bcb" id="r_af1e74e31fc4ce79525705de138ad9bcb"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1e74e31fc4ce79525705de138ad9bcb">last_file_name</a></td></tr>
-<tr class="separator:af1e74e31fc4ce79525705de138ad9bcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00448">448</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a8ed48fe4915fdd5002e2d8f7a7d69c65" name="a8ed48fe4915fdd5002e2d8f7a7d69c65"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8ed48fe4915fdd5002e2d8f7a7d69c65">&#9670;&#160;</a></span>ThreadLogInfo() <span class="overload">[1/2]</span></h2>
+<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00377">377</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a7ee5d05f8dba87c5089fc2c0aa26d876" name="a7ee5d05f8dba87c5089fc2c0aa26d876"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ee5d05f8dba87c5089fc2c0aa26d876">&#9670;&#160;</a></span>bind_producer()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -150,7 +162,7 @@ Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">logit::UniqueFileLogger::ThreadLogInfo::ThreadLogInfo </td>
+          <td class="memname">void logit::UniqueFileLogger::ThreadLogInfo::bind_producer </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -163,12 +175,12 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00453">453</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00381">381</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
 
 </div>
 </div>
-<a id="adb90506af827332cd9a5fe36402e68c1" name="adb90506af827332cd9a5fe36402e68c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb90506af827332cd9a5fe36402e68c1">&#9670;&#160;</a></span>ThreadLogInfo() <span class="overload">[2/2]</span></h2>
+<a id="a46b65d2928d4e0e4a3cfff8857e004dc" name="a46b65d2928d4e0e4a3cfff8857e004dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46b65d2928d4e0e4a3cfff8857e004dc">&#9670;&#160;</a></span>retired()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -177,46 +189,53 @@ Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">logit::UniqueFileLogger::ThreadLogInfo::ThreadLogInfo </td>
+          <td class="memname">bool logit::UniqueFileLogger::ThreadLogInfo::retired </td>
           <td>(</td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>pending_logs</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string</td>          <td class="paramname"><span class="paramname"><em>last_file_path</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string</td>          <td class="paramname"><span class="paramname"><em>last_file_name</em></span>&#160;)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00455">455</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00396">396</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
-<a id="af1e74e31fc4ce79525705de138ad9bcb" name="af1e74e31fc4ce79525705de138ad9bcb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af1e74e31fc4ce79525705de138ad9bcb">&#9670;&#160;</a></span>last_file_name</h2>
+<a id="a064f70353539e8695ff4f9962631486c" name="a064f70353539e8695ff4f9962631486c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a064f70353539e8695ff4f9962631486c">&#9670;&#160;</a></span>bound</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::string logit::UniqueFileLogger::ThreadLogInfo::last_file_name</td>
+          <td class="memname">bool logit::UniqueFileLogger::ThreadLogInfo::bound = false</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00451">451</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00402">402</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2264bb69d230868d024b11a356818787" name="a2264bb69d230868d024b11a356818787"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2264bb69d230868d024b11a356818787">&#9670;&#160;</a></span>done</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::condition_variable logit::UniqueFileLogger::ThreadLogInfo::done</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00404">404</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -232,23 +251,55 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00450">450</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00406">406</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a8ad8de686335b1e5760ec431989d872d" name="a8ad8de686335b1e5760ec431989d872d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8ad8de686335b1e5760ec431989d872d">&#9670;&#160;</a></span>pending_logs</h2>
+<a id="a75082b63507e3ced0b6379dc6de42dab" name="a75082b63507e3ced0b6379dc6de42dab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75082b63507e3ced0b6379dc6de42dab">&#9670;&#160;</a></span>mutex</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int logit::UniqueFileLogger::ThreadLogInfo::pending_logs</td>
+          <td class="memname">std::mutex logit::UniqueFileLogger::ThreadLogInfo::mutex</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00449">449</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00403">403</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a6a223caf26a2afc0703fe541fd51bda6" name="a6a223caf26a2afc0703fe541fd51bda6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a223caf26a2afc0703fe541fd51bda6">&#9670;&#160;</a></span>pending</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t logit::UniqueFileLogger::ThreadLogInfo::pending = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00405">405</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aedc4c48e90c066b557ed065627087b5d" name="aedc4c48e90c066b557ed065627087b5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedc4c48e90c066b557ed065627087b5d">&#9670;&#160;</a></span>producer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt;<a class="el" href="structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo_1_1Producer.html">Producer</a>&gt; logit::UniqueFileLogger::ThreadLogInfo::producer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="UniqueFileLogger_8hpp_source.html#l00401">401</a> of file <a class="el" href="UniqueFileLogger_8hpp_source.html">UniqueFileLogger.hpp</a>.</p>
 
 </div>
 </div>

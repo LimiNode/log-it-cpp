@@ -29,5 +29,6 @@ var classlogit_1_1OtlpHttpLogger =
     [ "m_lifecycle_mutex", "classlogit_1_1OtlpHttpLogger.html#a5a3fa1462e280f2086c41ea999d155f2", null ],
     [ "m_log_level", "classlogit_1_1OtlpHttpLogger.html#a751bb434d95bc02506fe4b5c8900986b", null ],
     [ "m_state", "classlogit_1_1OtlpHttpLogger.html#af2e94b8bbe7a694c89100f30064d4674", null ],
+    [ "m_submitting", "classlogit_1_1OtlpHttpLogger.html#aa6e810a9b90abb5e6e8a58d5e32ca0e3", null ],
     [ "m_worker", "classlogit_1_1OtlpHttpLogger.html#a04ee2952fd8c24bc0d17a61db7a42995", null ]
 ];

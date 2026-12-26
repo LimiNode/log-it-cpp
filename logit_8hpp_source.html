@@ -122,17 +122,31 @@ $(function(){initNavTree('logit_8hpp_source.html',''); initResizable(true); });
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="config_8hpp.html">logit/config.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="enums_8hpp.html">logit/enums.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="utils_8hpp.html">logit/utils.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="formatter_8hpp.html">logit/formatter.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="loggers_8hpp.html">logit/loggers.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="Logger_8hpp.html">logit/Logger.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="log__macros_8hpp.html">logit/log_macros.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelogit.html">logit</a> {};</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#endif </span><span class="comment">// LOGIT_CPP_HEADER_LOGIT_CPP_LOGIT_HPP_INCLUDED</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="configuration_8hpp.html">logit/configuration.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="configuration__builtins_8hpp.html">logit/configuration_builtins.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="utils_8hpp.html">logit/utils.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="formatter_8hpp.html">logit/formatter.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="loggers_8hpp.html">logit/loggers.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="configuration__runtime_8hpp.html">logit/configuration_runtime.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="configuration__runtime__builtins_8hpp.html">logit/configuration_runtime_builtins.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="configuration__registration_8hpp.html">logit/configuration_registration.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#ifdef LOGIT_WITH_JSON_CONFIG</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &quot;<a class="code" href="configuration__json_8hpp.html">logit/configuration_json.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &quot;<a class="code" href="Logger_8hpp.html">logit/Logger.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &quot;<a class="code" href="log__macros_8hpp.html">logit/log_macros.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelogit.html">logit</a> {};</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#endif </span><span class="comment">// LOGIT_CPP_HEADER_LOGIT_CPP_LOGIT_HPP_INCLUDED</span></div>
 <div class="ttc" id="aLogger_8hpp_html"><div class="ttname"><a href="Logger_8hpp.html">Logger.hpp</a></div><div class="ttdoc">Defines the Logger class for managing multiple loggers and formatters.</div></div>
 <div class="ttc" id="aconfig_8hpp_html"><div class="ttname"><a href="config_8hpp.html">config.hpp</a></div><div class="ttdoc">Configuration macros for the LogIt logging system.</div></div>
+<div class="ttc" id="aconfiguration_8hpp_html"><div class="ttname"><a href="configuration_8hpp.html">configuration.hpp</a></div><div class="ttdoc">Parser-neutral configuration model and validation contract.</div></div>
+<div class="ttc" id="aconfiguration__builtins_8hpp_html"><div class="ttname"><a href="configuration__builtins_8hpp.html">configuration_builtins.hpp</a></div><div class="ttdoc">Side-effect-free adapters for built-in backend configuration schemas.</div></div>
+<div class="ttc" id="aconfiguration__json_8hpp_html"><div class="ttname"><a href="configuration__json_8hpp.html">configuration_json.hpp</a></div><div class="ttdoc">Optional nlohmann::json frontend for the parser-neutral configuration model.</div></div>
+<div class="ttc" id="aconfiguration__registration_8hpp_html"><div class="ttname"><a href="configuration__registration_8hpp.html">configuration_registration.hpp</a></div><div class="ttdoc">Append-only registration options and immutable batch index results.</div></div>
+<div class="ttc" id="aconfiguration__runtime_8hpp_html"><div class="ttname"><a href="configuration__runtime_8hpp.html">configuration_runtime.hpp</a></div><div class="ttdoc">Binding and runtime-instantiation contract for materialized plans.</div></div>
+<div class="ttc" id="aconfiguration__runtime__builtins_8hpp_html"><div class="ttname"><a href="configuration__runtime__builtins_8hpp.html">configuration_runtime_builtins.hpp</a></div><div class="ttdoc">Runtime factory for already-materialized built-in logger plans.</div></div>
 <div class="ttc" id="aenums_8hpp_html"><div class="ttname"><a href="enums_8hpp.html">enums.hpp</a></div><div class="ttdoc">Enumerations and utility functions for logging levels and text colors.</div></div>
 <div class="ttc" id="aformatter_8hpp_html"><div class="ttname"><a href="formatter_8hpp.html">formatter.hpp</a></div><div class="ttdoc">Aggregates the formatter subsystem for convenient inclusion.</div></div>
 <div class="ttc" id="alog__macros_8hpp_html"><div class="ttname"><a href="log__macros_8hpp.html">log_macros.hpp</a></div><div class="ttdoc">Provides various logging macros for different log levels and options.</div></div>

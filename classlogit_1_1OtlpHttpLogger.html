@@ -161,7 +161,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3eb13b847e5ff2129bf7e95e85c803c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues or exports a log message.  <br /></td></tr>
 <tr class="separator:a3eb13b847e5ff2129bf7e95e85c803c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2043b6580c145ccc8c8c6b6e8c9aea15" id="r_a2043b6580c145ccc8c8c6b6e8c9aea15"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2043b6580c145ccc8c8c6b6e8c9aea15">wait</a> () override</td></tr>
-<tr class="memdesc:a2043b6580c145ccc8c8c6b6e8c9aea15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits until queued and in-flight exports finish.  <br /></td></tr>
+<tr class="memdesc:a2043b6580c145ccc8c8c6b6e8c9aea15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits for queued records, batch submission and HTTP callbacks.  <br /></td></tr>
 <tr class="separator:a2043b6580c145ccc8c8c6b6e8c9aea15"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af93217322016e093b48083af7aac80db" id="r_af93217322016e093b48083af7aac80db"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af93217322016e093b48083af7aac80db">shutdown</a> () override</td></tr>
 <tr class="memdesc:af93217322016e093b48083af7aac80db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops the OTLP worker after draining queued exports.  <br /></td></tr>
@@ -190,6 +190,9 @@ Public Member Functions</h2></td></tr>
 <tr class="inherit_header pub_methods_classlogit_1_1ILogger"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classlogit_1_1ILogger')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classlogit_1_1ILogger.html">logit::ILogger</a></td></tr>
 <tr class="memitem:a7a261305932aebeaeffa26469b11f18f inherit pub_methods_classlogit_1_1ILogger" id="r_a7a261305932aebeaeffa26469b11f18f"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlogit_1_1ILogger.html#a7a261305932aebeaeffa26469b11f18f">~ILogger</a> ()=default</td></tr>
 <tr class="separator:a7a261305932aebeaeffa26469b11f18f inherit pub_methods_classlogit_1_1ILogger"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ad02948f58fee5f3698f29ec82d1d09 inherit pub_methods_classlogit_1_1ILogger" id="r_a0ad02948f58fee5f3698f29ec82d1d09"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlogit_1_1ILogger.html#a0ad02948f58fee5f3698f29ec82d1d09">supports_concurrent_log</a> () const noexcept</td></tr>
+<tr class="memdesc:a0ad02948f58fee5f3698f29ec82d1d09 inherit pub_methods_classlogit_1_1ILogger"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates whether backend dispatch may run concurrently.  <br /></td></tr>
+<tr class="separator:a0ad02948f58fee5f3698f29ec82d1d09 inherit pub_methods_classlogit_1_1ILogger"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac7ab6c392a35697b5a1f167577d75dae inherit pub_methods_classlogit_1_1ILogger" id="r_ac7ab6c392a35697b5a1f167577d75dae"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlogit_1_1ILogger.html#ac7ab6c392a35697b5a1f167577d75dae">get_buffered_strings</a> () const</td></tr>
 <tr class="memdesc:ac7ab6c392a35697b5a1f167577d75dae inherit pub_methods_classlogit_1_1ILogger"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns buffered formatted messages in chronological order.  <br /></td></tr>
 <tr class="separator:ac7ab6c392a35697b5a1f167577d75dae inherit pub_methods_classlogit_1_1ILogger"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -249,6 +252,9 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a04ee2952fd8c24bc0d17a61db7a42995"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af2e94b8bbe7a694c89100f30064d4674" id="r_af2e94b8bbe7a694c89100f30064d4674"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="structlogit_1_1OtlpHttpLoggerState.html">OtlpHttpLoggerState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2e94b8bbe7a694c89100f30064d4674">m_state</a></td></tr>
 <tr class="separator:af2e94b8bbe7a694c89100f30064d4674"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6e810a9b90abb5e6e8a58d5e32ca0e3" id="r_aa6e810a9b90abb5e6e8a58d5e32ca0e3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6e810a9b90abb5e6e8a58d5e32ca0e3">m_submitting</a> = false</td></tr>
+<tr class="memdesc:aa6e810a9b90abb5e6e8a58d5e32ca0e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single worker owns a batch, protected by m_state-&gt;mutex.  <br /></td></tr>
+<tr class="separator:aa6e810a9b90abb5e6e8a58d5e32ca0e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a751bb434d95bc02506fe4b5c8900986b" id="r_a751bb434d95bc02506fe4b5c8900986b"><td class="memItemLeft" align="right" valign="top">std::atomic&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a751bb434d95bc02506fe4b5c8900986b">m_log_level</a> = ATOMIC_VAR_INIT(static_cast&lt;int&gt;(<a class="el" href="namespacelogit.html#a44f782ab5c6842c0d4d8e648c03f1a66a24ee2ffeeafa11c42973cf352231028b">LogLevel::LOG_LVL_TRACE</a>))</td></tr>
 <tr class="separator:a751bb434d95bc02506fe4b5c8900986b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a618b0b1233726b68b494c5f6a00ade68" id="r_a618b0b1233726b68b494c5f6a00ade68"><td class="memItemLeft" align="right" valign="top">std::atomic&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a618b0b1233726b68b494c5f6a00ade68">m_last_log_ts</a> = ATOMIC_VAR_INIT(0)</td></tr>
@@ -413,7 +419,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Counter value clamped to int64_t max. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00485">485</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00499">499</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -579,7 +585,7 @@ Private Attributes</h2></td></tr>
 <p>Returns last log timestamp. </p>
 <dl class="section return"><dt>Returns</dt><dd>Last log timestamp in milliseconds. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00467">467</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00481">481</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -679,7 +685,7 @@ Private Attributes</h2></td></tr>
 <p>Returns elapsed time since last log. </p>
 <dl class="section return"><dt>Returns</dt><dd>Elapsed time in milliseconds. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00473">473</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00487">487</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -843,7 +849,7 @@ Private Attributes</h2></td></tr>
 
 <p>Stops worker and cancels pending requests. </p>
 
-<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00427">427</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00441">441</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -878,7 +884,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00336">336</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00345">345</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -905,7 +911,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Waits until queued and in-flight exports finish. </p>
+<p>Waits for queued records, batch submission and HTTP callbacks. </p>
 
 <p>Implements <a class="el" href="classlogit_1_1ILogger.html#a392e5820b55b8576c2aa5b12ff1f0b69">logit::ILogger</a>.</p>
 
@@ -938,7 +944,7 @@ Private Attributes</h2></td></tr>
 
 <p>Worker thread loop. </p>
 
-<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00284">284</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00285">285</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1015,7 +1021,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00281">281</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00282">282</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1039,7 +1045,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00280">280</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00281">281</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1089,7 +1095,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00279">279</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00280">280</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1114,6 +1120,32 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00277">277</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa6e810a9b90abb5e6e8a58d5e32ca0e3" name="aa6e810a9b90abb5e6e8a58d5e32ca0e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6e810a9b90abb5e6e8a58d5e32ca0e3">&#9670;&#160;</a></span>m_submitting</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool logit::OtlpHttpLogger::m_submitting = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Single worker owns a batch, protected by m_state-&gt;mutex. </p>
+
+<p class="definition">Definition at line <a class="el" href="OtlpHttpLogger_8hpp_source.html#l00278">278</a> of file <a class="el" href="OtlpHttpLogger_8hpp_source.html">OtlpHttpLogger.hpp</a>.</p>
 
 </div>
 </div>

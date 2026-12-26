@@ -124,14 +124,21 @@ $(function(){initNavTree('Logger_8hpp.html',''); initResizable(true); });
 <p>Defines the Logger class for managing multiple loggers and formatters.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="config_8hpp_source.html">config.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="configuration__registration_8hpp_source.html">configuration_registration.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="ILogger_8hpp_source.html">loggers/ILogger.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="formatter_8hpp_source.html">formatter.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="TaskExecutor_8hpp_source.html">detail/TaskExecutor.hpp</a>&quot;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;mutex&gt;</code><br />
+<code>#include &lt;condition_variable&gt;</code><br />
 <code>#include &lt;sstream&gt;</code><br />
 <code>#include &lt;atomic&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;climits&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
+<code>#include &lt;new&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div>
 <p><a href="Logger_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -149,6 +156,8 @@ Classes</h2></td></tr>
 Namespaces</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelogit.html">logit</a></td></tr>
 <tr class="memdesc:namespacelogit"><td class="mdescLeft">&#160;</td><td class="mdescRight">The primary namespace for the LogIt++ library. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelogit_1_1detail.html">logit::detail</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
@@ -200,7 +209,7 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00023">23</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00030">30</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>

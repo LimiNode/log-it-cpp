@@ -21,6 +21,7 @@ var namespacelogit_1_1detail =
     [ "compress_string_gzip", "namespacelogit_1_1detail.html#aacf6edf9076a4278e84f2197a61e1c85", null ],
     [ "compress_string_zstd", "namespacelogit_1_1detail.html#aead18d93ca8835bf1d63fee541e5de9c", null ],
     [ "current_process_id", "namespacelogit_1_1detail.html#adfaa73b9c05e9d95770ba1a6086a0805", null ],
+    [ "decompress_string_by_suffix", "namespacelogit_1_1detail.html#acb2af6849fd6391042889a2302620f4c", null ],
     [ "decompress_string_gzip", "namespacelogit_1_1detail.html#acd2148683046715104b881fe27827787", null ],
     [ "decompress_string_zstd", "namespacelogit_1_1detail.html#aaa5c146b775e7047b98d75f9ba81c903", null ],
     [ "format_tags", "namespacelogit_1_1detail.html#a283cde8b0c5642afedad02a93ed7ee75", null ],

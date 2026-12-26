@@ -4,14 +4,15 @@ var indexSectionsWithContent =
   1: "bcefilmoprstuvw",
   2: "al",
   3: "0abcefgilmopqrstuvw",
-  4: "abcdefgilmnoprstuvw~",
+  4: "abcdefghilmnoprstuvw~",
   5: "abcdefhijklmnopqrstuvw",
   6: "chlpqrs",
   7: "cflmopqrtv",
   8: "abcdefghilmnoprstuvwyz",
-  9: "klu",
-  10: "bclm",
-  11: "0abcdefghilmnopqrstw—"
+  9: "d",
+  10: "klu",
+  11: "bclm",
+  12: "0abcdefghilmnopqrstvw—"
 };
 
 var indexSectionNames =
@@ -25,9 +26,10 @@ var indexSectionNames =
   6: "typedefs",
   7: "enums",
   8: "enumvalues",
-  9: "defines",
-  10: "groups",
-  11: "pages"
+  9: "related",
+  10: "defines",
+  11: "groups",
+  12: "pages"
 };
 
 var indexSectionLabels =
@@ -41,8 +43,9 @@ var indexSectionLabels =
   6: "Typedefs",
   7: "Enumerations",
   8: "Enumerator",
-  9: "Macros",
-  10: "Modules",
-  11: "Pages"
+  9: "Friends",
+  10: "Macros",
+  11: "Modules",
+  12: "Pages"
 };
 

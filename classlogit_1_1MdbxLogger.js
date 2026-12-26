@@ -52,6 +52,7 @@ var classlogit_1_1MdbxLogger =
     [ "read_range_result", "classlogit_1_1MdbxLogger.html#a3838936321a9e2053b05c4e2ffdf7308", null ],
     [ "read_recent", "classlogit_1_1MdbxLogger.html#a0794c94c078f51c373a1ed398cd5ce0c", null ],
     [ "read_recent_result", "classlogit_1_1MdbxLogger.html#a7f28e29d57a4756318c1bdf2579bcb04", null ],
+    [ "read_records", "classlogit_1_1MdbxLogger.html#adc9f1e48a01c76814000ee374f1e4538", null ],
     [ "read_session", "classlogit_1_1MdbxLogger.html#a41bda1411126c6c3841f721f308240fd", null ],
     [ "read_session_result", "classlogit_1_1MdbxLogger.html#a7955052edf58ea88fd270eb5f0009d82", null ],
     [ "remove_log_callback", "classlogit_1_1MdbxLogger.html#aaeb98b90662ffc04b4e4fcf05cabcd44", null ],

@@ -166,6 +166,9 @@ Functions</h2></td></tr>
 <tr class="memitem:aaa5c146b775e7047b98d75f9ba81c903" id="r_aaa5c146b775e7047b98d75f9ba81c903"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa5c146b775e7047b98d75f9ba81c903">decompress_string_zstd</a> (const std::string &amp;input, std::string &amp;output)</td></tr>
 <tr class="memdesc:aaa5c146b775e7047b98d75f9ba81c903"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decompress zstd-compressed bytes.  <br /></td></tr>
 <tr class="separator:aaa5c146b775e7047b98d75f9ba81c903"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb2af6849fd6391042889a2302620f4c" id="r_acb2af6849fd6391042889a2302620f4c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb2af6849fd6391042889a2302620f4c">decompress_string_by_suffix</a> (const std::string &amp;filename, const std::string &amp;input, std::string &amp;output)</td></tr>
+<tr class="memdesc:acb2af6849fd6391042889a2302620f4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decompress a file payload based on its compressed suffix.  <br /></td></tr>
+<tr class="separator:acb2af6849fd6391042889a2302620f4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a4fa27a0ab35d0c425ba228f85f2819" id="r_a2a4fa27a0ab35d0c425ba228f85f2819"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a4fa27a0ab35d0c425ba228f85f2819">compress_file</a> (<a class="el" href="namespacelogit.html#ab8611526189e601694eed72b0139f47c">CompressType</a> type, const std::string &amp;src, int level, const std::string &amp;external_cmd)</td></tr>
 <tr class="memdesc:a2a4fa27a0ab35d0c425ba228f85f2819"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compress a file using the specified compression type.  <br /></td></tr>
 <tr class="separator:a2a4fa27a0ab35d0c425ba228f85f2819"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -577,7 +580,7 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true on success, false if zstd is unavailable or compression fails. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Callers must check the return value and handle fallback explicitly. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CompressionUtils_8hpp_source.html#l00131">131</a> of file <a class="el" href="CompressionUtils_8hpp_source.html">CompressionUtils.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CompressionUtils_8hpp_source.html#l00145">145</a> of file <a class="el" href="CompressionUtils_8hpp_source.html">CompressionUtils.hpp</a>.</p>
 
 </div>
 </div>
@@ -605,6 +608,53 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="MdbxProcessId_8hpp_source.html#l00019">19</a> of file <a class="el" href="MdbxProcessId_8hpp_source.html">MdbxProcessId.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acb2af6849fd6391042889a2302620f4c" name="acb2af6849fd6391042889a2302620f4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb2af6849fd6391042889a2302620f4c">&#9670;&#160;</a></span>decompress_string_by_suffix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool logit::detail::decompress_string_by_suffix </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>input</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>output</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decompress a file payload based on its compressed suffix. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">filename</td><td>File name ending in <code>.gz</code> or <code>.zst</code>. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">input</td><td>Compressed file bytes. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">output</td><td>Decompressed result (valid only on success). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when the suffix is supported and decompression succeeds. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="CompressionUtils_8hpp_source.html#l00206">206</a> of file <a class="el" href="CompressionUtils_8hpp_source.html">CompressionUtils.hpp</a>.</p>
 
 </div>
 </div>
@@ -686,7 +736,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success, false if zstd is unavailable or decompression fails. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CompressionUtils_8hpp_source.html#l00161">161</a> of file <a class="el" href="CompressionUtils_8hpp_source.html">CompressionUtils.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CompressionUtils_8hpp_source.html#l00175">175</a> of file <a class="el" href="CompressionUtils_8hpp_source.html">CompressionUtils.hpp</a>.</p>
 
 </div>
 </div>

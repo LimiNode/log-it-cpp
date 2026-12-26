@@ -10,12 +10,12 @@ var group__LogBackends =
         [ "routes", "structlogit_1_1ConsoleLogger_1_1Config.html#a7adc262f4492c53b7b4410adbfae3851", null ],
         [ "use_dedicated_executor", "structlogit_1_1ConsoleLogger_1_1Config.html#a6a49f165e58c0f4440d12a445d2e5f4a", null ]
       ] ],
-      [ "PendingEnqueue", "classlogit_1_1ConsoleLogger_1_1PendingEnqueue.html", [
-        [ "PendingEnqueue", "classlogit_1_1ConsoleLogger_1_1PendingEnqueue.html#a6a5d130935eb7c26f13840dee7597689", null ],
-        [ "~PendingEnqueue", "classlogit_1_1ConsoleLogger_1_1PendingEnqueue.html#a0d334a8695f767dedda8211d7c80df95", null ],
-        [ "PendingEnqueue", "classlogit_1_1ConsoleLogger_1_1PendingEnqueue.html#a8bd8bca7c3ee2388a9eca9f40d133954", null ],
-        [ "operator=", "classlogit_1_1ConsoleLogger_1_1PendingEnqueue.html#ae484af6233d5a41787edf26cdd956b26", null ],
-        [ "m_logger", "classlogit_1_1ConsoleLogger_1_1PendingEnqueue.html#a11979c000da9486d76f3a7ed509c8466", null ]
+      [ "PendingDispatch", "classlogit_1_1ConsoleLogger_1_1PendingDispatch.html", [
+        [ "PendingDispatch", "classlogit_1_1ConsoleLogger_1_1PendingDispatch.html#a410a1d9d3d75fcdd9480335e3d82910f", null ],
+        [ "~PendingDispatch", "classlogit_1_1ConsoleLogger_1_1PendingDispatch.html#a108dd5b054eabaf9fae670f03401ff22", null ],
+        [ "PendingDispatch", "classlogit_1_1ConsoleLogger_1_1PendingDispatch.html#a4d1bfcc2750dd7135df6e10da74d6752", null ],
+        [ "operator=", "classlogit_1_1ConsoleLogger_1_1PendingDispatch.html#aa2131f53e9d8838e47160e5f6e6df835", null ],
+        [ "m_logger", "classlogit_1_1ConsoleLogger_1_1PendingDispatch.html#a9d3ca8c14144f3636f47279a2879229b", null ]
       ] ],
       [ "ConsoleLogger", "classlogit_1_1ConsoleLogger.html#a0b14993cf1a3ac55c3d2a787d869b68a", null ],
       [ "ConsoleLogger", "classlogit_1_1ConsoleLogger.html#aa07605bba808de22345e8391c58207fd", null ],
@@ -27,7 +27,8 @@ var group__LogBackends =
       [ "ConsoleLogger", "classlogit_1_1ConsoleLogger.html#a40a8004355f3d61baa591da0ab66f465", null ],
       [ "~ConsoleLogger", "classlogit_1_1ConsoleLogger.html#ab90849bd1d14d0f31b300ad476ebd230", null ],
       [ "configure_executor", "classlogit_1_1ConsoleLogger.html#a548e7720134ab16c4f7016c9375c45df", null ],
-      [ "finish_pending_enqueue", "classlogit_1_1ConsoleLogger.html#af68800be0a237a956de677ccc59be5a9", null ],
+      [ "drain", "classlogit_1_1ConsoleLogger.html#aea43f0a9ba2121b82f4757934dbcfffd", null ],
+      [ "finish_pending_dispatch", "classlogit_1_1ConsoleLogger.html#aa51c097fdcc70c3d8abb72355166d948", null ],
       [ "get_config", "classlogit_1_1ConsoleLogger.html#a32f57db705b5df581ea097c4c9fcf5f4", null ],
       [ "get_float_param", "classlogit_1_1ConsoleLogger.html#a0f9022e0612a4746a05eb950857699f3", null ],
       [ "get_int_param", "classlogit_1_1ConsoleLogger.html#a6c40849844af9cbd4e275a4e3a12fcdc", null ],
@@ -44,15 +45,18 @@ var group__LogBackends =
       [ "set_log_level", "classlogit_1_1ConsoleLogger.html#a8d53309225c5cc0b8a502b6f68ac119a", null ],
       [ "shutdown", "classlogit_1_1ConsoleLogger.html#a5d49349e9ed16dc53ef3124cb1523bbe", null ],
       [ "wait", "classlogit_1_1ConsoleLogger.html#ae7c7d01b597d2b997e2209719071954f", null ],
-      [ "wait_for_pending_enqueues", "classlogit_1_1ConsoleLogger.html#a31cb4458861d48a9fa16a279f922ac2b", null ],
-      [ "write_colored_message", "classlogit_1_1ConsoleLogger.html#aa570724fc82be6ac04d346d0b052ea63", null ],
+      [ "wait_for_pending_dispatches", "classlogit_1_1ConsoleLogger.html#a49fb24ab6406b0f6d418035b22b60e33", null ],
+      [ "write_colored_message", "classlogit_1_1ConsoleLogger.html#a7a72a941ac92248e6831ae51db21ab97", null ],
       [ "m_config", "classlogit_1_1ConsoleLogger.html#ae62e69e38581fe4f25121ef5917007f4", null ],
-      [ "m_enqueue_cv", "classlogit_1_1ConsoleLogger.html#aee075054179d2058b586c058ac9098ef", null ],
+      [ "m_dispatch_cv", "classlogit_1_1ConsoleLogger.html#a4ee0a381beb4d0ad3a23354ad55a679a", null ],
+      [ "m_drain_mutex", "classlogit_1_1ConsoleLogger.html#afbcf8dc8e68d0c2df47a1ce2f05525f1", null ],
       [ "m_executor", "classlogit_1_1ConsoleLogger.html#a572bc4be48ebc5d9110b11ee57fe5571", null ],
       [ "m_last_log_ts", "classlogit_1_1ConsoleLogger.html#a9e0904ed7997a3eca093ae60e2870d97", null ],
       [ "m_log_level", "classlogit_1_1ConsoleLogger.html#a72fc8a673b12f4e477e20066fb946065", null ],
       [ "m_mutex", "classlogit_1_1ConsoleLogger.html#a180f88c35bc40a46b0587bc2bcb98afa", null ],
-      [ "m_pending_enqueues", "classlogit_1_1ConsoleLogger.html#a68d223d7a380b38c308b620f18672429", null ],
+      [ "m_output_mutex", "classlogit_1_1ConsoleLogger.html#a37eae15532fa496b89c5f77228aec522", null ],
+      [ "m_pending_dispatches", "classlogit_1_1ConsoleLogger.html#a54adef6c65719c12f8d9c10ca1d30e4d", null ],
+      [ "m_shared_pending", "classlogit_1_1ConsoleLogger.html#a5e71af5db87644b79ca53d037ca8ee3b", null ],
       [ "m_shutdown", "classlogit_1_1ConsoleLogger.html#a1721a3d6abfebf7f8c7ad78c69699d98", null ],
       [ "m_stream", "classlogit_1_1ConsoleLogger.html#a93af077a279553785fa0b0998dfce194", null ]
     ] ],
@@ -243,6 +247,7 @@ var group__LogBackends =
       [ "m_lifecycle_mutex", "classlogit_1_1OtlpHttpLogger.html#a5a3fa1462e280f2086c41ea999d155f2", null ],
       [ "m_log_level", "classlogit_1_1OtlpHttpLogger.html#a751bb434d95bc02506fe4b5c8900986b", null ],
       [ "m_state", "classlogit_1_1OtlpHttpLogger.html#af2e94b8bbe7a694c89100f30064d4674", null ],
+      [ "m_submitting", "classlogit_1_1OtlpHttpLogger.html#aa6e810a9b90abb5e6e8a58d5e32ca0e3", null ],
       [ "m_worker", "classlogit_1_1OtlpHttpLogger.html#a04ee2952fd8c24bc0d17a61db7a42995", null ]
     ] ],
     [ "logit::OtlpPayloadLogger", "classlogit_1_1OtlpPayloadLogger.html", [
@@ -370,12 +375,27 @@ var group__LogBackends =
         [ "queue_policy", "structlogit_1_1UniqueFileLogger_1_1Config.html#a4f16e46eeb5cf2ed14d590deca280935", null ],
         [ "use_dedicated_executor", "structlogit_1_1UniqueFileLogger_1_1Config.html#a21da7bb020d68591840607ef63747252", null ]
       ] ],
+      [ "PendingWrite", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html", [
+        [ "PendingWrite", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html#ac499531a1a821446f03aeccd2dc629c9", null ],
+        [ "PendingWrite", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html#a2ebc9fe40b9aca59826112dac334c99c", null ],
+        [ "PendingWrite", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html#adc5532bd8b125c40daf3b3a48687e346", null ],
+        [ "~PendingWrite", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html#adae3bd3218e6c21742d0d534a9d6177a", null ],
+        [ "operator()", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html#a453c8829ef2ebed70c6252257439ac52", null ],
+        [ "m_info", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html#af435ffd5693559c2d8865a6b100d81bf", null ],
+        [ "m_logger", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html#af1a5b7dfa1817fc30e80eb257a1a418f", null ],
+        [ "m_message", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html#a60582a9f59c1b2b7de9ad1a6120af2dd", null ],
+        [ "m_timestamp_ms", "classlogit_1_1UniqueFileLogger_1_1PendingWrite.html#aedad396d27661a053278d51fddb91a56", null ]
+      ] ],
       [ "ThreadLogInfo", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html", [
-        [ "ThreadLogInfo", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a8ed48fe4915fdd5002e2d8f7a7d69c65", null ],
-        [ "ThreadLogInfo", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#adb90506af827332cd9a5fe36402e68c1", null ],
-        [ "last_file_name", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#af1e74e31fc4ce79525705de138ad9bcb", null ],
+        [ "Producer", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo_1_1Producer.html", null ],
+        [ "bind_producer", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a7ee5d05f8dba87c5089fc2c0aa26d876", null ],
+        [ "retired", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a46b65d2928d4e0e4a3cfff8857e004dc", null ],
+        [ "bound", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a064f70353539e8695ff4f9962631486c", null ],
+        [ "done", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a2264bb69d230868d024b11a356818787", null ],
         [ "last_file_path", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a405bcbe200ad81dca3b9dc6cd60dbb34", null ],
-        [ "pending_logs", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a8ad8de686335b1e5760ec431989d872d", null ]
+        [ "mutex", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a75082b63507e3ced0b6379dc6de42dab", null ],
+        [ "pending", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a6a223caf26a2afc0703fe541fd51bda6", null ],
+        [ "producer", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#aedc4c48e90c066b557ed065627087b5d", null ]
       ] ],
       [ "UniqueFileSortKey", "structlogit_1_1UniqueFileLogger_1_1UniqueFileSortKey.html", [
         [ "artifact_name", "structlogit_1_1UniqueFileLogger_1_1UniqueFileSortKey.html#af3a064dfce3e477da59de33e4449598a", null ],
@@ -428,6 +448,8 @@ var group__LogBackends =
       [ "strip_compression_suffix_impl", "classlogit_1_1UniqueFileLogger.html#aeda04ea8d84990cd481485dde9d72e88", null ],
       [ "try_make_log_file_info", "classlogit_1_1UniqueFileLogger.html#a8e35e91a477f1074bf429a7f67e727c8", null ],
       [ "wait", "classlogit_1_1UniqueFileLogger.html#a1b3a66593d2baeca595a89e6099fdf11", null ],
+      [ "wait_locked", "classlogit_1_1UniqueFileLogger.html#a70c213d924e1fa18fd7d51bf3d844ddd", null ],
+      [ "write_and_publish", "classlogit_1_1UniqueFileLogger.html#aca68fb4c51aa3b0289f6f76528250424", null ],
       [ "write_log", "classlogit_1_1UniqueFileLogger.html#af98af47d7610715810ddfb3406f80cb6", null ],
       [ "m_config", "classlogit_1_1UniqueFileLogger.html#a51e753bc4ef7416ec77b60637940cf44", null ],
       [ "m_executor", "classlogit_1_1UniqueFileLogger.html#a1a23ae52d49181e3d72a2bce984e2a40", null ],
@@ -436,9 +458,8 @@ var group__LogBackends =
       [ "m_lifecycle_mutex", "classlogit_1_1UniqueFileLogger.html#adaa73e4242006c005ef7c0a262d3b77b", null ],
       [ "m_log_level", "classlogit_1_1UniqueFileLogger.html#aeda8ce043f7d9ac0f910723c69cf9d6b", null ],
       [ "m_mutex", "classlogit_1_1UniqueFileLogger.html#ab20e6941ff6b3df6f88ab076a74cab35", null ],
-      [ "m_pending_logs_cv", "classlogit_1_1UniqueFileLogger.html#a42488857596a0e952ab1bb3b32136cf1", null ],
       [ "m_shutdown", "classlogit_1_1UniqueFileLogger.html#a35d685abdf7266d2b701c76a7d6f69d2", null ],
-      [ "m_thread_log_info", "classlogit_1_1UniqueFileLogger.html#a46d2a7bd77db687022d3cfb1866707a1", null ],
+      [ "m_thread_log_info", "classlogit_1_1UniqueFileLogger.html#a9c2e8b3c70e4a59aabb6dd0754d73ad7", null ],
       [ "m_thread_log_info_mutex", "classlogit_1_1UniqueFileLogger.html#ae2bff072a4144569868d338dc85806cf", null ]
     ] ],
     [ "logit::WindowsDebugLogger", "classlogit_1_1WindowsDebugLogger.html", [

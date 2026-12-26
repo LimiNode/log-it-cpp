@@ -1,7 +1,7 @@
 var searchData=
 [
   ['samples_0',['samples',['../structlogit_1_1PrometheusMetricFamily.html#a2286f664eb5430ab5314ce4b00eddcaa',1,'logit::PrometheusMetricFamily']]],
-  ['schema_5fversion_1',['schema_version',['../structlogit_1_1MdbxLogger_1_1SessionView.html#ab6f4f4d2c7fd2cd2600aab59b1ded360',1,'logit::MdbxLogger::SessionView::schema_version'],['../structlogit_1_1MdbxLogger_1_1Session.html#ac1362adf14908369b0087f3fd9a4b91b',1,'logit::MdbxLogger::Session::schema_version']]],
+  ['schema_5fversion_1',['schema_version',['../structlogit_1_1ConfigurationDocument.html#a42d260b4dbb6a14986951f7df3cded34',1,'logit::ConfigurationDocument::schema_version'],['../structlogit_1_1ConfigurationPlan.html#aed2a19c9e06e270b5386597df28232f7',1,'logit::ConfigurationPlan::schema_version'],['../structlogit_1_1ConfigurationPreparedSet.html#a6db79d7852e0415a59ef82a041d2debc',1,'logit::ConfigurationPreparedSet::schema_version'],['../structlogit_1_1MdbxLogger_1_1SessionView.html#ab6f4f4d2c7fd2cd2600aab59b1ded360',1,'logit::MdbxLogger::SessionView::schema_version'],['../structlogit_1_1MdbxLogger_1_1Session.html#ac1362adf14908369b0087f3fd9a4b91b',1,'logit::MdbxLogger::Session::schema_version']]],
   ['secondary_2',['secondary',['../structlogit_1_1FileLogger_1_1FileSortKey.html#ab43ca36048c9526524b066fdbb22533f',1,'logit::FileLogger::FileSortKey']]],
   ['seq_5fwidth_3',['seq_width',['../structlogit_1_1FileLogger_1_1Config.html#a26a754a5adcbaaf2d0d3bd6274204556',1,'logit::FileLogger::Config']]],
   ['sequence_4',['sequence',['../structlogit_1_1LogRecordSnapshot.html#a2bb94c47ca774e9d04f1e8b9d3d056d4',1,'logit::LogRecordSnapshot::sequence'],['../structlogit_1_1MdbxLogger_1_1Record.html#ad3b6f7977d52bf79321c294f1866d9af',1,'logit::MdbxLogger::Record::sequence']]],
@@ -9,7 +9,7 @@ var searchData=
   ['service_5fname_6',['service_name',['../structlogit_1_1OtlpJsonFormatConfig.html#afd37a61724542886ca74f5459f83c9da',1,'logit::OtlpJsonFormatConfig']]],
   ['service_5fnamespace_7',['service_namespace',['../structlogit_1_1OtlpJsonFormatConfig.html#a7fdb60e0f0db1fff2bd2a52a297983c0',1,'logit::OtlpJsonFormatConfig']]],
   ['session_5fid_8',['session_id',['../structlogit_1_1LogRecordSnapshot.html#aa1ae04fc8504a262527e3b0265e14ccc',1,'logit::LogRecordSnapshot::session_id'],['../structlogit_1_1MdbxLogger_1_1Config.html#a75629ebb25346971e5b735bb820ae66e',1,'logit::MdbxLogger::Config::session_id'],['../structlogit_1_1MdbxLogger_1_1Record.html#abcbde3328964b5414bcf59416f6fb3d5',1,'logit::MdbxLogger::Record::session_id']]],
-  ['single_5fmode_9',['single_mode',['../structlogit_1_1Logger_1_1LoggerStrategy.html#a7dafd35fddef89f1a6abce8fac876fcd',1,'logit::Logger::LoggerStrategy']]],
+  ['single_5fmode_9',['single_mode',['../structlogit_1_1ConfigurationRegistrationEntryOptions.html#a31e85d607dde24d8c710309662334412',1,'logit::ConfigurationRegistrationEntryOptions::single_mode'],['../structlogit_1_1Logger_1_1LoggerStrategy.html#a7dafd35fddef89f1a6abce8fac876fcd',1,'logit::Logger::LoggerStrategy::single_mode']]],
   ['source_10',['source',['../structlogit_1_1EventLogLogger_1_1Config.html#add74724a4d3fb00875888bfef07fe87c',1,'logit::EventLogLogger::Config']]],
   ['space_5fcv_11',['space_cv',['../structlogit_1_1OtlpHttpLoggerState.html#a191f36d893d5aa4338a700be2686009b',1,'logit::OtlpHttpLoggerState']]],
   ['start_5fimmediately_12',['start_immediately',['../structlogit_1_1PrometheusHttpServerLogger_1_1Config.html#a88f4d3e88e32c0b1fa635780ebe46a58',1,'logit::PrometheusHttpServerLogger::Config']]],
@@ -18,6 +18,7 @@ var searchData=
   ['status_15',['status',['../structlogit_1_1LogClearResult.html#a47ce140a4f870dcdc22d6b3fa997f80f',1,'logit::LogClearResult']]],
   ['stopping_16',['stopping',['../structlogit_1_1OtlpHttpLoggerState.html#a8b5e43972d4e2d5df3b4f4eaaa192833',1,'logit::OtlpHttpLoggerState']]],
   ['store_5flarge_5fpayloads_5fseparately_17',['store_large_payloads_separately',['../structlogit_1_1MdbxLogger_1_1Config.html#a21e3eea198c8eee4f6c8ca11e97e9769',1,'logit::MdbxLogger::Config']]],
-  ['string_5fvalue_18',['string_value',['../structlogit_1_1VariableValue.html#a8aea95a0ccfc7a71d04ea6447f948173',1,'logit::VariableValue']]],
-  ['strip_5fansi_19',['strip_ansi',['../structlogit_1_1FormatInstruction.html#a3533ffecf52adc87e5ae551770f8c005',1,'logit::FormatInstruction']]]
+  ['strategy_18',['strategy',['../structlogit_1_1ConfigurationLoggerSpec.html#ab0efec8738f5da05a5104b6c15db8d49',1,'logit::ConfigurationLoggerSpec::strategy'],['../structlogit_1_1ConfigurationMaterializedLogger.html#a99ec56b3e16a9da6f9b3afb62b89cec9',1,'logit::ConfigurationMaterializedLogger::strategy']]],
+  ['string_5fvalue_19',['string_value',['../structlogit_1_1VariableValue.html#a8aea95a0ccfc7a71d04ea6447f948173',1,'logit::VariableValue']]],
+  ['strip_5fansi_20',['strip_ansi',['../structlogit_1_1FormatInstruction.html#a3533ffecf52adc87e5ae551770f8c005',1,'logit::FormatInstruction']]]
 ];

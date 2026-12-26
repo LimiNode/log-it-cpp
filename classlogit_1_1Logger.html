@@ -120,6 +120,7 @@ $(function(){initNavTree('classlogit_1_1Logger.html',''); initResizable(true); }
 <a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
+<a href="#friends">Friends</a> &#124;
 <a href="classlogit_1_1Logger-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">logit::Logger Class Reference</div></div>
 </div><!--header-->
@@ -141,6 +142,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4e975699ce6b243f498cf05ec1d35b89" id="r_a4e975699ce6b243f498cf05ec1d35b89"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e975699ce6b243f498cf05ec1d35b89">add_logger</a> (std::unique_ptr&lt; <a class="el" href="classlogit_1_1ILogger.html">ILogger</a> &gt; logger, std::unique_ptr&lt; <a class="el" href="classlogit_1_1ILogFormatter.html">ILogFormatter</a> &gt; formatter, bool single_mode=false)</td></tr>
 <tr class="memdesc:a4e975699ce6b243f498cf05ec1d35b89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a logger and its corresponding formatter.  <br /></td></tr>
 <tr class="separator:a4e975699ce6b243f498cf05ec1d35b89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ed1cee9bd04cb83f67fb79dc412f3f9" id="r_a1ed1cee9bd04cb83f67fb79dc412f3f9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ed1cee9bd04cb83f67fb79dc412f3f9">register_configuration</a> (const <a class="el" href="structlogit_1_1ConfigurationPreparedSet.html">ConfigurationPreparedSet</a> &amp;prepared, const <a class="el" href="namespacelogit.html#ad3bdbac1a2814492abb87b975dafaa5f">ConfigurationRegistrationOptions</a> &amp;options, std::shared_ptr&lt; const <a class="el" href="structlogit_1_1ConfigurationRegistrationResult.html">ConfigurationRegistrationResult</a> &gt; &amp;output, <a class="el" href="classlogit_1_1ConfigurationDiagnostics.html">ConfigurationDiagnostics</a> &amp;diagnostics)</td></tr>
+<tr class="memdesc:a1ed1cee9bd04cb83f67fb79dc412f3f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an entire prepared configuration with one snapshot publication.  <br /></td></tr>
+<tr class="separator:a1ed1cee9bd04cb83f67fb79dc412f3f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26ae46f8748ff5c313a3acc5fc6f7690" id="r_a26ae46f8748ff5c313a3acc5fc6f7690"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26ae46f8748ff5c313a3acc5fc6f7690">set_logger_enabled</a> (int logger_index, bool enabled)</td></tr>
 <tr class="memdesc:a26ae46f8748ff5c313a3acc5fc6f7690"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables a logger by index.  <br /></td></tr>
 <tr class="separator:a26ae46f8748ff5c313a3acc5fc6f7690"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -235,17 +239,34 @@ Static Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-types" name="pri-types"></a>
 Private Types</h2></td></tr>
+<tr class="memitem:a3059163c51a1036aac43f03ef4e0d2bb" id="r_a3059163c51a1036aac43f03ef4e0d2bb"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bb">RegistrationAllocationStage</a> { <a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bba6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bbad4e2713d1b1725a1592f9268589f990d">Snapshot</a>
+, <a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bba8eea62084ca7e541d918e823422bd82e">Result</a>
+, <a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bbafd563bd7359947f0a3b4e8e1cd84e5d1">ResultMap</a>
+ }</td></tr>
+<tr class="separator:a3059163c51a1036aac43f03ef4e0d2bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad9cb8fad46581c83980c29163d3c7c3e" id="r_ad9cb8fad46581c83980c29163d3c7c3e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9cb8fad46581c83980c29163d3c7c3e">StrategyList</a> = std::vector&lt;std::shared_ptr&lt;<a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a>&gt;&gt;</td></tr>
 <tr class="separator:ad9cb8fad46581c83980c29163d3c7c3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:a76385cc05e03bd8e40cb51a906082b38" id="r_a76385cc05e03bd8e40cb51a906082b38"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76385cc05e03bd8e40cb51a906082b38">dispatch_to_strategy_if_allowed</a> (<a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &amp;strategy, const <a class="el" href="structlogit_1_1LogRecord.html">LogRecord</a> &amp;record, bool targeted)</td></tr>
+<tr class="separator:a76385cc05e03bd8e40cb51a906082b38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31da75aebd89afdbc5440cd4bdaa1708" id="r_a31da75aebd89afdbc5440cd4bdaa1708"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31da75aebd89afdbc5440cd4bdaa1708">dispatch_to_strategy_if_allowed_unlocked</a> (<a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &amp;strategy, const <a class="el" href="structlogit_1_1LogRecord.html">LogRecord</a> &amp;record, bool targeted)</td></tr>
+<tr class="separator:a31da75aebd89afdbc5440cd4bdaa1708"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab0cd7060dfa467c91adb30ac0c8245d9" id="r_ab0cd7060dfa467c91adb30ac0c8245d9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0cd7060dfa467c91adb30ac0c8245d9">dispatch_to_strategy</a> (<a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &amp;strategy, const <a class="el" href="structlogit_1_1LogRecord.html">LogRecord</a> &amp;record)</td></tr>
 <tr class="separator:ab0cd7060dfa467c91adb30ac0c8245d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af1afbccf490014e123016206285c1084" id="r_af1afbccf490014e123016206285c1084"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1afbccf490014e123016206285c1084">get_strategy_snapshot</a> (int logger_index) const</td></tr>
 <tr class="separator:af1afbccf490014e123016206285c1084"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2d2e3ce77f9d5e9121a74bd10dfc680d" id="r_a2d2e3ce77f9d5e9121a74bd10dfc680d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d2e3ce77f9d5e9121a74bd10dfc680d">publish_strategy_snapshot_locked</a> ()</td></tr>
-<tr class="separator:a2d2e3ce77f9d5e9121a74bd10dfc680d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a397f107d6846b11d69e272842d272c5c" id="r_a397f107d6846b11d69e272842d272c5c"><td class="memTemplParams" colspan="2">template&lt;class T &gt; </td></tr>
+<tr class="memitem:a397f107d6846b11d69e272842d272c5c"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a397f107d6846b11d69e272842d272c5c">read_parameter</a> (int index, const <a class="el" href="namespacelogit.html#a9e415ea803231f2d81a3632b507dff2c">LoggerParam</a> &amp;param, T(ILogger::*getter)(const <a class="el" href="namespacelogit.html#a9e415ea803231f2d81a3632b507dff2c">LoggerParam</a> &amp;) const) const</td></tr>
+<tr class="separator:a397f107d6846b11d69e272842d272c5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c00c0b1fa40e65b0f303f039f7dea1c" id="r_a1c00c0b1fa40e65b0f303f039f7dea1c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c00c0b1fa40e65b0f303f039f7dea1c">validate_registration_state</a> (const <a class="el" href="structlogit_1_1ConfigurationPreparedSet.html">ConfigurationPreparedSet</a> &amp;prepared, const <a class="el" href="#ad9cb8fad46581c83980c29163d3c7c3e">StrategyList</a> &amp;additions, <a class="el" href="classlogit_1_1ConfigurationDiagnostics.html">ConfigurationDiagnostics</a> &amp;diagnostics) const</td></tr>
+<tr class="separator:a1c00c0b1fa40e65b0f303f039f7dea1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affb16fcf4b399cb04612ffd3fd40a56c" id="r_affb16fcf4b399cb04612ffd3fd40a56c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affb16fcf4b399cb04612ffd3fd40a56c">fail_registration_allocation_if_requested</a> (<a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bb">RegistrationAllocationStage</a> stage)</td></tr>
+<tr class="separator:affb16fcf4b399cb04612ffd3fd40a56c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90e289e775953e8dac6bb38e49fc217a" id="r_a90e289e775953e8dac6bb38e49fc217a"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="#ad9cb8fad46581c83980c29163d3c7c3e">StrategyList</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90e289e775953e8dac6bb38e49fc217a">make_registration_snapshot</a> (const <a class="el" href="#ad9cb8fad46581c83980c29163d3c7c3e">StrategyList</a> &amp;candidate)</td></tr>
+<tr class="separator:a90e289e775953e8dac6bb38e49fc217a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a27b2be533fa73a5955616fc0314b0ee2" id="r_a27b2be533fa73a5955616fc0314b0ee2"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::shared_ptr&lt; <a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27b2be533fa73a5955616fc0314b0ee2">get_all_strategy_snapshots</a> () const</td></tr>
 <tr class="separator:a27b2be533fa73a5955616fc0314b0ee2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a927cd02c1a64be24186e7649c21c45ae" id="r_a927cd02c1a64be24186e7649c21c45ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a927cd02c1a64be24186e7649c21c45ae">print</a> (const <a class="el" href="structlogit_1_1LogRecord.html">LogRecord</a> &amp;record)</td></tr>
@@ -269,6 +290,10 @@ Private Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a01646632e933b5ef87709230a34935b4" id="r_a01646632e933b5ef87709230a34935b4"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01646632e933b5ef87709230a34935b4">registration_capacity_available</a> (std::size_t current_count, std::size_t batch_count) noexcept</td></tr>
+<tr class="separator:a01646632e933b5ef87709230a34935b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7c657ec00a3afc69c3fedfb6df0cb5e" id="r_ab7c657ec00a3afc69c3fedfb6df0cb5e"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7c657ec00a3afc69c3fedfb6df0cb5e">registration_objects_overlap</a> (const <a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &amp;left, const <a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &amp;right) noexcept</td></tr>
+<tr class="separator:ab7c657ec00a3afc69c3fedfb6df0cb5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aba08f203435bb262e029f554dc180f36" id="r_aba08f203435bb262e029f554dc180f36"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba08f203435bb262e029f554dc180f36">on_exit_handler</a> ()</td></tr>
 <tr class="memdesc:aba08f203435bb262e029f554dc180f36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atexit shutdown handler for <a class="el" href="classlogit_1_1Logger.html" title="Singleton class managing multiple loggers and formatters.">Logger</a> and TaskExecutor.  <br /></td></tr>
 <tr class="separator:aba08f203435bb262e029f554dc180f36"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -278,21 +303,38 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a45e888905eafae55e2cfd605d424dfdb" id="r_a45e888905eafae55e2cfd605d424dfdb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::shared_ptr&lt; <a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45e888905eafae55e2cfd605d424dfdb">m_loggers</a></td></tr>
 <tr class="memdesc:a45e888905eafae55e2cfd605d424dfdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Container for logger-formatter pairs.  <br /></td></tr>
 <tr class="separator:a45e888905eafae55e2cfd605d424dfdb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1d16e98f58d1e1b93d8d640e3b90e2c" id="r_ab1d16e98f58d1e1b93d8d640e3b90e2c"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1d16e98f58d1e1b93d8d640e3b90e2c">m_configured_ids</a></td></tr>
+<tr class="memdesc:ab1d16e98f58d1e1b93d8d640e3b90e2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable indices of configured entries only.  <br /></td></tr>
+<tr class="separator:ab1d16e98f58d1e1b93d8d640e3b90e2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abb6c3159727b5ee3cb622a947d35bf9c" id="r_abb6c3159727b5ee3cb622a947d35bf9c"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="#ad9cb8fad46581c83980c29163d3c7c3e">StrategyList</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb6c3159727b5ee3cb622a947d35bf9c">m_loggers_snapshot</a></td></tr>
 <tr class="memdesc:abb6c3159727b5ee3cb622a947d35bf9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable read-mostly strategy list.  <br /></td></tr>
 <tr class="separator:abb6c3159727b5ee3cb622a947d35bf9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4033586a56d115312f0980d3690c326d" id="r_a4033586a56d115312f0980d3690c326d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacelogit.html#a3e0d130f3814320ae486072284898daf">LoggerMutex</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4033586a56d115312f0980d3690c326d">m_loggers_mx</a></td></tr>
 <tr class="memdesc:a4033586a56d115312f0980d3690c326d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Protects access to logger strategies.  <br /></td></tr>
 <tr class="separator:a4033586a56d115312f0980d3690c326d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa82bc19a2f994a49ca8f36e9c5e9659b" id="r_aa82bc19a2f994a49ca8f36e9c5e9659b"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa82bc19a2f994a49ca8f36e9c5e9659b">m_parameter_mutex</a></td></tr>
+<tr class="separator:aa82bc19a2f994a49ca8f36e9c5e9659b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8edbe560479cce23691e4e23219fd0a0" id="r_a8edbe560479cce23691e4e23219fd0a0"><td class="memItemLeft" align="right" valign="top">std::condition_variable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8edbe560479cce23691e4e23219fd0a0">m_parameters_idle</a></td></tr>
+<tr class="separator:a8edbe560479cce23691e4e23219fd0a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1f4fafb06b289c68d9f47fe16f8baa7" id="r_af1f4fafb06b289c68d9f47fe16f8baa7"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1f4fafb06b289c68d9f47fe16f8baa7">m_parameter_readers</a> = 0</td></tr>
+<tr class="separator:af1f4fafb06b289c68d9f47fe16f8baa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa26a0f9acca5f4b4812e438d9c82ed20" id="r_aa26a0f9acca5f4b4812e438d9c82ed20"><td class="memItemLeft" align="right" valign="top">std::atomic&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa26a0f9acca5f4b4812e438d9c82ed20">m_shutdown</a> = ATOMIC_VAR_INIT(false)</td></tr>
 <tr class="memdesc:aa26a0f9acca5f4b4812e438d9c82ed20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flag indicating if shutdown was requested.  <br /></td></tr>
 <tr class="separator:aa26a0f9acca5f4b4812e438d9c82ed20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9393536c1f17c4aa46f476be3fbc7085" id="r_a9393536c1f17c4aa46f476be3fbc7085"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bb">RegistrationAllocationStage</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9393536c1f17c4aa46f476be3fbc7085">m_registration_allocation_failure</a></td></tr>
+<tr class="memdesc:a9393536c1f17c4aa46f476be3fbc7085"><td class="mdescLeft">&#160;</td><td class="mdescRight">Private cold-path allocation-failure seam.  <br /></td></tr>
+<tr class="separator:a9393536c1f17c4aa46f476be3fbc7085"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a733b888d10e2bdd11612b7d7fd07abf9" id="r_a733b888d10e2bdd11612b7d7fd07abf9"><td class="memItemLeft" align="right" valign="top">struct&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a733b888d10e2bdd11612b7d7fd07abf9">detail::LoggerRegistrationTestAccess</a></td></tr>
+<tr class="separator:a733b888d10e2bdd11612b7d7fd07abf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Singleton class managing multiple loggers and formatters. </p>
 <p>Allows adding multiple logger and formatter pairs. Provides methods to log messages using these strategies and supports both synchronous and asynchronous logging. Class is thread-safe. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00044">44</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00056">56</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 </div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="ad9cb8fad46581c83980c29163d3c7c3e" name="ad9cb8fad46581c83980c29163d3c7c3e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad9cb8fad46581c83980c29163d3c7c3e">&#9670;&#160;</a></span>StrategyList</h2>
@@ -314,7 +356,38 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00047">47</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00059">59</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Enumeration Documentation</h2>
+<a id="a3059163c51a1036aac43f03ef4e0d2bb" name="a3059163c51a1036aac43f03ef4e0d2bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3059163c51a1036aac43f03ef4e0d2bb">&#9670;&#160;</a></span>RegistrationAllocationStage</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bb">logit::Logger::RegistrationAllocationStage</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a3059163c51a1036aac43f03ef4e0d2bba6adf97f83acf6453d4a6a4b1070f3754" name="a3059163c51a1036aac43f03ef4e0d2bba6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3059163c51a1036aac43f03ef4e0d2bbad4e2713d1b1725a1592f9268589f990d" name="a3059163c51a1036aac43f03ef4e0d2bbad4e2713d1b1725a1592f9268589f990d"></a>Snapshot&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3059163c51a1036aac43f03ef4e0d2bba8eea62084ca7e541d918e823422bd82e" name="a3059163c51a1036aac43f03ef4e0d2bba8eea62084ca7e541d918e823422bd82e"></a>Result&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3059163c51a1036aac43f03ef4e0d2bbafd563bd7359947f0a3b4e8e1cd84e5d1" name="a3059163c51a1036aac43f03ef4e0d2bbafd563bd7359947f0a3b4e8e1cd84e5d1"></a>ResultMap&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00706">706</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -342,7 +415,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00628">628</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00900">900</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -369,7 +442,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00636">636</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00908">908</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -466,7 +539,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00064">64</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00076">76</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -502,7 +575,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Aggregated cleanup result. Unsupported loggers are skipped. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00457">457</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00603">603</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -543,7 +616,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Cleanup result for the selected logger. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00427">427</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00573">573</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -574,7 +647,106 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00558">558</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00746">746</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a76385cc05e03bd8e40cb51a906082b38" name="a76385cc05e03bd8e40cb51a906082b38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76385cc05e03bd8e40cb51a906082b38">&#9670;&#160;</a></span>dispatch_to_strategy_if_allowed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void logit::Logger::dispatch_to_strategy_if_allowed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>strategy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlogit_1_1LogRecord.html">LogRecord</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>record</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>targeted</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00721">721</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a31da75aebd89afdbc5440cd4bdaa1708" name="a31da75aebd89afdbc5440cd4bdaa1708"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31da75aebd89afdbc5440cd4bdaa1708">&#9670;&#160;</a></span>dispatch_to_strategy_if_allowed_unlocked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void logit::Logger::dispatch_to_strategy_if_allowed_unlocked </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>strategy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlogit_1_1LogRecord.html">LogRecord</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>record</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>targeted</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00734">734</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="affb16fcf4b399cb04612ffd3fd40a56c" name="affb16fcf4b399cb04612ffd3fd40a56c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affb16fcf4b399cb04612ffd3fd40a56c">&#9670;&#160;</a></span>fail_registration_allocation_if_requested()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void logit::Logger::fail_registration_allocation_if_requested </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bb">RegistrationAllocationStage</a></td>          <td class="paramname"><span class="paramname"><em>stage</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00843">843</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -601,7 +773,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00589">589</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00855">855</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -637,7 +809,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Buffered entries in chronological order, or an empty vector if unsupported. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00285">285</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00431">431</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -673,7 +845,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Buffered messages in chronological order, or an empty vector if unsupported. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00271">271</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00417">417</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -714,7 +886,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Requested parameter as a double, or 0.0 if unsupported. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00258">258</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00410">410</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -744,7 +916,7 @@ Private Attributes</h2></td></tr>
 <p>Retrieves singleton instance of <a class="el" href="classlogit_1_1Logger.html" title="Singleton class managing multiple loggers and formatters.">Logger</a>. </p>
 <dl class="section return"><dt>Returns</dt><dd>Reference to singleton <a class="el" href="classlogit_1_1Logger.html" title="Singleton class managing multiple loggers and formatters.">Logger</a> instance. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00053">53</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00065">65</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -785,7 +957,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Requested parameter as an integer, or 0 if unsupported. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00244">244</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00402">402</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -821,7 +993,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Current minimal log level, or TRACE when the logger index is invalid. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00369">369</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00515">515</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -852,7 +1024,7 @@ template&lt;typename LoggerT &gt; </div>
 
 <p>Retrieves a typed backend pointer from a logger by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00514">514</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00660">660</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -883,7 +1055,7 @@ template&lt;typename LoggerT &gt; </div>
 
 <p>Retrieves a typed backend pointer from a logger by index. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00523">523</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00669">669</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -910,7 +1082,7 @@ template&lt;typename LoggerT &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00571">571</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00759">759</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -951,7 +1123,7 @@ template&lt;typename LoggerT &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Requested parameter as a string, or empty string if unsupported. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00230">230</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00394">394</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -987,7 +1159,7 @@ template&lt;typename LoggerT &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if logger is enabled, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00095">95</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00268">268</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1023,7 +1195,7 @@ template&lt;typename LoggerT &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if logger is in single mode, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00153">153</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00329">329</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1059,7 +1231,7 @@ template&lt;typename LoggerT &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Persisted file metadata, or an empty vector if unsupported. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00299">299</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00445">445</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1094,7 +1266,7 @@ template&lt;typename LoggerT &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00167">167</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00343">343</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1130,7 +1302,7 @@ template&lt;typename LoggerT &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Empty tuple. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00407">407</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00553">553</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1179,7 +1351,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Logged argument. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00399">399</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00545">545</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1228,7 +1400,7 @@ template&lt;typename... Ts&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Tuple containing logged arguments. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00386">386</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00532">532</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1257,7 +1429,34 @@ template&lt;typename... Ts&gt; </div>
 
 <p>Returns the number of registered logger strategies. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00507">507</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00653">653</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a90e289e775953e8dac6bb38e49fc217a" name="a90e289e775953e8dac6bb38e49fc217a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90e289e775953e8dac6bb38e49fc217a">&#9670;&#160;</a></span>make_registration_snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; const <a class="el" href="#ad9cb8fad46581c83980c29163d3c7c3e">StrategyList</a> &gt; logit::Logger::make_registration_snapshot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ad9cb8fad46581c83980c29163d3c7c3e">StrategyList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>candidate</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00850">850</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1287,7 +1486,7 @@ template&lt;typename... Ts&gt; </div>
 <p>Atexit shutdown handler for <a class="el" href="classlogit_1_1Logger.html" title="Singleton class managing multiple loggers and formatters.">Logger</a> and TaskExecutor. </p>
 <p>Called automatically at program exit. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00648">648</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00920">920</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1364,7 +1563,7 @@ template&lt;typename... Ts&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00599">599</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00871">871</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1412,34 +1611,7 @@ template&lt;typename... Ts&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00613">613</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
-
-</div>
-</div>
-<a id="a2d2e3ce77f9d5e9121a74bd10dfc680d" name="a2d2e3ce77f9d5e9121a74bd10dfc680d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2d2e3ce77f9d5e9121a74bd10dfc680d">&#9670;&#160;</a></span>publish_strategy_snapshot_locked()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void logit::Logger::publish_strategy_snapshot_locked </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00582">582</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00885">885</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1480,7 +1652,7 @@ template&lt;typename... Ts&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Read result with <code>ok=false</code> when unavailable or unsupported. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00314">314</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00460">460</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1521,7 +1693,161 @@ template&lt;typename... Ts&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Per-file read results in request order. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00337">337</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00483">483</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a397f107d6846b11d69e272842d272c5c" name="a397f107d6846b11d69e272842d272c5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a397f107d6846b11d69e272842d272c5c">&#9670;&#160;</a></span>read_parameter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T logit::Logger::read_parameter </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespacelogit.html#a9e415ea803231f2d81a3632b507dff2c">LoggerParam</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>param</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T(ILogger::*</td>          <td class="paramname"><span class="paramname"><em>getter&#160;</em></span>)(const <a class="el" href="namespacelogit.html#a9e415ea803231f2d81a3632b507dff2c">LoggerParam</a> &amp;) const&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00773">773</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a1ed1cee9bd04cb83f67fb79dc412f3f9" name="a1ed1cee9bd04cb83f67fb79dc412f3f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ed1cee9bd04cb83f67fb79dc412f3f9">&#9670;&#160;</a></span>register_configuration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool logit::Logger::register_configuration </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlogit_1_1ConfigurationPreparedSet.html">ConfigurationPreparedSet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>prepared</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespacelogit.html#ad3bdbac1a2814492abb87b975dafaa5f">ConfigurationRegistrationOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="structlogit_1_1ConfigurationRegistrationResult.html">ConfigurationRegistrationResult</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>output</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classlogit_1_1ConfigurationDiagnostics.html">ConfigurationDiagnostics</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>diagnostics</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Appends an entire prepared configuration with one snapshot publication. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prepared</td><td>Caller-owned complete backend/formatter pairs; not mutated. </td></tr>
+    <tr><td class="paramname">options</td><td>Routing overrides keyed only by incoming configuration IDs. </td></tr>
+    <tr><td class="paramname">output</td><td>Immutable ID-to-index result, replaced only after full success. </td></tr>
+    <tr><td class="paramname">diagnostics</td><td>Replaced with path-aware registration diagnostics. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True only when every entry is registered, or a valid empty batch succeeds.</dd></dl>
+<p>Existing entries and indices are preserved. Object aliases between strategies are rejected even when they advertise concurrent dispatch. Retained owners preserve lifetime, not authority for unsynchronized external use or shutdown. Allocation exceptions propagate before commit with registry and output unchanged. </p>
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00124">124</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a01646632e933b5ef87709230a34935b4" name="a01646632e933b5ef87709230a34935b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01646632e933b5ef87709230a34935b4">&#9670;&#160;</a></span>registration_capacity_available()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool logit::Logger::registration_capacity_available </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>current_count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>batch_count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">private</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00792">792</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab7c657ec00a3afc69c3fedfb6df0cb5e" name="ab7c657ec00a3afc69c3fedfb6df0cb5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7c657ec00a3afc69c3fedfb6df0cb5e">&#9670;&#160;</a></span>registration_objects_overlap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool logit::Logger::registration_objects_overlap </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlogit_1_1Logger_1_1LoggerStrategy.html">LoggerStrategy</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">private</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00798">798</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1561,7 +1887,7 @@ template&lt;typename... Ts&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00141">141</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00316">316</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1596,7 +1922,7 @@ template&lt;typename... Ts&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00128">128</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00302">302</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1636,7 +1962,7 @@ template&lt;typename... Ts&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00084">84</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00257">257</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1676,7 +2002,7 @@ template&lt;typename... Ts&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00106">106</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00279">279</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1716,7 +2042,7 @@ template&lt;typename... Ts&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00117">117</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00290">290</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1746,7 +2072,43 @@ template&lt;typename... Ts&gt; </div>
 <p>Shuts down logger system. </p>
 <p>Disables further logging, waits for asynchronous tasks to complete, and shuts down TaskExecutor. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00534">534</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00680">680</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a1c00c0b1fa40e65b0f303f039f7dea1c" name="a1c00c0b1fa40e65b0f303f039f7dea1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c00c0b1fa40e65b0f303f039f7dea1c">&#9670;&#160;</a></span>validate_registration_state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool logit::Logger::validate_registration_state </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlogit_1_1ConfigurationPreparedSet.html">ConfigurationPreparedSet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>prepared</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ad9cb8fad46581c83980c29163d3c7c3e">StrategyList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>additions</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classlogit_1_1ConfigurationDiagnostics.html">ConfigurationDiagnostics</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>diagnostics</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00810">810</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1776,11 +2138,62 @@ template&lt;typename... Ts&gt; </div>
 <p>Waits for all asynchronous loggers to finish processing. </p>
 <p>Ensures that all log messages are fully processed before continuing. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00415">415</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00561">561</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a733b888d10e2bdd11612b7d7fd07abf9" name="a733b888d10e2bdd11612b7d7fd07abf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a733b888d10e2bdd11612b7d7fd07abf9">&#9670;&#160;</a></span>detail::LoggerRegistrationTestAccess</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend struct detail::LoggerRegistrationTestAccess</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00704">704</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="ab1d16e98f58d1e1b93d8d640e3b90e2c" name="ab1d16e98f58d1e1b93d8d640e3b90e2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1d16e98f58d1e1b93d8d640e3b90e2c">&#9670;&#160;</a></span>m_configured_ids</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, int&gt; logit::Logger::m_configured_ids</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable indices of configured entries only. </p>
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00861">861</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a45e888905eafae55e2cfd605d424dfdb" name="a45e888905eafae55e2cfd605d424dfdb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a45e888905eafae55e2cfd605d424dfdb">&#9670;&#160;</a></span>m_loggers</h2>
 
@@ -1803,7 +2216,7 @@ template&lt;typename... Ts&gt; </div>
 
 <p>Container for logger-formatter pairs. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00594">594</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00860">860</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1829,7 +2242,7 @@ template&lt;typename... Ts&gt; </div>
 
 <p>Protects access to logger strategies. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00596">596</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00863">863</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1855,7 +2268,108 @@ template&lt;typename... Ts&gt; </div>
 
 <p>Immutable read-mostly strategy list. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00595">595</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00862">862</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa82bc19a2f994a49ca8f36e9c5e9659b" name="aa82bc19a2f994a49ca8f36e9c5e9659b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa82bc19a2f994a49ca8f36e9c5e9659b">&#9670;&#160;</a></span>m_parameter_mutex</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::mutex logit::Logger::m_parameter_mutex</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">mutable</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00864">864</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af1f4fafb06b289c68d9f47fe16f8baa7" name="af1f4fafb06b289c68d9f47fe16f8baa7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1f4fafb06b289c68d9f47fe16f8baa7">&#9670;&#160;</a></span>m_parameter_readers</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t logit::Logger::m_parameter_readers = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">mutable</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00866">866</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8edbe560479cce23691e4e23219fd0a0" name="a8edbe560479cce23691e4e23219fd0a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8edbe560479cce23691e4e23219fd0a0">&#9670;&#160;</a></span>m_parameters_idle</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::condition_variable logit::Logger::m_parameters_idle</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">mutable</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00865">865</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a9393536c1f17c4aa46f476be3fbc7085" name="a9393536c1f17c4aa46f476be3fbc7085"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9393536c1f17c4aa46f476be3fbc7085">&#9670;&#160;</a></span>m_registration_allocation_failure</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3059163c51a1036aac43f03ef4e0d2bb">RegistrationAllocationStage</a> logit::Logger::m_registration_allocation_failure</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=</div>
+<div class="line">                <a class="code hl_enumvalue" href="#a3059163c51a1036aac43f03ef4e0d2bba6adf97f83acf6453d4a6a4b1070f3754">RegistrationAllocationStage::None</a></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a3059163c51a1036aac43f03ef4e0d2bba6adf97f83acf6453d4a6a4b1070f3754"><div class="ttname"><a href="#a3059163c51a1036aac43f03ef4e0d2bba6adf97f83acf6453d4a6a4b1070f3754">logit::Logger::RegistrationAllocationStage::None</a></div><div class="ttdeci">@ None</div></div>
+</div><!-- fragment -->
+<p>Private cold-path allocation-failure seam. </p>
+
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00868">868</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1881,7 +2395,7 @@ template&lt;typename... Ts&gt; </div>
 
 <p>Flag indicating if shutdown was requested. </p>
 
-<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00597">597</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Logger_8hpp_source.html#l00867">867</a> of file <a class="el" href="Logger_8hpp_source.html">Logger.hpp</a>.</p>
 
 </div>
 </div>

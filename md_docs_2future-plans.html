@@ -115,7 +115,7 @@ $(function(){initNavTree('md_docs_2future-plans.html',''); initResizable(true); 
   <div class="headertitle"><div class="title">Roadmap and delivery checklist — LogIt++</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md72"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md78"></a></p>
 <p>This file is the maintained roadmap, not a changelog. It deliberately separates delivered capabilities from planned work and from ideas that are intentionally delegated to user-defined <code>ILogger</code> implementations.</p>
 <p>Legend:</p>
 <ul>
@@ -124,7 +124,7 @@ $(function(){initNavTree('md_docs_2future-plans.html',''); initResizable(true); 
 <li><code>[ ]</code> planned work;</li>
 <li><code>[-]</code> intentionally deferred, with no current commitment to implement it in the core library.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md73"></a>
+<h1><a class="anchor" id="autotoc_md79"></a>
 Delivered</h1>
 <ul class="check">
 <li class="checked">Public aggregate-first header policy: <code>&lt;<a class="el" href="logit_8hpp.html" title="Unified umbrella header for the LogIt++ library.">logit.hpp</a>&gt;</code> is the supported application entry point; module umbrellas and leaf-header contracts are documented.</li>
@@ -153,38 +153,38 @@ Delivered</h1>
 <ul class="check">
 <li class="checked">Doxygen generation, GitHub Pages publication, header/layout smoke tests, and the comparison guide for spdlog, Quill, Boost.Log, glog, and IceCream-Cpp.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md74"></a>
+<h1><a class="anchor" id="autotoc_md80"></a>
 Next planned work</h1>
 <ul class="check">
-<li class="unchecked"><b>Release 1.0.2</b> — prepare changelog/release notes, verify package overlays, generate the non-<code>-dev</code> documentation, tag the release, and verify the published Pages site.</li>
+<li class="checked"><b>Release 1.0.2</b> — changelog/release notes, package overlays, non-<code>-dev</code> documentation, annotated tag, GitHub Release, and published Pages site are complete.</li>
 </ul>
 <ul class="check">
-<li class="unchecked"><b>Binary logging research</b> — choose a versioned binary record format, define compatibility/versioning rules, and prototype a reader before adding a production backend.</li>
+<li class="checked"><b>Binary logging research</b> — a framed, versioned record format and bounded reader prototype with compatibility/corruption rules are documented in ADR 0008. No production backend or persistence contract is committed yet.</li>
 </ul>
 <ul class="check">
-<li class="unchecked"><b>Transparent compressed-file reads</b> — make <code>read_log_file()</code> and <code>read_log_files()</code> read <code>.gz</code>/<code>.zst</code> entries when the corresponding feature is enabled, with platform-specific tests.</li>
-</ul>
-<ul class="check">
-<li class="unchecked"><b>Configuration loading</b> — design a versioned JSON/properties mapping to the existing backend configuration. Treat file watching/hot reload as a follow-up, not part of the first configuration API.</li>
+<li class="checked"><b>Transparent compressed-file reads</b> — <code>read_log_file()</code> and <code>read_log_files()</code> now decompress <code>.gz</code>/<code>.zst</code> entries when the corresponding feature is enabled; disabled-feature and malformed-input paths remain failures and are covered by tests.</li>
+<li class="unchecked"><b>Configuration loading</b> — design a versioned JSON/properties mapping to the existing backend configuration. The proposed contract is recorded in <a class="el" href="md_docs_2adr_20009-configuration-loading-contract.html">ADR 0009</a>. The parser-neutral model, built-in materialization/runtime layers, and optional JSON text/value frontend and append-only atomic registration are delivered; registration follows <a class="el" href="md_docs_2adr_20010-atomic-configuration-registration.html">ADR 0010</a>, while file-loading convenience and a properties frontend remain follow-ups. File watching/hot reload is not part of this API.</li>
 </ul>
 <ul class="check">
 <li class="unchecked"><b>Extended filtering</b> — evaluate source/file, message, tag/MDC, and range filters; define their cost and ordering before adding public API.</li>
 </ul>
 <ul class="check">
 <li class="checked"><b>Benchmark follow-up</b> — formatted and passthrough public-macro scenarios, a versioned fixture contract with compiler/toolchain/commit/queue/flush metadata, and a 1/4/16/32-producer matrix are now covered. Keep publication numbers tied to a fixed machine and toolchain.</li>
-<li class="unchecked"><b>Concurrency fast-path research</b> — only after documenting a formal thread-safety capability for formatters/backends. Do not remove <code>exec_mx</code> based on benchmark results alone.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md75"></a>
+<ul class="check">
+<li class="checked"><b>Concurrency fast-path research</b> — explicit formatter/backend capability hooks, serialized fallback, lifecycle regression coverage, and a 1/4/16/32 producer A/B benchmark are documented in ADR 0006. Built-in backends remain serialized until their complete contracts are audited.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md81"></a>
 Intentionally deferred</h1>
 <ul>
 <li>[-] <b>Database/SQLite appender</b> — currently better implemented as a custom <code>ILogger</code>; revisit if a common portable schema and maintenance owner emerge.</li>
 <li>[-] <b>Telnet/TCP appender</b> — application-specific transport and access policy; implement as a custom backend unless a supported protocol is agreed.</li>
 <li>[-] <b>Main-thread GUI appender</b> — event-loop integration is framework and platform specific; revisit when LogIt++ ships a GUI viewer.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md76"></a>
+<h1><a class="anchor" id="autotoc_md82"></a>
 How to update this document</h1>
 <p>Move an item to <code>[x]</code> only when the implementation, tests, and user-facing documentation agree. Use an ADR in <a href="https://github.com/LimiNode/log-it-cpp/tree/main/docs/adr"><code>docs/adr</code></a> for architectural decisions or compatibility changes; keep this file focused on status and next steps. Record measurements with their environment instead of turning one local run into a universal performance claim.</p>
-<p>Last reviewed: 2026-09-14. </p>
+<p>Last reviewed: 2026-10-10. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

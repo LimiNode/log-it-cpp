@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['with_20other_20c_20logging_20libraries_0',['Comparison with other C++ logging libraries',['../comparison.html',1,'']]]
+  ['versioned_20configuration_20loading_20contract_0',['ADR 0009: Versioned configuration loading contract',['../md_docs_2adr_20009-configuration-loading-contract.html',1,'']]]
 ];

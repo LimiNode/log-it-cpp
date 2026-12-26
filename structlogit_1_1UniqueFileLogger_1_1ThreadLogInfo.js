@@ -1,8 +1,12 @@
 var structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo =
 [
-    [ "ThreadLogInfo", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a8ed48fe4915fdd5002e2d8f7a7d69c65", null ],
-    [ "ThreadLogInfo", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#adb90506af827332cd9a5fe36402e68c1", null ],
-    [ "last_file_name", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#af1e74e31fc4ce79525705de138ad9bcb", null ],
+    [ "Producer", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo_1_1Producer.html", null ],
+    [ "bind_producer", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a7ee5d05f8dba87c5089fc2c0aa26d876", null ],
+    [ "retired", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a46b65d2928d4e0e4a3cfff8857e004dc", null ],
+    [ "bound", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a064f70353539e8695ff4f9962631486c", null ],
+    [ "done", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a2264bb69d230868d024b11a356818787", null ],
     [ "last_file_path", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a405bcbe200ad81dca3b9dc6cd60dbb34", null ],
-    [ "pending_logs", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a8ad8de686335b1e5760ec431989d872d", null ]
+    [ "mutex", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a75082b63507e3ced0b6379dc6de42dab", null ],
+    [ "pending", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#a6a223caf26a2afc0703fe541fd51bda6", null ],
+    [ "producer", "structlogit_1_1UniqueFileLogger_1_1ThreadLogInfo.html#aedc4c48e90c066b557ed065627087b5d", null ]
 ];

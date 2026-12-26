@@ -1925,9 +1925,9 @@ Macros</h2></td></tr>
 <div class="line">        std::unique_ptr&lt;logit::ConsoleLogger&gt;(<span class="keyword">new</span> <a class="code hl_class" href="classlogit_1_1ConsoleLogger.html">logit::ConsoleLogger</a>(async)), \</div>
 <div class="line">        std::unique_ptr&lt;logit::SimpleLogFormatter&gt;(<span class="keyword">new</span> <a class="code hl_class" href="classlogit_1_1SimpleLogFormatter.html">logit::SimpleLogFormatter</a>(pattern)), \</div>
 <div class="line">        <span class="keyword">false</span>)</div>
-<div class="ttc" id="aclasslogit_1_1ConsoleLogger_html"><div class="ttname"><a href="classlogit_1_1ConsoleLogger.html">logit::ConsoleLogger</a></div><div class="ttdoc">Outputs log messages to the console with optional ANSI color support.</div><div class="ttdef"><b>Definition</b> <a href="ConsoleLogger_8hpp_source.html#l00072">ConsoleLogger.hpp:72</a></div></div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a4e975699ce6b243f498cf05ec1d35b89"><div class="ttname"><a href="classlogit_1_1Logger.html#a4e975699ce6b243f498cf05ec1d35b89">logit::Logger::add_logger</a></div><div class="ttdeci">void add_logger(std::unique_ptr&lt; ILogger &gt; logger, std::unique_ptr&lt; ILogFormatter &gt; formatter, bool single_mode=false)</div><div class="ttdoc">Adds a logger and its corresponding formatter.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00064">Logger.hpp:64</a></div></div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_ac212f0bc0118797f4b8069db59d175d2"><div class="ttname"><a href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a></div><div class="ttdeci">static Logger &amp; get_instance()</div><div class="ttdoc">Retrieves singleton instance of Logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00053">Logger.hpp:53</a></div></div>
+<div class="ttc" id="aclasslogit_1_1ConsoleLogger_html"><div class="ttname"><a href="classlogit_1_1ConsoleLogger.html">logit::ConsoleLogger</a></div><div class="ttdoc">Outputs log messages to the console with optional ANSI color support.</div><div class="ttdef"><b>Definition</b> <a href="ConsoleLogger_8hpp_source.html#l00073">ConsoleLogger.hpp:73</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a4e975699ce6b243f498cf05ec1d35b89"><div class="ttname"><a href="classlogit_1_1Logger.html#a4e975699ce6b243f498cf05ec1d35b89">logit::Logger::add_logger</a></div><div class="ttdeci">void add_logger(std::unique_ptr&lt; ILogger &gt; logger, std::unique_ptr&lt; ILogFormatter &gt; formatter, bool single_mode=false)</div><div class="ttdoc">Adds a logger and its corresponding formatter.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00076">Logger.hpp:76</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_ac212f0bc0118797f4b8069db59d175d2"><div class="ttname"><a href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a></div><div class="ttdeci">static Logger &amp; get_instance()</div><div class="ttdoc">Retrieves singleton instance of Logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00065">Logger.hpp:65</a></div></div>
 <div class="ttc" id="aclasslogit_1_1SimpleLogFormatter_html"><div class="ttname"><a href="classlogit_1_1SimpleLogFormatter.html">logit::SimpleLogFormatter</a></div><div class="ttdoc">A simple log formatter that formats log messages based on a user-defined pattern.</div><div class="ttdef"><b>Definition</b> <a href="SimpleLogFormatter_8hpp_source.html#l00020">SimpleLogFormatter.hpp:20</a></div></div>
 </div><!-- fragment -->
 <p>Macro for adding a console logger with a specific pattern and mode. </p>
@@ -2415,9 +2415,9 @@ Macros</h2></td></tr>
 <div class="line">            <span class="keyword">new</span> <a class="code hl_class" href="classlogit_1_1CrashPosixLogger.html">logit::CrashLogger</a>(                \</div>
 <div class="line">                <a class="code hl_struct" href="structlogit_1_1CrashPosixLogger_1_1Config.html">logit::CrashLogger::Config</a>{path, buffer_size})), \</div>
 <div class="line">        std::unique_ptr&lt;logit::SimpleLogFormatter&gt;(<span class="keyword">new</span> <a class="code hl_class" href="classlogit_1_1SimpleLogFormatter.html">logit::SimpleLogFormatter</a>(<a class="code hl_define" href="config_8hpp.html#afeff518c76cf3749e91fdb8ad5e64bfa">LOGIT_FILE_LOGGER_PATTERN</a>)))</div>
-<div class="ttc" id="aclasslogit_1_1CrashPosixLogger_html"><div class="ttname"><a href="classlogit_1_1CrashPosixLogger.html">logit::CrashPosixLogger</a></div><div class="ttdoc">Stub implementation on non-POSIX platforms.</div><div class="ttdef"><b>Definition</b> <a href="CrashPosixLogger_8hpp_source.html#l00296">CrashPosixLogger.hpp:296</a></div></div>
+<div class="ttc" id="aclasslogit_1_1CrashPosixLogger_html"><div class="ttname"><a href="classlogit_1_1CrashPosixLogger.html">logit::CrashPosixLogger</a></div><div class="ttdoc">Stub implementation on non-POSIX platforms.</div><div class="ttdef"><b>Definition</b> <a href="CrashPosixLogger_8hpp_source.html#l00307">CrashPosixLogger.hpp:307</a></div></div>
 <div class="ttc" id="aconfig_8hpp_html_afeff518c76cf3749e91fdb8ad5e64bfa"><div class="ttname"><a href="config_8hpp.html#afeff518c76cf3749e91fdb8ad5e64bfa">LOGIT_FILE_LOGGER_PATTERN</a></div><div class="ttdeci">#define LOGIT_FILE_LOGGER_PATTERN</div><div class="ttdoc">Defines the default log pattern for file-based loggers.</div><div class="ttdef"><b>Definition</b> <a href="config_8hpp_source.html#l00130">config.hpp:130</a></div></div>
-<div class="ttc" id="astructlogit_1_1CrashPosixLogger_1_1Config_html"><div class="ttname"><a href="structlogit_1_1CrashPosixLogger_1_1Config.html">logit::CrashPosixLogger::Config</a></div><div class="ttdef"><b>Definition</b> <a href="CrashPosixLogger_8hpp_source.html#l00301">CrashPosixLogger.hpp:301</a></div></div>
+<div class="ttc" id="astructlogit_1_1CrashPosixLogger_1_1Config_html"><div class="ttname"><a href="structlogit_1_1CrashPosixLogger_1_1Config.html">logit::CrashPosixLogger::Config</a></div><div class="ttdef"><b>Definition</b> <a href="CrashPosixLogger_8hpp_source.html#l00312">CrashPosixLogger.hpp:312</a></div></div>
 </div><!-- fragment -->
 <p>Macro for adding a crash logger with custom configuration. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -4181,7 +4181,7 @@ Macros</h2></td></tr>
 <div class="line">        std::unique_ptr&lt;logit::UniqueFileLogger&gt;(<span class="keyword">new</span> <a class="code hl_class" href="classlogit_1_1UniqueFileLogger.html">logit::UniqueFileLogger</a>(                   \</div>
 <div class="line">            directory, async, auto_delete_days, hash_length)),                                  \</div>
 <div class="line">        std::unique_ptr&lt;logit::SimpleLogFormatter&gt;(<span class="keyword">new</span> <a class="code hl_class" href="classlogit_1_1SimpleLogFormatter.html">logit::SimpleLogFormatter</a>(pattern)))</div>
-<div class="ttc" id="aclasslogit_1_1UniqueFileLogger_html"><div class="ttname"><a href="classlogit_1_1UniqueFileLogger.html">logit::UniqueFileLogger</a></div><div class="ttdoc">Writes each log message to a unique file with automatic cleanup.</div><div class="ttdef"><b>Definition</b> <a href="UniqueFileLogger_8hpp_source.html#l00079">UniqueFileLogger.hpp:79</a></div></div>
+<div class="ttc" id="aclasslogit_1_1UniqueFileLogger_html"><div class="ttname"><a href="classlogit_1_1UniqueFileLogger.html">logit::UniqueFileLogger</a></div><div class="ttdoc">Writes each log message to a unique file with automatic cleanup.</div><div class="ttdef"><b>Definition</b> <a href="UniqueFileLogger_8hpp_source.html#l00080">UniqueFileLogger.hpp:80</a></div></div>
 </div><!-- fragment -->
 <p>Macro for adding a unique file logger with custom parameters. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -4868,7 +4868,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a71e25cea403bf8b096d042eb237ba0ee">clear_all_loggers</a>()</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a71e25cea403bf8b096d042eb237ba0ee"><div class="ttname"><a href="classlogit_1_1Logger.html#a71e25cea403bf8b096d042eb237ba0ee">logit::Logger::clear_all_loggers</a></div><div class="ttdeci">LogClearResult clear_all_loggers(const LogClearOptions &amp;options=LogClearOptions())</div><div class="ttdoc">Clears logger-owned records for all registered loggers.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00457">Logger.hpp:457</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a71e25cea403bf8b096d042eb237ba0ee"><div class="ttname"><a href="classlogit_1_1Logger.html#a71e25cea403bf8b096d042eb237ba0ee">logit::Logger::clear_all_loggers</a></div><div class="ttdeci">LogClearResult clear_all_loggers(const LogClearOptions &amp;options=LogClearOptions())</div><div class="ttdoc">Clears logger-owned records for all registered loggers.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00603">Logger.hpp:603</a></div></div>
 </div><!-- fragment -->
 <p>Clears logger-owned records for all registered loggers. </p>
 <dl class="section return"><dt>Returns</dt><dd>Aggregated cleanup result. </dd></dl>
@@ -4921,7 +4921,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a165a9bfad63ae6888ef5f5fba5b88dcc">clear_logger</a>(logger_index)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a165a9bfad63ae6888ef5f5fba5b88dcc"><div class="ttname"><a href="classlogit_1_1Logger.html#a165a9bfad63ae6888ef5f5fba5b88dcc">logit::Logger::clear_logger</a></div><div class="ttdeci">LogClearResult clear_logger(int logger_index, const LogClearOptions &amp;options=LogClearOptions())</div><div class="ttdoc">Clears logger-owned records for a specific logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00427">Logger.hpp:427</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a165a9bfad63ae6888ef5f5fba5b88dcc"><div class="ttname"><a href="classlogit_1_1Logger.html#a165a9bfad63ae6888ef5f5fba5b88dcc">logit::Logger::clear_logger</a></div><div class="ttdeci">LogClearResult clear_logger(int logger_index, const LogClearOptions &amp;options=LogClearOptions())</div><div class="ttdoc">Clears logger-owned records for a specific logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00573">Logger.hpp:573</a></div></div>
 </div><!-- fragment -->
 <p>Clears logger-owned records for a specific logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -7066,7 +7066,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#ad8542f8abad116a22af2fa7d88c098ad">get_buffered_entries</a>(logger_index)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_ad8542f8abad116a22af2fa7d88c098ad"><div class="ttname"><a href="classlogit_1_1Logger.html#ad8542f8abad116a22af2fa7d88c098ad">logit::Logger::get_buffered_entries</a></div><div class="ttdeci">std::vector&lt; BufferedLogEntry &gt; get_buffered_entries(int logger_index) const</div><div class="ttdoc">Retrieves buffered structured entries from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00285">Logger.hpp:285</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_ad8542f8abad116a22af2fa7d88c098ad"><div class="ttname"><a href="classlogit_1_1Logger.html#ad8542f8abad116a22af2fa7d88c098ad">logit::Logger::get_buffered_entries</a></div><div class="ttdeci">std::vector&lt; BufferedLogEntry &gt; get_buffered_entries(int logger_index) const</div><div class="ttdoc">Retrieves buffered structured entries from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00431">Logger.hpp:431</a></div></div>
 </div><!-- fragment -->
 <p>Retrieves buffered structured entries from a specific logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -7096,7 +7096,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#ada1368d5a9b62b0729cc8a37df9c0602">get_buffered_strings</a>(logger_index)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_ada1368d5a9b62b0729cc8a37df9c0602"><div class="ttname"><a href="classlogit_1_1Logger.html#ada1368d5a9b62b0729cc8a37df9c0602">logit::Logger::get_buffered_strings</a></div><div class="ttdeci">std::vector&lt; std::string &gt; get_buffered_strings(int logger_index) const</div><div class="ttdoc">Retrieves buffered formatted messages from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00271">Logger.hpp:271</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_ada1368d5a9b62b0729cc8a37df9c0602"><div class="ttname"><a href="classlogit_1_1Logger.html#ada1368d5a9b62b0729cc8a37df9c0602">logit::Logger::get_buffered_strings</a></div><div class="ttdeci">std::vector&lt; std::string &gt; get_buffered_strings(int logger_index) const</div><div class="ttdoc">Retrieves buffered formatted messages from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00417">Logger.hpp:417</a></div></div>
 </div><!-- fragment -->
 <p>Retrieves buffered formatted messages from a specific logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -7126,7 +7126,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1detail_1_1TaskExecutor.html#ad756ab27dc19cd994d450b4e59208db8">logit::detail::TaskExecutor::get_instance</a>().<a class="code hl_function" href="classlogit_1_1detail_1_1TaskExecutor.html#acfb282487cac910eae88ff0f76e9447f">dropped_tasks</a>()</div>
-<div class="ttc" id="aclasslogit_1_1detail_1_1TaskExecutor_html_acfb282487cac910eae88ff0f76e9447f"><div class="ttname"><a href="classlogit_1_1detail_1_1TaskExecutor.html#acfb282487cac910eae88ff0f76e9447f">logit::detail::TaskExecutor::dropped_tasks</a></div><div class="ttdeci">std::size_t dropped_tasks() const noexcept</div><div class="ttdoc">Return the number of tasks dropped by the overflow policy.</div><div class="ttdef"><b>Definition</b> <a href="TaskExecutor_8hpp_source.html#l00389">TaskExecutor.hpp:389</a></div></div>
+<div class="ttc" id="aclasslogit_1_1detail_1_1TaskExecutor_html_acfb282487cac910eae88ff0f76e9447f"><div class="ttname"><a href="classlogit_1_1detail_1_1TaskExecutor.html#acfb282487cac910eae88ff0f76e9447f">logit::detail::TaskExecutor::dropped_tasks</a></div><div class="ttdeci">std::size_t dropped_tasks() const noexcept</div><div class="ttdoc">Return the number of tasks dropped by the overflow policy.</div><div class="ttdef"><b>Definition</b> <a href="TaskExecutor_8hpp_source.html#l00406">TaskExecutor.hpp:406</a></div></div>
 <div class="ttc" id="aclasslogit_1_1detail_1_1TaskExecutor_html_ad756ab27dc19cd994d450b4e59208db8"><div class="ttname"><a href="classlogit_1_1detail_1_1TaskExecutor.html#ad756ab27dc19cd994d450b4e59208db8">logit::detail::TaskExecutor::get_instance</a></div><div class="ttdeci">static TaskExecutor &amp; get_instance()</div><div class="ttdoc">Returns the global executor instance.</div><div class="ttdef"><b>Definition</b> <a href="TaskExecutor_8hpp_source.html#l00177">TaskExecutor.hpp:177</a></div></div>
 </div><!-- fragment -->
 <p>Returns the number of tasks dropped due to overflow. </p>
@@ -7154,7 +7154,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#aaefd3054bb23498849093b7a42e6beb4">get_float_param</a>(logger_index, param)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_aaefd3054bb23498849093b7a42e6beb4"><div class="ttname"><a href="classlogit_1_1Logger.html#aaefd3054bb23498849093b7a42e6beb4">logit::Logger::get_float_param</a></div><div class="ttdeci">double get_float_param(int logger_index, const LoggerParam &amp;param) const</div><div class="ttdoc">Retrieves a floating-point parameter from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00258">Logger.hpp:258</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_aaefd3054bb23498849093b7a42e6beb4"><div class="ttname"><a href="classlogit_1_1Logger.html#aaefd3054bb23498849093b7a42e6beb4">logit::Logger::get_float_param</a></div><div class="ttdeci">double get_float_param(int logger_index, const LoggerParam &amp;param) const</div><div class="ttdoc">Retrieves a floating-point parameter from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00410">Logger.hpp:410</a></div></div>
 </div><!-- fragment -->
 <p>Retrieves floating-point parameter from a logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -7189,7 +7189,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#ab1ea1a6f4b16eee9a2863442f2740086">get_int_param</a>(logger_index, param)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_ab1ea1a6f4b16eee9a2863442f2740086"><div class="ttname"><a href="classlogit_1_1Logger.html#ab1ea1a6f4b16eee9a2863442f2740086">logit::Logger::get_int_param</a></div><div class="ttdeci">int64_t get_int_param(int logger_index, const LoggerParam &amp;param) const</div><div class="ttdoc">Retrieves an integer parameter from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00244">Logger.hpp:244</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_ab1ea1a6f4b16eee9a2863442f2740086"><div class="ttname"><a href="classlogit_1_1Logger.html#ab1ea1a6f4b16eee9a2863442f2740086">logit::Logger::get_int_param</a></div><div class="ttdeci">int64_t get_int_param(int logger_index, const LoggerParam &amp;param) const</div><div class="ttdoc">Retrieves an integer parameter from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00402">Logger.hpp:402</a></div></div>
 </div><!-- fragment -->
 <p>Retrieves integer parameter from a logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -7220,7 +7220,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#aaf02e6ca235764409a93e811e5a6f61d">get_string_param</a>(logger_index, <a class="code hl_enumvalue" href="namespacelogit.html#a9e415ea803231f2d81a3632b507dff2cadeb1095ea859c737af741d02fc94f96a">logit::LoggerParam::LastFileName</a>)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_aaf02e6ca235764409a93e811e5a6f61d"><div class="ttname"><a href="classlogit_1_1Logger.html#aaf02e6ca235764409a93e811e5a6f61d">logit::Logger::get_string_param</a></div><div class="ttdeci">std::string get_string_param(int logger_index, const LoggerParam &amp;param) const</div><div class="ttdoc">Retrieves a string parameter from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00230">Logger.hpp:230</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_aaf02e6ca235764409a93e811e5a6f61d"><div class="ttname"><a href="classlogit_1_1Logger.html#aaf02e6ca235764409a93e811e5a6f61d">logit::Logger::get_string_param</a></div><div class="ttdeci">std::string get_string_param(int logger_index, const LoggerParam &amp;param) const</div><div class="ttdoc">Retrieves a string parameter from a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00394">Logger.hpp:394</a></div></div>
 <div class="ttc" id="anamespacelogit_html_a9e415ea803231f2d81a3632b507dff2cadeb1095ea859c737af741d02fc94f96a"><div class="ttname"><a href="namespacelogit.html#a9e415ea803231f2d81a3632b507dff2cadeb1095ea859c737af741d02fc94f96a">logit::LoggerParam::LastFileName</a></div><div class="ttdeci">@ LastFileName</div><div class="ttdoc">The name of the last file written to.</div></div>
 </div><!-- fragment -->
 <p>Retrieves last log file name from a specific logger. </p>
@@ -7311,7 +7311,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#abccb4fdf3e24944c6ab68aebb0075551">get_log_level</a>(logger_index)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_abccb4fdf3e24944c6ab68aebb0075551"><div class="ttname"><a href="classlogit_1_1Logger.html#abccb4fdf3e24944c6ab68aebb0075551">logit::Logger::get_log_level</a></div><div class="ttdeci">LogLevel get_log_level(int logger_index) const</div><div class="ttdoc">Retrieves the current minimal log level for a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00369">Logger.hpp:369</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_abccb4fdf3e24944c6ab68aebb0075551"><div class="ttname"><a href="classlogit_1_1Logger.html#abccb4fdf3e24944c6ab68aebb0075551">logit::Logger::get_log_level</a></div><div class="ttdeci">LogLevel get_log_level(int logger_index) const</div><div class="ttdoc">Retrieves the current minimal log level for a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00515">Logger.hpp:515</a></div></div>
 </div><!-- fragment -->
 <p>Retrieves minimal log level for a specific logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -7406,7 +7406,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    (<a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">::logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a03f84d361676c911e8c0b21297e80f23">get_logger_as</a>&lt;logger_type&gt;((logger_index)))</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a03f84d361676c911e8c0b21297e80f23"><div class="ttname"><a href="classlogit_1_1Logger.html#a03f84d361676c911e8c0b21297e80f23">logit::Logger::get_logger_as</a></div><div class="ttdeci">LoggerT * get_logger_as(int logger_index)</div><div class="ttdoc">Retrieves a typed backend pointer from a logger by index.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00514">Logger.hpp:514</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a03f84d361676c911e8c0b21297e80f23"><div class="ttname"><a href="classlogit_1_1Logger.html#a03f84d361676c911e8c0b21297e80f23">logit::Logger::get_logger_as</a></div><div class="ttdeci">LoggerT * get_logger_as(int logger_index)</div><div class="ttdoc">Retrieves a typed backend pointer from a logger by index.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00660">Logger.hpp:660</a></div></div>
 </div><!-- fragment -->
 <p>Retrieves a typed backend pointer from a logger by index. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -7722,7 +7722,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#abb95835f5427fe2f1e9b1bac0e251a82">is_logger_enabled</a>(logger_index)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_abb95835f5427fe2f1e9b1bac0e251a82"><div class="ttname"><a href="classlogit_1_1Logger.html#abb95835f5427fe2f1e9b1bac0e251a82">logit::Logger::is_logger_enabled</a></div><div class="ttdeci">bool is_logger_enabled(int logger_index) const</div><div class="ttdoc">Checks if a logger is enabled.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00095">Logger.hpp:95</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_abb95835f5427fe2f1e9b1bac0e251a82"><div class="ttname"><a href="classlogit_1_1Logger.html#abb95835f5427fe2f1e9b1bac0e251a82">logit::Logger::is_logger_enabled</a></div><div class="ttdeci">bool is_logger_enabled(int logger_index) const</div><div class="ttdoc">Checks if a logger is enabled.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00268">Logger.hpp:268</a></div></div>
 </div><!-- fragment -->
 <p>Checks if a logger is enabled. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -7752,7 +7752,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a961e203d243f8abd1b9043b1ca917c73">is_logger_single_mode</a>(logger_index)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a961e203d243f8abd1b9043b1ca917c73"><div class="ttname"><a href="classlogit_1_1Logger.html#a961e203d243f8abd1b9043b1ca917c73">logit::Logger::is_logger_single_mode</a></div><div class="ttdeci">bool is_logger_single_mode(int logger_index) const</div><div class="ttdoc">Checks whether a logger is in single mode.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00153">Logger.hpp:153</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a961e203d243f8abd1b9043b1ca917c73"><div class="ttname"><a href="classlogit_1_1Logger.html#a961e203d243f8abd1b9043b1ca917c73">logit::Logger::is_logger_single_mode</a></div><div class="ttdeci">bool is_logger_single_mode(int logger_index) const</div><div class="ttdoc">Checks whether a logger is in single mode.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00329">Logger.hpp:329</a></div></div>
 </div><!-- fragment -->
 <p>Checks if a logger is in single mode. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -7782,7 +7782,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a5f8e076e4566259b0f0ef2ab12fe56f2">list_log_files</a>(logger_index)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a5f8e076e4566259b0f0ef2ab12fe56f2"><div class="ttname"><a href="classlogit_1_1Logger.html#a5f8e076e4566259b0f0ef2ab12fe56f2">logit::Logger::list_log_files</a></div><div class="ttdeci">std::vector&lt; LogFileInfo &gt; list_log_files(int logger_index) const</div><div class="ttdoc">Lists persisted log files exposed by a logger backend.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00299">Logger.hpp:299</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a5f8e076e4566259b0f0ef2ab12fe56f2"><div class="ttname"><a href="classlogit_1_1Logger.html#a5f8e076e4566259b0f0ef2ab12fe56f2">logit::Logger::list_log_files</a></div><div class="ttdeci">std::vector&lt; LogFileInfo &gt; list_log_files(int logger_index) const</div><div class="ttdoc">Lists persisted log files exposed by a logger backend.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00445">Logger.hpp:445</a></div></div>
 </div><!-- fragment -->
 <p>Lists persisted log files for a specific file-based logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -9671,7 +9671,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a9e4a57c90bd24a1958aea56c7201976e">read_log_file</a>(logger_index, path)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a9e4a57c90bd24a1958aea56c7201976e"><div class="ttname"><a href="classlogit_1_1Logger.html#a9e4a57c90bd24a1958aea56c7201976e">logit::Logger::read_log_file</a></div><div class="ttdeci">LogFileReadResult read_log_file(int logger_index, const std::string &amp;path) const</div><div class="ttdoc">Reads one persisted log file exposed by a logger backend.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00314">Logger.hpp:314</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a9e4a57c90bd24a1958aea56c7201976e"><div class="ttname"><a href="classlogit_1_1Logger.html#a9e4a57c90bd24a1958aea56c7201976e">logit::Logger::read_log_file</a></div><div class="ttdeci">LogFileReadResult read_log_file(int logger_index, const std::string &amp;path) const</div><div class="ttdoc">Reads one persisted log file exposed by a logger backend.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00460">Logger.hpp:460</a></div></div>
 </div><!-- fragment -->
 <p>Reads one persisted log file from a specific file-based logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -9706,7 +9706,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a582a1fc7f9518a81040c1d5f0786c156">read_log_files</a>(logger_index, paths)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a582a1fc7f9518a81040c1d5f0786c156"><div class="ttname"><a href="classlogit_1_1Logger.html#a582a1fc7f9518a81040c1d5f0786c156">logit::Logger::read_log_files</a></div><div class="ttdeci">std::vector&lt; LogFileReadResult &gt; read_log_files(int logger_index, const std::vector&lt; std::string &gt; &amp;paths) const</div><div class="ttdoc">Reads several persisted log files exposed by a logger backend.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00337">Logger.hpp:337</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a582a1fc7f9518a81040c1d5f0786c156"><div class="ttname"><a href="classlogit_1_1Logger.html#a582a1fc7f9518a81040c1d5f0786c156">logit::Logger::read_log_files</a></div><div class="ttdeci">std::vector&lt; LogFileReadResult &gt; read_log_files(int logger_index, const std::vector&lt; std::string &gt; &amp;paths) const</div><div class="ttdoc">Reads several persisted log files exposed by a logger backend.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00483">Logger.hpp:483</a></div></div>
 </div><!-- fragment -->
 <p>Reads several persisted log files from a specific file-based logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -9961,7 +9961,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1detail_1_1TaskExecutor.html#ad756ab27dc19cd994d450b4e59208db8">logit::detail::TaskExecutor::get_instance</a>().<a class="code hl_function" href="classlogit_1_1detail_1_1TaskExecutor.html#a80ee8034a1219d33245253b72c0122f1">reset_dropped_tasks</a>()</div>
-<div class="ttc" id="aclasslogit_1_1detail_1_1TaskExecutor_html_a80ee8034a1219d33245253b72c0122f1"><div class="ttname"><a href="classlogit_1_1detail_1_1TaskExecutor.html#a80ee8034a1219d33245253b72c0122f1">logit::detail::TaskExecutor::reset_dropped_tasks</a></div><div class="ttdeci">void reset_dropped_tasks() noexcept</div><div class="ttdoc">Reset the overflow counter to zero.</div><div class="ttdef"><b>Definition</b> <a href="TaskExecutor_8hpp_source.html#l00393">TaskExecutor.hpp:393</a></div></div>
+<div class="ttc" id="aclasslogit_1_1detail_1_1TaskExecutor_html_a80ee8034a1219d33245253b72c0122f1"><div class="ttname"><a href="classlogit_1_1detail_1_1TaskExecutor.html#a80ee8034a1219d33245253b72c0122f1">logit::detail::TaskExecutor::reset_dropped_tasks</a></div><div class="ttdeci">void reset_dropped_tasks() noexcept</div><div class="ttdoc">Reset the overflow counter to zero.</div><div class="ttdef"><b>Definition</b> <a href="TaskExecutor_8hpp_source.html#l00410">TaskExecutor.hpp:410</a></div></div>
 </div><!-- fragment -->
 <p>Resets the dropped-tasks counter to zero. </p>
 
@@ -10991,7 +10991,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a766ad8e1c086da9f63923988b42137ed">set_log_level</a>(level)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a766ad8e1c086da9f63923988b42137ed"><div class="ttname"><a href="classlogit_1_1Logger.html#a766ad8e1c086da9f63923988b42137ed">logit::Logger::set_log_level</a></div><div class="ttdeci">void set_log_level(LogLevel level)</div><div class="ttdoc">Sets minimal log level for all loggers.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00128">Logger.hpp:128</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a766ad8e1c086da9f63923988b42137ed"><div class="ttname"><a href="classlogit_1_1Logger.html#a766ad8e1c086da9f63923988b42137ed">logit::Logger::set_log_level</a></div><div class="ttdeci">void set_log_level(LogLevel level)</div><div class="ttdoc">Sets minimal log level for all loggers.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00302">Logger.hpp:302</a></div></div>
 </div><!-- fragment -->
 <p>Sets minimal log level for all loggers. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -11057,7 +11057,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a26ae46f8748ff5c313a3acc5fc6f7690">set_logger_enabled</a>(logger_index, enabled)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a26ae46f8748ff5c313a3acc5fc6f7690"><div class="ttname"><a href="classlogit_1_1Logger.html#a26ae46f8748ff5c313a3acc5fc6f7690">logit::Logger::set_logger_enabled</a></div><div class="ttdeci">void set_logger_enabled(int logger_index, bool enabled)</div><div class="ttdoc">Enables or disables a logger by index.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00084">Logger.hpp:84</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a26ae46f8748ff5c313a3acc5fc6f7690"><div class="ttname"><a href="classlogit_1_1Logger.html#a26ae46f8748ff5c313a3acc5fc6f7690">logit::Logger::set_logger_enabled</a></div><div class="ttdeci">void set_logger_enabled(int logger_index, bool enabled)</div><div class="ttdoc">Enables or disables a logger by index.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00257">Logger.hpp:257</a></div></div>
 </div><!-- fragment -->
 <p>Enables or disables a logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -11087,7 +11087,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1detail_1_1TaskExecutor.html#ad756ab27dc19cd994d450b4e59208db8">logit::detail::TaskExecutor::get_instance</a>().<a class="code hl_function" href="classlogit_1_1detail_1_1TaskExecutor.html#a32b40c181a3b23645d9859653b32fe3d">set_max_queue_size</a>(size)</div>
-<div class="ttc" id="aclasslogit_1_1detail_1_1TaskExecutor_html_a32b40c181a3b23645d9859653b32fe3d"><div class="ttname"><a href="classlogit_1_1detail_1_1TaskExecutor.html#a32b40c181a3b23645d9859653b32fe3d">logit::detail::TaskExecutor::set_max_queue_size</a></div><div class="ttdeci">void set_max_queue_size(std::size_t size)</div><div class="ttdoc">Update the maximum queue size (0 disables the limit).</div><div class="ttdef"><b>Definition</b> <a href="TaskExecutor_8hpp_source.html#l00318">TaskExecutor.hpp:318</a></div></div>
+<div class="ttc" id="aclasslogit_1_1detail_1_1TaskExecutor_html_a32b40c181a3b23645d9859653b32fe3d"><div class="ttname"><a href="classlogit_1_1detail_1_1TaskExecutor.html#a32b40c181a3b23645d9859653b32fe3d">logit::detail::TaskExecutor::set_max_queue_size</a></div><div class="ttdeci">void set_max_queue_size(std::size_t size)</div><div class="ttdoc">Update the maximum queue size (0 disables the limit).</div><div class="ttdef"><b>Definition</b> <a href="TaskExecutor_8hpp_source.html#l00335">TaskExecutor.hpp:335</a></div></div>
 </div><!-- fragment -->
 <p>Sets the maximum number of queued tasks. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -11116,7 +11116,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1detail_1_1TaskExecutor.html#ad756ab27dc19cd994d450b4e59208db8">logit::detail::TaskExecutor::get_instance</a>().<a class="code hl_function" href="classlogit_1_1detail_1_1TaskExecutor.html#ac8a09e784156fd5fe52cd88b7aca1af6">set_queue_policy</a>(mode)</div>
-<div class="ttc" id="aclasslogit_1_1detail_1_1TaskExecutor_html_ac8a09e784156fd5fe52cd88b7aca1af6"><div class="ttname"><a href="classlogit_1_1detail_1_1TaskExecutor.html#ac8a09e784156fd5fe52cd88b7aca1af6">logit::detail::TaskExecutor::set_queue_policy</a></div><div class="ttdeci">void set_queue_policy(QueuePolicy policy)</div><div class="ttdoc">Change the overflow policy for newly submitted tasks.</div><div class="ttdef"><b>Definition</b> <a href="TaskExecutor_8hpp_source.html#l00381">TaskExecutor.hpp:381</a></div></div>
+<div class="ttc" id="aclasslogit_1_1detail_1_1TaskExecutor_html_ac8a09e784156fd5fe52cd88b7aca1af6"><div class="ttname"><a href="classlogit_1_1detail_1_1TaskExecutor.html#ac8a09e784156fd5fe52cd88b7aca1af6">logit::detail::TaskExecutor::set_queue_policy</a></div><div class="ttdeci">void set_queue_policy(QueuePolicy policy)</div><div class="ttdoc">Change the overflow policy for newly submitted tasks.</div><div class="ttdef"><b>Definition</b> <a href="TaskExecutor_8hpp_source.html#l00398">TaskExecutor.hpp:398</a></div></div>
 </div><!-- fragment -->
 <p>Sets the behavior when the queue is full. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -11149,7 +11149,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a3699b4c8c9a735cb6b58dbe3f8323f79">set_logger_single_mode</a>(logger_index, single_mode)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a3699b4c8c9a735cb6b58dbe3f8323f79"><div class="ttname"><a href="classlogit_1_1Logger.html#a3699b4c8c9a735cb6b58dbe3f8323f79">logit::Logger::set_logger_single_mode</a></div><div class="ttdeci">void set_logger_single_mode(int logger_index, bool single_mode)</div><div class="ttdoc">Sets single-mode flag for a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00106">Logger.hpp:106</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a3699b4c8c9a735cb6b58dbe3f8323f79"><div class="ttname"><a href="classlogit_1_1Logger.html#a3699b4c8c9a735cb6b58dbe3f8323f79">logit::Logger::set_logger_single_mode</a></div><div class="ttdeci">void set_logger_single_mode(int logger_index, bool single_mode)</div><div class="ttdoc">Sets single-mode flag for a logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00279">Logger.hpp:279</a></div></div>
 </div><!-- fragment -->
 <p>Sets single mode for a specific logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -11183,7 +11183,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a39a265a9277b66d938ec8e602a3beb65">set_timestamp_offset</a>(logger_index, offset_ms)</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a39a265a9277b66d938ec8e602a3beb65"><div class="ttname"><a href="classlogit_1_1Logger.html#a39a265a9277b66d938ec8e602a3beb65">logit::Logger::set_timestamp_offset</a></div><div class="ttdeci">void set_timestamp_offset(int logger_index, int64_t offset_ms)</div><div class="ttdoc">Sets timestamp offset for a specific logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00117">Logger.hpp:117</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a39a265a9277b66d938ec8e602a3beb65"><div class="ttname"><a href="classlogit_1_1Logger.html#a39a265a9277b66d938ec8e602a3beb65">logit::Logger::set_timestamp_offset</a></div><div class="ttdeci">void set_timestamp_offset(int logger_index, int64_t offset_ms)</div><div class="ttdoc">Sets timestamp offset for a specific logger.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00290">Logger.hpp:290</a></div></div>
 </div><!-- fragment -->
 <p>Sets timestamp offset for a specific logger. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -11213,7 +11213,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a6298b1402c15a2c930e047b911915c15">shutdown</a>()</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a6298b1402c15a2c930e047b911915c15"><div class="ttname"><a href="classlogit_1_1Logger.html#a6298b1402c15a2c930e047b911915c15">logit::Logger::shutdown</a></div><div class="ttdeci">void shutdown()</div><div class="ttdoc">Shuts down logger system.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00534">Logger.hpp:534</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a6298b1402c15a2c930e047b911915c15"><div class="ttname"><a href="classlogit_1_1Logger.html#a6298b1402c15a2c930e047b911915c15">logit::Logger::shutdown</a></div><div class="ttdeci">void shutdown()</div><div class="ttdoc">Shuts down logger system.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00680">Logger.hpp:680</a></div></div>
 </div><!-- fragment -->
 <p>Macro for shutting down logger system. </p>
 
@@ -11811,7 +11811,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="classlogit_1_1Logger.html#ac212f0bc0118797f4b8069db59d175d2">logit::Logger::get_instance</a>().<a class="code hl_function" href="classlogit_1_1Logger.html#a3084c4bb7dc11831dac3dfa1d5633103">wait</a>()</div>
-<div class="ttc" id="aclasslogit_1_1Logger_html_a3084c4bb7dc11831dac3dfa1d5633103"><div class="ttname"><a href="classlogit_1_1Logger.html#a3084c4bb7dc11831dac3dfa1d5633103">logit::Logger::wait</a></div><div class="ttdeci">void wait()</div><div class="ttdoc">Waits for all asynchronous loggers to finish processing.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00415">Logger.hpp:415</a></div></div>
+<div class="ttc" id="aclasslogit_1_1Logger_html_a3084c4bb7dc11831dac3dfa1d5633103"><div class="ttname"><a href="classlogit_1_1Logger.html#a3084c4bb7dc11831dac3dfa1d5633103">logit::Logger::wait</a></div><div class="ttdeci">void wait()</div><div class="ttdoc">Waits for all asynchronous loggers to finish processing.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8hpp_source.html#l00561">Logger.hpp:561</a></div></div>
 </div><!-- fragment -->
 <p>Macro for waiting for all asynchronous loggers to finish processing. </p>
 

@@ -142,7 +142,7 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlogit_1_1ConsoleLogger_1_1Config.html">Config</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration for the console logger.  <a href="structlogit_1_1ConsoleLogger_1_1Config.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlogit_1_1ConsoleLogger_1_1PendingEnqueue.html">PendingEnqueue</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlogit_1_1ConsoleLogger_1_1PendingDispatch.html">PendingDispatch</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -201,11 +201,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ae7c7d01b597d2b997e2209719071954f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits for all asynchronous tasks to complete.  <br /></td></tr>
 <tr class="separator:ae7c7d01b597d2b997e2209719071954f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5d49349e9ed16dc53ef3124cb1523bbe" id="r_a5d49349e9ed16dc53ef3124cb1523bbe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d49349e9ed16dc53ef3124cb1523bbe">shutdown</a> () override</td></tr>
-<tr class="memdesc:a5d49349e9ed16dc53ef3124cb1523bbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops the dedicated executor after draining pending messages.  <br /></td></tr>
+<tr class="memdesc:a5d49349e9ed16dc53ef3124cb1523bbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rejects new messages and drains writes from all previous configurations.  <br /></td></tr>
 <tr class="separator:a5d49349e9ed16dc53ef3124cb1523bbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classlogit_1_1ILogger"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classlogit_1_1ILogger')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classlogit_1_1ILogger.html">logit::ILogger</a></td></tr>
 <tr class="memitem:a7a261305932aebeaeffa26469b11f18f inherit pub_methods_classlogit_1_1ILogger" id="r_a7a261305932aebeaeffa26469b11f18f"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlogit_1_1ILogger.html#a7a261305932aebeaeffa26469b11f18f">~ILogger</a> ()=default</td></tr>
 <tr class="separator:a7a261305932aebeaeffa26469b11f18f inherit pub_methods_classlogit_1_1ILogger"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ad02948f58fee5f3698f29ec82d1d09 inherit pub_methods_classlogit_1_1ILogger" id="r_a0ad02948f58fee5f3698f29ec82d1d09"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlogit_1_1ILogger.html#a0ad02948f58fee5f3698f29ec82d1d09">supports_concurrent_log</a> () const noexcept</td></tr>
+<tr class="memdesc:a0ad02948f58fee5f3698f29ec82d1d09 inherit pub_methods_classlogit_1_1ILogger"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates whether backend dispatch may run concurrently.  <br /></td></tr>
+<tr class="separator:a0ad02948f58fee5f3698f29ec82d1d09 inherit pub_methods_classlogit_1_1ILogger"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac7ab6c392a35697b5a1f167577d75dae inherit pub_methods_classlogit_1_1ILogger" id="r_ac7ab6c392a35697b5a1f167577d75dae"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlogit_1_1ILogger.html#ac7ab6c392a35697b5a1f167577d75dae">get_buffered_strings</a> () const</td></tr>
 <tr class="memdesc:ac7ab6c392a35697b5a1f167577d75dae inherit pub_methods_classlogit_1_1ILogger"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns buffered formatted messages in chronological order.  <br /></td></tr>
 <tr class="separator:ac7ab6c392a35697b5a1f167577d75dae inherit pub_methods_classlogit_1_1ILogger"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -227,16 +230,18 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:aea43f0a9ba2121b82f4757934dbcfffd" id="r_aea43f0a9ba2121b82f4757934dbcfffd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea43f0a9ba2121b82f4757934dbcfffd">drain</a> (bool stop)</td></tr>
+<tr class="separator:aea43f0a9ba2121b82f4757934dbcfffd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abfd52be3be0ceb799a1deef1cd2fe42c" id="r_abfd52be3be0ceb799a1deef1cd2fe42c"><td class="memItemLeft" align="right" valign="top">std::ostream *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfd52be3be0ceb799a1deef1cd2fe42c">select_stream_for</a> (<a class="el" href="namespacelogit.html#a44f782ab5c6842c0d4d8e648c03f1a66">LogLevel</a> level) const</td></tr>
 <tr class="memdesc:abfd52be3be0ceb799a1deef1cd2fe42c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the target stream for a given log level.  <br /></td></tr>
 <tr class="separator:abfd52be3be0ceb799a1deef1cd2fe42c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa570724fc82be6ac04d346d0b052ea63" id="r_aa570724fc82be6ac04d346d0b052ea63"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa570724fc82be6ac04d346d0b052ea63">write_colored_message</a> (std::ostream &amp;stream, const std::string &amp;message) const</td></tr>
-<tr class="memdesc:aa570724fc82be6ac04d346d0b052ea63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes one formatted message to a stream, applying colors when supported.  <br /></td></tr>
-<tr class="separator:aa570724fc82be6ac04d346d0b052ea63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a31cb4458861d48a9fa16a279f922ac2b" id="r_a31cb4458861d48a9fa16a279f922ac2b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31cb4458861d48a9fa16a279f922ac2b">wait_for_pending_enqueues</a> (std::unique_lock&lt; std::mutex &gt; &amp;lock)</td></tr>
-<tr class="separator:a31cb4458861d48a9fa16a279f922ac2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af68800be0a237a956de677ccc59be5a9" id="r_af68800be0a237a956de677ccc59be5a9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af68800be0a237a956de677ccc59be5a9">finish_pending_enqueue</a> ()</td></tr>
-<tr class="separator:af68800be0a237a956de677ccc59be5a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a72a941ac92248e6831ae51db21ab97" id="r_a7a72a941ac92248e6831ae51db21ab97"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a72a941ac92248e6831ae51db21ab97">write_colored_message</a> (std::ostream &amp;stream, const std::string &amp;message, <a class="el" href="namespacelogit.html#aa63786fdda1bd7b89a591a13fd12bb31">TextColor</a> color) const</td></tr>
+<tr class="memdesc:a7a72a941ac92248e6831ae51db21ab97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes one formatted message to a stream, applying colors when supported.  <br /></td></tr>
+<tr class="separator:a7a72a941ac92248e6831ae51db21ab97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49fb24ab6406b0f6d418035b22b60e33" id="r_a49fb24ab6406b0f6d418035b22b60e33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49fb24ab6406b0f6d418035b22b60e33">wait_for_pending_dispatches</a> (std::unique_lock&lt; std::mutex &gt; &amp;lock)</td></tr>
+<tr class="separator:a49fb24ab6406b0f6d418035b22b60e33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa51c097fdcc70c3d8abb72355166d948" id="r_aa51c097fdcc70c3d8abb72355166d948"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa51c097fdcc70c3d8abb72355166d948">finish_pending_dispatch</a> ()</td></tr>
+<tr class="separator:aa51c097fdcc70c3d8abb72355166d948"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afaa7f2349fe56e9fc22b9a979016addc" id="r_afaa7f2349fe56e9fc22b9a979016addc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afaa7f2349fe56e9fc22b9a979016addc">reset_color</a> ()</td></tr>
 <tr class="memdesc:afaa7f2349fe56e9fc22b9a979016addc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets the console text color to the default.  <br /></td></tr>
 <tr class="separator:afaa7f2349fe56e9fc22b9a979016addc"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -260,8 +265,17 @@ Static Private Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a180f88c35bc40a46b0587bc2bcb98afa" id="r_a180f88c35bc40a46b0587bc2bcb98afa"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a180f88c35bc40a46b0587bc2bcb98afa">m_mutex</a></td></tr>
-<tr class="memdesc:a180f88c35bc40a46b0587bc2bcb98afa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mutex to protect console output.  <br /></td></tr>
+<tr class="memdesc:a180f88c35bc40a46b0587bc2bcb98afa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration and in-progress dispatches.  <br /></td></tr>
 <tr class="separator:a180f88c35bc40a46b0587bc2bcb98afa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37eae15532fa496b89c5f77228aec522" id="r_a37eae15532fa496b89c5f77228aec522"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37eae15532fa496b89c5f77228aec522">m_output_mutex</a></td></tr>
+<tr class="memdesc:a37eae15532fa496b89c5f77228aec522"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes physical writes across executor changes.  <br /></td></tr>
+<tr class="separator:a37eae15532fa496b89c5f77228aec522"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbcf8dc8e68d0c2df47a1ce2f05525f1" id="r_afbcf8dc8e68d0c2df47a1ce2f05525f1"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbcf8dc8e68d0c2df47a1ce2f05525f1">m_drain_mutex</a></td></tr>
+<tr class="memdesc:afbcf8dc8e68d0c2df47a1ce2f05525f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes drain snapshots, never acquired by producers.  <br /></td></tr>
+<tr class="separator:afbcf8dc8e68d0c2df47a1ce2f05525f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e71af5db87644b79ca53d037ca8ee3b" id="r_a5e71af5db87644b79ca53d037ca8ee3b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e71af5db87644b79ca53d037ca8ee3b">m_shared_pending</a> = false</td></tr>
+<tr class="memdesc:a5e71af5db87644b79ca53d037ca8ee3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shared work may survive a change to sync or dedicated mode.  <br /></td></tr>
+<tr class="separator:a5e71af5db87644b79ca53d037ca8ee3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae62e69e38581fe4f25121ef5917007f4" id="r_ae62e69e38581fe4f25121ef5917007f4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structlogit_1_1ConsoleLogger_1_1Config.html">Config</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae62e69e38581fe4f25121ef5917007f4">m_config</a></td></tr>
 <tr class="memdesc:ae62e69e38581fe4f25121ef5917007f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration for the console logger.  <br /></td></tr>
 <tr class="separator:ae62e69e38581fe4f25121ef5917007f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -276,10 +290,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a1721a3d6abfebf7f8c7ad78c69699d98"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a572bc4be48ebc5d9110b11ee57fe5571" id="r_a572bc4be48ebc5d9110b11ee57fe5571"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classlogit_1_1detail_1_1SingleThreadExecutor.html">detail::SingleThreadExecutor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a572bc4be48ebc5d9110b11ee57fe5571">m_executor</a></td></tr>
 <tr class="separator:a572bc4be48ebc5d9110b11ee57fe5571"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aee075054179d2058b586c058ac9098ef" id="r_aee075054179d2058b586c058ac9098ef"><td class="memItemLeft" align="right" valign="top">std::condition_variable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee075054179d2058b586c058ac9098ef">m_enqueue_cv</a></td></tr>
-<tr class="separator:aee075054179d2058b586c058ac9098ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a68d223d7a380b38c308b620f18672429" id="r_a68d223d7a380b38c308b620f18672429"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68d223d7a380b38c308b620f18672429">m_pending_enqueues</a> = 0</td></tr>
-<tr class="separator:a68d223d7a380b38c308b620f18672429"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ee0a381beb4d0ad3a23354ad55a679a" id="r_a4ee0a381beb4d0ad3a23354ad55a679a"><td class="memItemLeft" align="right" valign="top">std::condition_variable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ee0a381beb4d0ad3a23354ad55a679a">m_dispatch_cv</a></td></tr>
+<tr class="separator:a4ee0a381beb4d0ad3a23354ad55a679a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54adef6c65719c12f8d9c10ca1d30e4d" id="r_a54adef6c65719c12f8d9c10ca1d30e4d"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54adef6c65719c12f8d9c10ca1d30e4d">m_pending_dispatches</a> = 0</td></tr>
+<tr class="separator:a54adef6c65719c12f8d9c10ca1d30e4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Outputs log messages to the console with optional ANSI color support. </p>
@@ -288,11 +302,11 @@ Private Attributes</h2></td></tr>
 <li>Cross-platform color support (ANSI on Linux/macOS, Windows-specific handling).</li>
 <li>Thread-safe logging.</li>
 <li>Synchronous or asynchronous operation.</li>
-<li>Configurable output stream: defaults to <code>std::cout</code>; can be redirected to any <code>std::ostream&amp;</code> (e.g. <code>std::cerr</code>, a file stream). The lifetime of the target stream is owned by the caller.</li>
+<li>Configurable output stream: defaults to <code>std::cout</code>; can be redirected to any <code>std::ostream&amp;</code> (e.g. <code>std::cerr</code>, a file stream). The lifetime of the target stream is owned by the caller. Keep replaced routes alive through the next <a class="el" href="#ae7c7d01b597d2b997e2209719071954f" title="Waits for all asynchronous tasks to complete.">wait()</a> or <a class="el" href="#a5d49349e9ed16dc53ef3124cb1523bbe" title="Rejects new messages and drains writes from all previous configurations.">shutdown()</a> since queued writes retain their original target.</li>
 <li>Optional level-based routing via <code><a class="el" href="structlogit_1_1ConsoleLogger_1_1Config.html#a7adc262f4492c53b7b4410adbfae3851" title="Optional level-based stream routing.">Config::routes</a></code>: maps log level ranges to specific streams so diagnostics can be split from regular output. When <code>routes</code> is empty, every record is written to the primary stream. ANSI/Windows color support is preserved for <code>std::cout</code> and <code>std::cerr</code>; for any other stream, colors are disabled. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00072">72</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00073">73</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a0b14993cf1a3ac55c3d2a787d869b68a" name="a0b14993cf1a3ac55c3d2a787d869b68a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0b14993cf1a3ac55c3d2a787d869b68a">&#9670;&#160;</a></span>ConsoleLogger() <span class="overload">[1/8]</span></h2>
@@ -319,7 +333,7 @@ Private Attributes</h2></td></tr>
 
 <p>Default constructor that uses default configuration and std::cout. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00095">95</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00096">96</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -354,7 +368,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00101">101</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00102">102</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -389,7 +403,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00106">106</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00107">107</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -429,7 +443,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00114">114</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00115">115</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -464,7 +478,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00125">125</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00126">126</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -504,7 +518,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00133">133</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00134">134</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -547,7 +561,7 @@ Private Attributes</h2></td></tr>
 
 <p>Constructor with asynchronous and dedicated executor options. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00139">139</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00140">140</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -595,7 +609,7 @@ Private Attributes</h2></td></tr>
 
 <p>Constructor with a custom primary output stream, async mode, and executor options. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00151">151</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00152">152</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -622,7 +636,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00163">163</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00164">164</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -654,12 +668,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00420">420</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00400">400</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
-<a id="af68800be0a237a956de677ccc59be5a9" name="af68800be0a237a956de677ccc59be5a9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af68800be0a237a956de677ccc59be5a9">&#9670;&#160;</a></span>finish_pending_enqueue()</h2>
+<a id="aea43f0a9ba2121b82f4757934dbcfffd" name="aea43f0a9ba2121b82f4757934dbcfffd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea43f0a9ba2121b82f4757934dbcfffd">&#9670;&#160;</a></span>drain()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -668,7 +682,34 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void logit::ConsoleLogger::finish_pending_enqueue </td>
+          <td class="memname">void logit::ConsoleLogger::drain </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>stop</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00336">336</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa51c097fdcc70c3d8abb72355166d948" name="aa51c097fdcc70c3d8abb72355166d948"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa51c097fdcc70c3d8abb72355166d948">&#9670;&#160;</a></span>finish_pending_dispatch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void logit::ConsoleLogger::finish_pending_dispatch </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -681,7 +722,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00460">460</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00436">436</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -711,7 +752,7 @@ Private Attributes</h2></td></tr>
 <p>Gets the current logger configuration. </p>
 <p>Returns the logger's configuration with thread safety ensured. </p><dl class="section return"><dt>Returns</dt><dd>The current configuration. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00195">195</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00199">199</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -749,7 +790,7 @@ Private Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classlogit_1_1ILogger.html#a056e646557ab900f90b6bcd5610ebc61">logit::ILogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00308">308</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00288">288</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -787,7 +828,7 @@ Private Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classlogit_1_1ILogger.html#a19b45738a45bb1bc669897717a5f6ad7">logit::ILogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00295">295</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00275">275</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -817,7 +858,7 @@ Private Attributes</h2></td></tr>
 <p>Retrieves the timestamp of the last log. </p>
 <dl class="section return"><dt>Returns</dt><dd>The last log timestamp. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00633">633</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00608">608</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -848,7 +889,7 @@ Private Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classlogit_1_1ILogger.html#af3962470018af253768db2a03792a309">logit::ILogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00326">326</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00306">306</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -887,7 +928,7 @@ Private Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classlogit_1_1ILogger.html#a38824613573247d24bb7d998955990a0">logit::ILogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00282">282</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00262">262</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -917,7 +958,7 @@ Private Attributes</h2></td></tr>
 <p>Retrieves the time since the last log. </p>
 <dl class="section return"><dt>Returns</dt><dd>The time in milliseconds since the last log. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00639">639</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00614">614</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -947,7 +988,7 @@ Private Attributes</h2></td></tr>
 <p>Returns true for streams whose console handle we may drive (std::cout, std::cerr). </p>
 <p>Custom streams skip ANSI/Windows coloring. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00399">399</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00377">377</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -990,7 +1031,7 @@ Private Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classlogit_1_1ILogger.html#a311546f6633365365599eea2b23cc2bd">logit::ILogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00207">207</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00211">211</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1031,7 +1072,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00428">428</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00408">408</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +1102,7 @@ Private Attributes</h2></td></tr>
 <p>Resets the console text color to the default. </p>
 <p>Only writes color escape codes for standard console streams (std::cout / std::cerr); custom streams stay plain. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00619">619</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00594">594</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1091,7 +1132,7 @@ Private Attributes</h2></td></tr>
 <p>Selects the target stream for a given log level. </p>
 <p>Uses <a class="el" href="structlogit_1_1ConsoleLogger_1_1Config.html#a7adc262f4492c53b7b4410adbfae3851" title="Optional level-based stream routing.">Config::routes</a> when non-empty; falls back to the primary stream. Routes with kind == Custom and a null custom_stream are skipped, so the next route or the primary stream wins. Must be called under m_mutex. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00380">380</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00358">358</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1126,7 +1167,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00170">170</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00171">171</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1157,7 +1198,7 @@ Private Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classlogit_1_1ILogger.html#a0bda3af704a3232afeae73b9a2718914">logit::ILogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00321">321</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00301">301</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1184,11 +1225,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Stops the dedicated executor after draining pending messages. </p>
+<p>Rejects new messages and drains writes from all previous configurations. </p>
 
 <p>Implements <a class="el" href="classlogit_1_1ILogger.html#ab697b6a9422289c968cdd210f1869c5c">logit::ILogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00346">346</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00317">317</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1220,12 +1261,12 @@ Private Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classlogit_1_1ILogger.html#a392e5820b55b8576c2aa5b12ff1f0b69">logit::ILogger</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00332">332</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00312">312</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a31cb4458861d48a9fa16a279f922ac2b" name="a31cb4458861d48a9fa16a279f922ac2b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a31cb4458861d48a9fa16a279f922ac2b">&#9670;&#160;</a></span>wait_for_pending_enqueues()</h2>
+<a id="a49fb24ab6406b0f6d418035b22b60e33" name="a49fb24ab6406b0f6d418035b22b60e33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49fb24ab6406b0f6d418035b22b60e33">&#9670;&#160;</a></span>wait_for_pending_dispatches()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1234,7 +1275,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void logit::ConsoleLogger::wait_for_pending_enqueues </td>
+          <td class="memname">void logit::ConsoleLogger::wait_for_pending_dispatches </td>
           <td>(</td>
           <td class="paramtype">std::unique_lock&lt; std::mutex &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lock</em></span></td><td>)</td>
           <td></td>
@@ -1247,12 +1288,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00456">456</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00432">432</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
-<a id="aa570724fc82be6ac04d346d0b052ea63" name="aa570724fc82be6ac04d346d0b052ea63"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa570724fc82be6ac04d346d0b052ea63">&#9670;&#160;</a></span>write_colored_message()</h2>
+<a id="a7a72a941ac92248e6831ae51db21ab97" name="a7a72a941ac92248e6831ae51db21ab97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a72a941ac92248e6831ae51db21ab97">&#9670;&#160;</a></span>write_colored_message()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1268,7 +1309,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span>&#160;) const</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacelogit.html#aa63786fdda1bd7b89a591a13fd12bb31">TextColor</a></td>          <td class="paramname"><span class="paramname"><em>color</em></span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -1279,9 +1325,9 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Writes one formatted message to a stream, applying colors when supported. </p>
-<p>Must be called under m_mutex. </p>
+<p>Must be called under m_output_mutex. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00405">405</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00383">383</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1308,12 +1354,12 @@ Private Attributes</h2></td></tr>
 
 <p>Configuration for the console logger. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00366">366</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00327">327</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
-<a id="aee075054179d2058b586c058ac9098ef" name="aee075054179d2058b586c058ac9098ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aee075054179d2058b586c058ac9098ef">&#9670;&#160;</a></span>m_enqueue_cv</h2>
+<a id="a4ee0a381beb4d0ad3a23354ad55a679a" name="a4ee0a381beb4d0ad3a23354ad55a679a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ee0a381beb4d0ad3a23354ad55a679a">&#9670;&#160;</a></span>m_dispatch_cv</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1322,7 +1368,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::condition_variable logit::ConsoleLogger::m_enqueue_cv</td>
+          <td class="memname">std::condition_variable logit::ConsoleLogger::m_dispatch_cv</td>
         </tr>
       </table>
   </td>
@@ -1332,7 +1378,33 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00372">372</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00333">333</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="afbcf8dc8e68d0c2df47a1ce2f05525f1" name="afbcf8dc8e68d0c2df47a1ce2f05525f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbcf8dc8e68d0c2df47a1ce2f05525f1">&#9670;&#160;</a></span>m_drain_mutex</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::mutex logit::ConsoleLogger::m_drain_mutex</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Serializes drain snapshots, never acquired by producers. </p>
+
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00325">325</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1356,7 +1428,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00371">371</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00332">332</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1380,7 +1452,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00368">368</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00329">329</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1404,7 +1476,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00369">369</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00330">330</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1428,14 +1500,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Mutex to protect console output. </p>
+<p>Configuration and in-progress dispatches. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00365">365</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00323">323</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a68d223d7a380b38c308b620f18672429" name="a68d223d7a380b38c308b620f18672429"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68d223d7a380b38c308b620f18672429">&#9670;&#160;</a></span>m_pending_enqueues</h2>
+<a id="a37eae15532fa496b89c5f77228aec522" name="a37eae15532fa496b89c5f77228aec522"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37eae15532fa496b89c5f77228aec522">&#9670;&#160;</a></span>m_output_mutex</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1444,7 +1516,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::size_t logit::ConsoleLogger::m_pending_enqueues = 0</td>
+          <td class="memname">std::mutex logit::ConsoleLogger::m_output_mutex</td>
         </tr>
       </table>
   </td>
@@ -1454,7 +1526,59 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00373">373</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p>Serializes physical writes across executor changes. </p>
+
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00324">324</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a54adef6c65719c12f8d9c10ca1d30e4d" name="a54adef6c65719c12f8d9c10ca1d30e4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54adef6c65719c12f8d9c10ca1d30e4d">&#9670;&#160;</a></span>m_pending_dispatches</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t logit::ConsoleLogger::m_pending_dispatches = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00334">334</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a5e71af5db87644b79ca53d037ca8ee3b" name="a5e71af5db87644b79ca53d037ca8ee3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e71af5db87644b79ca53d037ca8ee3b">&#9670;&#160;</a></span>m_shared_pending</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool logit::ConsoleLogger::m_shared_pending = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Shared work may survive a change to sync or dedicated mode. </p>
+
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00326">326</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1478,7 +1602,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00370">370</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00331">331</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1504,7 +1628,7 @@ Private Attributes</h2></td></tr>
 
 <p>Primary output stream; lifetime owned by the caller. </p>
 
-<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00367">367</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConsoleLogger_8hpp_source.html#l00328">328</a> of file <a class="el" href="ConsoleLogger_8hpp_source.html">ConsoleLogger.hpp</a>.</p>
 
 </div>
 </div>
