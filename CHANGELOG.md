@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [v1.1.0] - Unreleased
+## [v1.1.0] - 2026-12-26
 
 ### Added
 
@@ -62,6 +62,14 @@ All notable changes to this project will be documented in this file.
   HTTP failures count as attempts and keep the request slot until completion.
 - Fixed Release tests for OTLP callbacks and floating-point attributes.
   Bundled zstd now registers its own tool tests only when explicitly enabled.
+
+### Compatibility
+
+- The core public API remains compatible with C++11.
+- The MDBX, OTLP/HTTP, and Prometheus HTTP integrations require C++17.
+- Queue behavior remains explicit. The shared MPSC ring rejects the incoming
+  task for both drop policies. The shared deque and dedicated executors evict
+  the oldest queued task under `DropOldest`.
 
 ## [v1.0.2] - 2026-09-19
 
