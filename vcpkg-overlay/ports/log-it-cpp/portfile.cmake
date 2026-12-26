@@ -1,8 +1,8 @@
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO LimiNode/log-it-cpp
-    REF v1.0.2
-    SHA512 9c193d103a1f059b5adb934d62ce01e3c7df1dda4d3005dafdee603ddeec2550ecc496ebe03a33e238c1136fde9dda278abeb689cbfa4362611294cac77f33d6
+    REF v1.1.0
+    SHA512 5bf1d4f8881d897064ea3246eab78be3c40d50fa88b589c8e66f48674cd5142c090cebc2d46e8f7620d6d5541877f66589a997549e9a07db3f6eb6be53b2cb77
     HEAD_REF main
 )
 
