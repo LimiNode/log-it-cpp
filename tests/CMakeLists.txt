@@ -1,3 +1,11 @@
+# Test sources use assert() for both operations and their postconditions.
+# Keep the override local to this directory, including optimized builds.
+if(MSVC)
+    add_compile_options(/UNDEBUG)
+else()
+    add_compile_options(-UNDEBUG)
+endif()
+
 if(LOGIT_EMSCRIPTEN)
     add_executable(ems_console ems/console_smoke.cpp)
     target_link_libraries(ems_console PRIVATE log-it-cpp)
@@ -18,6 +26,8 @@ else()
         compiled_level_test.cpp
         configuration_contract_test.cpp
         configuration_json_test.cpp
+        console_logger_async_output_test.cpp
+        configuration_registration_test.cpp
         console_logger_dedicated_config_test.cpp
         console_logger_stream_test.cpp
         crash_logger_test.cpp
@@ -58,6 +68,7 @@ else()
         memory_logger_callback_test.cpp
         memory_logger_concurrency_test.cpp
         memory_logger_integration_test.cpp
+        mdbx_logger_recent_test.cpp
         mdbx_logger_test.cpp
         mdc_ndc_context_test.cpp
         mpsc_ring_any_test.cpp
@@ -86,6 +97,7 @@ else()
         single_thread_executor_test.cpp
         task_executor_resize_race_test.cpp
         task_executor_wait_barrier_test.cpp
+        unique_file_logger_drop_test.cpp
         unique_file_logger_file_api_test.cpp
         unique_file_logger_set_queue_config_test.cpp
         windows_debug_logger_set_queue_config_test.cpp
@@ -127,7 +139,7 @@ else()
         list(REMOVE_ITEM TEST_SOURCES prometheus_registry_test.cpp)
     endif()
     if(NOT LOGIT_WITH_MDBX)
-        list(REMOVE_ITEM TEST_SOURCES mdbx_logger_test.cpp)
+        list(REMOVE_ITEM TEST_SOURCES mdbx_logger_test.cpp mdbx_logger_recent_test.cpp)
     endif()
     if(LOGIT_WITH_PROMETHEUS AND NOT LOGIT_WITH_PROMETHEUS_SERVER)
         list(REMOVE_ITEM TEST_SOURCES prometheus_http_server_logger_test.cpp)
@@ -137,11 +149,18 @@ else()
         add_executable(${test_name} ${test_src})
         target_link_libraries(${test_name} PRIVATE log-it-cpp)
         add_test(NAME ${test_name} COMMAND ${test_name})
+        if(test_name STREQUAL "mdbx_logger_recent_test")
+            set_tests_properties(${test_name} PROPERTIES TIMEOUT 60)
+        endif()
         if(test_name STREQUAL "file_logger_external_cmd_compression_test")
             set_tests_properties(${test_name} PROPERTIES SKIP_RETURN_CODE 77)
         endif()
         if(test_name STREQUAL "logger_legacy_targeted_path_test")
             target_compile_definitions(${test_name} PRIVATE LOGIT_BENCH_LEGACY_REGISTRY=1)
+        endif()
+        if(test_name STREQUAL "console_logger_async_output_test" OR
+           test_name STREQUAL "unique_file_logger_drop_test")
+            set_tests_properties(${test_name} PROPERTIES TIMEOUT 40 LABELS "tsan")
         endif()
         if(test_name STREQUAL "task_executor_wait_barrier_test")
             set_tests_properties(${test_name} PROPERTIES TIMEOUT 30)
@@ -149,6 +168,9 @@ else()
         if(LOGIT_WITH_OTLP AND test_name MATCHES "^otlp_http_logger_(integration|callback|gzip|zstd)_test$")
             target_include_directories(${test_name} PRIVATE
                 "${CMAKE_CURRENT_SOURCE_DIR}/../external/kurlyk/external/Simple-Web-Server")
+        endif()
+        if(test_name STREQUAL "otlp_http_logger_callback_test")
+            set_tests_properties(${test_name} PROPERTIES TIMEOUT 60)
         endif()
         if(LOGIT_WITH_PROMETHEUS_SERVER AND test_name STREQUAL "prometheus_http_server_logger_test")
             if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../external/Simple-Web-Server/server_http.hpp")
@@ -174,6 +196,15 @@ else()
             endif()
         endif()
     endforeach()
+
+    add_executable(configuration_registration_shutdown_test configuration_registration_shutdown_test.cpp)
+    target_link_libraries(configuration_registration_shutdown_test PRIVATE log-it-cpp)
+    foreach(order registration-wins shutdown-wins parameter-read)
+        add_test(NAME configuration_registration_${order}
+                 COMMAND configuration_registration_shutdown_test ${order})
+        set_tests_properties(configuration_registration_${order} PROPERTIES TIMEOUT 30)
+    endforeach()
+    set_tests_properties(configuration_registration_test PROPERTIES TIMEOUT 30)
 
     add_executable(logger_dispatch_concurrent_test logger_dispatch_capability_test.cpp)
     target_compile_features(logger_dispatch_concurrent_test PRIVATE cxx_std_11)

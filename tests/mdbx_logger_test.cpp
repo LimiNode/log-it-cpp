@@ -3,6 +3,10 @@
 
 #ifdef LOGIT_WITH_MDBX
 
+#ifdef NDEBUG
+#error "MDBX test assertions must remain enabled in optimized builds"
+#endif
+
 #include <cassert>
 #include <cstdio>
 #include <iostream>
@@ -513,7 +517,10 @@ void test_clear_logs_keeps_session_and_accepts_new_records() {
         logger.log(make_record(logit::LogLevel::LOG_LVL_WARN, 6301, 56), "after-clear");
         auto after = logger.read_range(6301, 6302);
         assert(after.size() == 1);
-        assert(after[0].message == "after-clear");
+        assert(after[0].message == "aft");
+        assert(after[0].payload_id != 0);
+        const auto stored = logger.read_payload_data(after[0].payload_id);
+        assert(stored && *stored == "after-clear");
 
         logger.shutdown();
     }

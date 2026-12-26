@@ -222,43 +222,12 @@ namespace logit {
                 int64_t from_ms,
                 int64_t to_ms,
                 std::size_t limit = 0) const override {
-            LogReadResult<std::vector<LogRecordSnapshot>> result;
-            result.value.emplace();
             if (to_ms <= from_ms) {
-                return result;
+                LogReadResult<std::vector<LogRecordSnapshot>> empty;
+                empty.value.emplace();
+                return empty;
             }
-
-            try {
-                const std::string from_key = detail::make_mdbx_record_key(from_ms, 0);
-                const std::string to_key = detail::make_mdbx_record_key(
-                    to_ms - 1,
-                    (std::numeric_limits<uint32_t>::max)());
-
-                std::lock_guard<std::mutex> db_lock(m_db_mutex);
-                m_records->for_each_range(from_key, to_key,
-                    [&result, limit](const std::string&, const Record& record) -> bool {
-                        result.value->push_back(to_log_record_snapshot(record));
-                        return limit == 0 || result.value->size() < limit;
-                    });
-            } catch (const detail::MdbxReadException& e) {
-                result.value.reset();
-                result.error = e.error();
-                result.message = e.what();
-            } catch (const mdbxc::MdbxException& e) {
-                result.value.reset();
-                result.error = LogReadError::StorageError;
-                result.message = e.what();
-            } catch (const std::exception& e) {
-                result.value.reset();
-                result.error = LogReadError::DecodeError;
-                result.message = e.what();
-            } catch (...) {
-                result.value.reset();
-                result.error = LogReadError::DecodeError;
-                result.message = "MdbxLogger: unknown read_range error";
-            }
-
-            return result;
+            return read_records(from_ms, to_ms - 1, limit, LogReadOrder::Ascending);
         }
 
         /// \brief Reads the most recent records.
@@ -271,26 +240,23 @@ namespace logit {
                 int64_t period_ms = 0,
                 LogReadOrder order = LogReadOrder::Ascending) const override {
             auto result = read_recent_result(limit, period_ms, order);
-            return result.value ? *result.value : std::vector<LogRecordSnapshot>();
+            return result.value ? std::move(*result.value) : std::vector<LogRecordSnapshot>();
         }
 
-        /// \brief Reads the most recent records and preserves storage/decode errors.
+        /// \brief Reads the newest matching rows. Only selected rows are decoded and validated.
         LogReadResult<std::vector<LogRecordSnapshot>> read_recent_result(
                 std::size_t limit,
                 int64_t period_ms = 0,
                 LogReadOrder order = LogReadOrder::Ascending) const override {
             const int64_t now_ms = LOGIT_CURRENT_TIMESTAMP_MS();
-            const int64_t from_ms = (period_ms > 0) ? (now_ms - period_ms) : 0;
-            auto result = read_range_result(from_ms, now_ms + 1, 0);
-            if (!result.value) {
-                return result;
-            }
-            if (limit > 0 && result.value->size() > limit) {
-                result.value->erase(
-                    result.value->begin(),
-                    result.value->begin() + static_cast<std::ptrdiff_t>(result.value->size() - limit));
-            }
-            if (order == LogReadOrder::Descending && !result.value->empty()) {
+            const auto earliest = (std::numeric_limits<int64_t>::min)();
+            const int64_t from_ms = period_ms <= 0 ? 0 :
+                (now_ms < earliest + period_ms ? earliest : now_ms - period_ms);
+
+            // The reverse cursor treats zero as no rows. Our zero means the entire window.
+            const auto scan = limit ? LogReadOrder::Descending : LogReadOrder::Ascending;
+            auto result = read_records(from_ms, now_ms, limit, scan);
+            if (result.value && order != scan) {
                 std::reverse(result.value->begin(), result.value->end());
             }
             return result;
@@ -643,6 +609,55 @@ namespace logit {
                     }
                 }
             }
+        }
+
+        /// \brief Scans inclusive timestamp bounds in one MDBX read transaction.
+        LogReadResult<std::vector<LogRecordSnapshot>> read_records(
+                int64_t first_ms, int64_t last_ms, std::size_t limit, LogReadOrder scan) const {
+            LogReadResult<std::vector<LogRecordSnapshot>> result;
+            result.value.emplace();
+            if (last_ms < first_ms) return result;
+
+            try {
+                const auto from_key = detail::make_mdbx_record_key(first_ms, 0);
+                const auto to_key = detail::make_mdbx_record_key(
+                    last_ms, (std::numeric_limits<uint32_t>::max)());
+                if (scan == LogReadOrder::Descending) {
+                    const auto rows = [&]() {
+                        std::lock_guard<std::mutex> db_lock(m_db_mutex);
+                        return m_records->range_reverse(from_key, to_key, limit);
+                    }();
+                    // The returned records own their data. Convert them outside the writer lock.
+                    result.value->reserve(rows.size());
+                    for (const auto& row : rows) {
+                        result.value->push_back(to_log_record_snapshot(row.second));
+                    }
+                } else {
+                    std::lock_guard<std::mutex> db_lock(m_db_mutex);
+                    m_records->for_each_range(from_key, to_key,
+                        [&result, limit](const std::string&, const Record& record) -> bool {
+                            result.value->push_back(to_log_record_snapshot(record));
+                            return limit == 0 || result.value->size() < limit;
+                        });
+                }
+            } catch (const detail::MdbxReadException& e) {
+                result.value.reset();
+                result.error = e.error();
+                result.message = e.what();
+            } catch (const mdbxc::MdbxException& e) {
+                result.value.reset();
+                result.error = LogReadError::StorageError;
+                result.message = e.what();
+            } catch (const std::exception& e) {
+                result.value.reset();
+                result.error = LogReadError::DecodeError;
+                result.message = e.what();
+            } catch (...) {
+                result.value.reset();
+                result.error = LogReadError::DecodeError;
+                result.message = "MdbxLogger: unknown record read error";
+            }
+            return result;
         }
 
         static LogRecordSnapshot to_log_record_snapshot(const Record& r) {

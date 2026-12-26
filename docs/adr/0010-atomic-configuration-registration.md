@@ -1,8 +1,8 @@
 # ADR 0010: Atomic registration of prepared configuration batches
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-12
-- Last revised: 2026-11-20
+- Last revised: 2026-12-20
 
 ## Context
 
@@ -10,8 +10,8 @@
 Each entry owns an `ILogger` and an `ILogFormatter` through `std::shared_ptr`,
 and the prepared result is copyable. Shared lifetime does not imply that these
 objects support concurrent use or registration in multiple strategies.
-The live `Logger` registry currently stores each pair in `LoggerStrategy` as
-`std::unique_ptr` and exposes `add_logger()` for one-at-a-time registration.
+Before this change the live registry stored each pair in `LoggerStrategy` as
+`std::unique_ptr` and exposed `add_logger()` for one-at-a-time registration.
 
 Converting a shared pointer to a unique pointer through `get()` would create
 double ownership or dangling references. Registering entries one by one would
@@ -21,15 +21,13 @@ formatter in two strategies could bypass serialization for a non-concurrent
 object and call the same backend's `shutdown()` twice. The existing
 copy-on-write strategy snapshot must remain the dispatch publication boundary.
 
-The existing `add_logger()` also appends to `m_loggers` before allocating its
-dispatch snapshot. Allocation failure can therefore leave the mutable registry
-ahead of the snapshot. The implementation follow-up must fix this existing
-exception-safety defect as part of a consistent registry publication contract.
+The former `add_logger()` appended to `m_loggers` before allocating its
+dispatch snapshot. Allocation failure could leave the mutable registry
+ahead of the snapshot. Both writers now build the candidate before commit.
 
 ## Decision
 
-This ADR specifies future implementation, not an API delivered by this PR.
-Add a separate configuration-registration layer with a complete prepared set,
+`Logger::register_configuration()` accepts a complete prepared set,
 explicit registration options, diagnostics, and a caller-visible result. Keep
 parsing, binding resolution, and broad dispatcher refactoring outside this
 slice. Preserve the existing `Logger::add_logger()` signature and observable
@@ -88,9 +86,11 @@ invalid schema, and shutdown are still failures for an empty batch.
 
 ### Ownership boundary
 
-The recommended implementation changes `LoggerStrategy`'s internal owners to
-`std::shared_ptr`. The unchanged public `add_logger(std::unique_ptr<...>)` API
-will construct each internal shared pointer by moving the unique pointer.
+`LoggerStrategy` stores `std::shared_ptr` owners. The unchanged public
+`add_logger(std::unique_ptr<...>)` API moves each unique pointer into a shared
+pointer. Prepared entries need a non-null address and a control block.
+An alias constructed from an empty owner fails validation. The caller remains
+responsible for ensuring the owner maintains the aliased object's lifetime.
 The new batch operation can share the prepared logger and formatter without raw
 pointer conversion or an ownership transfer that invalidates the prepared
 set. This is a lifetime mechanism only; it does not add object-level locks.
@@ -101,7 +101,7 @@ including prior configuration batches and legacy unnamed entries. Reject such
 aliases regardless of concurrent-dispatch capability, preventing ambiguous
 state mutation and repeated backend shutdown as well as concurrent invocation.
 
-Use object identity, not `shared_ptr::use_count()` or control-block ownership.
+Determine object identity independently of the ownership check.
 For these polymorphic interfaces, the most-derived address obtained via
 `dynamic_cast<const void*>(pointer.get())` identifies the complete object even
 when interface subobject addresses differ. One complete object must not appear
@@ -136,8 +136,8 @@ The batch path also prepares a candidate configured-ID map and a complete result
 mapping before commit. Existing strategy objects are shared into the candidate,
 not mutated or reconstructed.
 
-Use a caller-owned `std::shared_ptr<const RegistrationResult>` result slot
-(conceptual type name) for the new operation. The immutable result contains
+Use a caller-owned `std::shared_ptr<const ConfigurationRegistrationResult>`
+result slot. The immutable result contains
 the fully allocated ID-to-`int`-index map for this batch. Prepare its object and
 control block before commit, then hand it off with `shared_ptr::swap`, which
 is non-throwing in C++11. Do not build or copy a map after registry publication
@@ -217,7 +217,7 @@ Atomicity covers caller-visible registry publication only. The prepared set is
 already materialized, so registration must not invoke factories, resolve
 bindings, parse input, or start a backend-specific lifecycle outside the
 normal logger construction contract. Factory side effects are not transactional.
-No implementation of the registration or shutdown changes is part of this PR.
+See the [registration API and examples](../configuration-loading.md).
 
 ## Consequences
 

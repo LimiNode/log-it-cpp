@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.18)
-project(log-it-cpp VERSION 1.0.2 LANGUAGES CXX)
+project(log-it-cpp VERSION 1.1.0 LANGUAGES CXX)
 
 option(LOGIT_CPP_BUILD_TESTS "Build log-it-cpp tests" ${PROJECT_IS_TOP_LEVEL})
 option(LOGIT_CPP_BUILD_EXAMPLES "Build log-it-cpp examples" OFF)
@@ -273,6 +273,11 @@ if(LOGIT_WITH_ZSTD)
         find_package(ZSTD QUIET)
     endif()
     if(NOT TARGET ZSTD::ZSTD AND LOGIT_USE_SUBMODULES)
+        # A dependency may have enabled BUILD_TESTING. The bundled zstd tools
+        # are excluded from ALL, so only register their tests on explicit opt-in.
+        if(NOT DEFINED ZSTD_BUILD_TESTS)
+            set(ZSTD_BUILD_TESTS OFF)
+        endif()
         add_subdirectory(external/zstd/build/cmake EXCLUDE_FROM_ALL)
         if(TARGET libzstd_static)
             add_library(ZSTD::ZSTD ALIAS libzstd_static)
@@ -401,7 +406,7 @@ endif()
 # Register the guard rules before any file or target install rule.  If the
 # selected dependency targets cannot be exported, `cmake --install` fails
 # before writing a partial package tree.
-install(DIRECTORY include/ DESTINATION include)
+install(DIRECTORY include/ DESTINATION include PATTERN "AGENTS.md" EXCLUDE)
 
 install(TARGETS log-it-cpp EXPORT log-it-cppTargets)
 

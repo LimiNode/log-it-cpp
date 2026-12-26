@@ -255,11 +255,11 @@ jobs:
           submodules: true
       - run: git submodule update --init --recursive
       - name: Configure MDBX
-        run: cmake -S . -B build-mdbx -DLOGIT_CPP_BUILD_TESTS=ON -DLOGIT_CPP_BUILD_EXAMPLES=ON -DLOGIT_WITH_MDBX=ON -DLOGIT_USE_SUBMODULES=ON -DCMAKE_CXX_STANDARD=17
+        run: cmake -S . -B build-mdbx -DLOGIT_CPP_BUILD_TESTS=ON -DLOGIT_CPP_BUILD_EXAMPLES=ON -DLOGIT_WITH_MDBX=ON -DLOGIT_USE_SUBMODULES=ON -DCMAKE_CXX_STANDARD=17 -DCMAKE_BUILD_TYPE=Release
       - name: Build MDBX
-        run: cmake --build build-mdbx
+        run: cmake --build build-mdbx --parallel 2
       - name: Test MDBX
-        run: ctest --test-dir build-mdbx --output-on-failure -R mdbx_logger_test
+        run: ctest --test-dir build-mdbx --output-on-failure -R '^mdbx_logger_.*test$'
       - name: Upload logs
         if: failure()
         uses: actions/upload-artifact@v4
@@ -349,7 +349,8 @@ jobs:
           PKG_CONFIG_PATH: ${{ github.workspace }}/install-logit/share/pkgconfig:${{ github.workspace }}/install-timeshield/lib/pkgconfig
         run: |
           pkg-config --exists log-it-cpp
-          test "$(pkg-config --modversion log-it-cpp)" = "1.0.2"
+          test "$(pkg-config --modversion log-it-cpp)" = "1.1.0"
+          test -z "$(find install-logit/include/logit_cpp -name AGENTS.md -print -quit)"
           pkg-config --print-requires log-it-cpp
           pkg-config --print-requires log-it-cpp | grep -Fx 'time-shield >= 2.0.0'
           pkg-config --print-requires log-it-cpp | grep -Fx 'time-shield < 2.1.0'
@@ -568,10 +569,14 @@ jobs:
           cp vcpkg-overlay/ports/log-it-cpp/portfile.cmake .ci/vcpkg-overlay/ports/log-it-cpp/portfile.cmake
           archive_sha512=$(curl --fail --silent --show-error -L \
             "https://github.com/LimiNode/log-it-cpp/archive/${SOURCE_SHA}.tar.gz" | sha512sum | awk '{print $1}')
-          sed -i "s#REF .*#REF ${SOURCE_SHA}#; s#SHA512 .*#SHA512 ${archive_sha512}#" \
+          sed -i -E "s#^([[:space:]]*)REF .*#\1REF ${SOURCE_SHA}#; s#^([[:space:]]*)SHA512 .*#\1SHA512 ${archive_sha512}#" \
             .ci/vcpkg-overlay/ports/log-it-cpp/portfile.cmake
-          sed -i 's/"version-string": "1.0.1"/"version-string": "1.0.2-dev"/' \
+          version=$(awk '$1 == "project(log-it-cpp" && $2 == "VERSION" { print $3 }' CMakeLists.txt)
+          test -n "$version"
+          sed -i -E "s/(\"version-string\": )\"[^\"]+\"/\1\"${version}-dev\"/" \
             .ci/vcpkg-overlay/ports/log-it-cpp/vcpkg.json
+          grep -Fq "\"version-string\": \"${version}-dev\"" .ci/vcpkg-overlay/ports/log-it-cpp/vcpkg.json
+          grep -Fq "HEAD_REF main" .ci/vcpkg-overlay/ports/log-it-cpp/portfile.cmake
       - name: Validate current-source port
         if: matrix.suite == 'vcpkg-install'
         run: |

@@ -458,6 +458,10 @@ LOGIT_INFO("processing order");
 
 - **Structured and telemetry backends**:
 
+For asynchronous `OtlpHttpLogger`, `wait()` covers queued records, serialization,
+all payload chunks and HTTP retries through the final callback.
+`FailedExportCount` counts failed attempts even if a retry succeeds.
+
 Optional `LOGIT_WITH_MDBX` persists structured records and payloads through
 `mdbx-containers`. `LOGIT_WITH_OTLP` enables OTLP exporters: `OtlpHttpLogger`
 sends HTTP requests through kurlyk, while `OtlpPayloadLogger` delivers serialized
@@ -466,12 +470,43 @@ payloads through a callback. `LOGIT_WITH_PROMETHEUS` /
 backends. See the dedicated guides above for setup and platform/package
 limitations.
 
+For `MdbxLogger::read_recent_result(limit, period_ms, order)`, a positive
+limit selects the newest matching rows by timestamp and sequence before
+applying the requested display order. The reverse cursor decodes only those
+rows. A corrupt selected row fails the read without a partial result. Older
+rows outside the selection are not inspected. Use a zero limit to read and
+validate every row in the time window. Reads are synchronous and do not drain
+queued writes.
+
 - **Console stream routing and cleanup**:
 
 `ConsoleLogger::Config::routes` can route level ranges to `std::cout`,
 `std::cerr`, or a caller-owned stream. `LOGIT_CLEAR_LOGGER` and
 `LOGIT_CLEAR_ALL_LOGGERS` clear supported in-memory or persisted records and
 return a `LogClearResult` describing the outcome.
+
+An asynchronous console write captures its stream, color and timestamp at
+submission. A stalled stream no longer holds the configuration lock. Producers
+can enqueue while capacity is available. The configured overflow policy still
+applies when full. Other tasks on the same worker still wait for that write.
+Use a dedicated executor to isolate a slow console from other backends.
+
+Keep caller-owned streams alive through `wait()` or `shutdown()`, including
+streams removed by `set_config()`. These calls drain earlier configurations
+too. Synchronous writes, retiring a dedicated worker and draining can still
+wait indefinitely for an unresponsive stream.
+
+The string and numeric parameter APIs release the registry lock before calling
+the backend. A slow last-file query allows another thread to register loggers.
+Shutdown closes admission and waits for active parameter reads before stopping
+the backends. A custom getter must return before its caller shuts down the
+registry. Calling shutdown from the getter itself would wait for that same read.
+
+`LOGIT_WAIT()` can delay new submissions to `FileLogger`, `UniqueFileLogger`
+and `WindowsDebugLogger` while they drain. It has no fixed deadline. Memory
+subscribers and Prometheus payload callbacks with `emit_on_log=true` run on
+the caller's thread. Keep blocking callbacks and global waits off latency-sensitive
+request paths.
 
 - **Rotating File Logs**:
 
@@ -1017,9 +1052,29 @@ the rows above document the canonical public families.
 | `LOGIT_WAIT()` | Wait for all asynchronous loggers to finish. |
 | `LOGIT_SHUTDOWN()` | Shut down the logging system. |
 
+For `UniqueFileLogger`, the last-file queries wait for the calling producer's
+writes to finish or be discarded. They return the last successfully written
+file, or an empty string if none exists. Rejection, eviction and failed writes
+preserve the previous path. A new producer starts with empty history even
+when the OS reuses a thread ID. A forwarded record carries only the original
+thread ID. For last-file tracking, the original thread must log or query its
+path directly before it exits so the backend can identify its lifetime.
+A clear resets the history. The shared MPSC ring
+rejects the incoming task for both drop policies. The shared deque and dedicated
+executors evict the oldest queued task under `DropOldest`.
+
 ---
 
 ## Installation
+
+The stable release is [v1.1.0](https://github.com/LimiNode/log-it-cpp/releases/tag/v1.1.0).
+For a reproducible build, check out that tag and initialize its submodules.
+For development, use the `main` branch and follow the same submodule setup.
+
+The [vcpkg overlay](https://github.com/LimiNode/log-it-cpp/tree/main/vcpkg-overlay/ports/log-it-cpp)
+is maintained in the repository. The `.gitattributes` rules exclude
+`vcpkg-overlay/` from GitHub source archives, so use a repository checkout when
+you need the overlay port.
 
 LogIt++ itself is header-only. When consumed through the CMake target, enabled
 optional features may add transitive compile and link dependencies. Choose one

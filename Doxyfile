@@ -954,6 +954,7 @@ INPUT                  = ./include \
                          ./docs/mainpage.dox \
                          ./docs/quickstart.md \
                          ./docs/installation.md \
+                         ./docs/configuration-loading.md \
                          ./docs/backends.md \
                          ./docs/reference.dox \
                          ./docs/benchmarks.md \
