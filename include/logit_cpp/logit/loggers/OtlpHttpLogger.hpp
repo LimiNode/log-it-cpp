@@ -24,6 +24,7 @@
 #endif
 #include <kurlyk.hpp>
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
@@ -84,6 +85,9 @@ namespace logit {
             : m_config(config),
               m_client(config.host),
               m_state(std::make_shared<OtlpHttpLoggerState>()) {
+            if (m_config.async && (!m_config.max_queue_size || !m_config.max_batch_size)) {
+                throw std::invalid_argument("Async OTLP requires positive max_queue_size and max_batch_size");
+            }
             if (m_config.max_in_flight_requests == 0) {
                 m_config.max_in_flight_requests = 1;
             }
@@ -285,7 +289,6 @@ namespace logit {
         void worker_loop() {
             while (true) {
                 std::vector<OtlpLogItem> batch;
-                batch.reserve(m_config.max_batch_size);
 
                 {
                     std::unique_lock<std::mutex> lock(m_state->mutex);
@@ -318,6 +321,8 @@ namespace logit {
                         continue;
                     }
 
+                    // The configured limit need not fit in a single allocation.
+                    batch.reserve((std::min)(m_config.max_batch_size, m_state->queue.size()));
                     while (!m_state->queue.empty() && batch.size() < m_config.max_batch_size) {
                         batch.push_back(m_state->queue.front());
                         m_state->queue.pop_front();

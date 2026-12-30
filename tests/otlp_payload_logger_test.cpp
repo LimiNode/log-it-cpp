@@ -7,6 +7,7 @@
 #include <cassert>
 #include <chrono>
 #include <condition_variable>
+#include <limits>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -79,14 +80,14 @@ int main() {
         logger->shutdown();
     }
 
-    // Test b: async mode with batching - log 5 messages, verify callback receives 1 call with all 5 bodies
+    // Test b: a large batch limit must not preallocate more than the queued work.
     {
         Collector collector;
 
         logit::OtlpPayloadLogger::Config config;
         config.async = true;
         config.format.service_name = "batch-test";
-        config.max_batch_size = 256;
+        config.max_batch_size = (std::numeric_limits<std::size_t>::max)();
         config.export_interval_ms = 50;
         config.on_payload = [&collector](std::string payload) {
             std::lock_guard<std::mutex> lock(collector.mutex);
