@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Flush synchronous file logs at normal exit and drain pending compression
+  during file logger waits, reconfiguration, clearing and shutdown.
+- Preserve recent rotations across restarts and compression. Sequence indices
+  no longer reuse gaps below retained archives. Limit cleanup to managed files.
+- Read streaming zstd frames and concatenated gzip members completely. Reject
+  truncated archives without returning a successful prefix.
+- Isolate throwing tasks in both shared executor queue implementations so the
+  worker can finish its accounting and process subsequent submissions.
+- Respect the shared MPSC executor's extended alignment in C++11 builds.
+- Reserve OTLP and MDBX batches for the records actually queued, not the
+  configured upper limit. Contain exceptions from MDBX error callbacks.
+- Reject zero batch or queue sizes for asynchronous OTLP exporters. Validate
+  numeric ranges and available codecs before materializing built-in backends,
+  and reject empty callback bindings during runtime preparation.
+
 ## [v1.1.0] - 2026-12-26
 
 ### Added

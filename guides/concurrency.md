@@ -94,5 +94,4 @@ thread.
 ## Cross-References
 
 - `guides/orientation.md` — project map, subsystem model, and extension recipes.
-- `guides/build.md` — CMake flags that affect async behaviour (`LOGIT_FORCE_ASYNC_OFF`,
-  `LOGIT_USE_MPSC_RING`).
+- `guides/build.md` — CMake queue selection and limitations of `LOGIT_FORCE_ASYNC_OFF`.

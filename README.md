@@ -316,6 +316,14 @@ decompressed when the corresponding feature is enabled; otherwise their read
 result has `ok == false`. Use `MemoryLogger` for near-real-time snapshots and
 the file APIs for operational reads of today's or previous days' persisted logs.
 
+For `FileLogger`, call `wait()` before listing a completed rotation. It drains
+accepted writes, flushes the stream even in synchronous mode and waits for
+compression. `shutdown()` also closes the file. Neither operation guarantees
+`fsync`. A subsequent rotation can wait for the previous compressor. The
+per-day `max_rotated_files` limit excludes the active log; zero is unlimited.
+Sequence numbers continue above retained archives, including compressed ones.
+A truncated gzip member or zstd frame fails the entire file read.
+
 ---
 
 ## Backpressure and hot resize
@@ -496,6 +504,9 @@ streams removed by `set_config()`. These calls drain earlier configurations
 too. Synchronous writes, retiring a dedicated worker and draining can still
 wait indefinitely for an unresponsive stream.
 
+The shared executor isolates exceptions from individual tasks and continues
+with the next task. A failed write is not retried or counted as a queue drop.
+
 The string and numeric parameter APIs release the registry lock before calling
 the backend. A slow last-file query allows another thread to register loggers.
 Shutdown closes admission and waits for active parameter reads before stopping
@@ -506,7 +517,9 @@ registry. Calling shutdown from the getter itself would wait for that same read.
 and `WindowsDebugLogger` while they drain. It has no fixed deadline. Memory
 subscribers and Prometheus payload callbacks with `emit_on_log=true` run on
 the caller's thread. Keep blocking callbacks and global waits off latency-sensitive
-request paths.
+request paths. Do not call back into the same registered strategy from a
+synchronous callback to change its level, clear it, log again or wait for
+shutdown. Such calls can deadlock. Defer them until the callback has returned.
 
 - **Rotating File Logs**:
 
@@ -1165,7 +1178,9 @@ The following toggles cover all build-time features:
 - `LOGIT_USE_SUBMODULES` (default: OFF) allows bundled optional dependency fallbacks such as fmt, zlib, and zstd when system packages are missing.
 - `LOGIT_WITH_SYSLOG` (default: ON on Unix-like targets) — build the syslog backend.
 - `LOGIT_WITH_WIN_EVENT_LOG` (default: ON on Windows) — build the Windows Event Log backend.
-- `LOGIT_FORCE_ASYNC_OFF` (default: OFF) — force synchronous logging even in multi-threaded builds.
+- `LOGIT_FORCE_ASYNC_OFF` (default: OFF) defines `LOGIT_DEFAULT_ASYNC_OFF`.
+  This does not currently enforce synchronous operation in native backends.
+  Set `Config::async = false` explicitly where synchronous delivery is required.
 - `LOGIT_USE_MPSC_RING` (default: ON) — use the lock-free task queue instead of the mutex-backed deque.
 - `LOGIT_EMSCRIPTEN` (default: ON under Emscripten toolchains) — adjust the build for single-threaded WebAssembly environments.
 
