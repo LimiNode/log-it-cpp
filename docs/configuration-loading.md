@@ -76,7 +76,8 @@ unsigned integer numeric values.
 
 Built-in materialization checks integer ranges against each destination C++
 field before narrowing. For example, `max_rotated_files: 4294967297` is invalid,
-not a limit of one. File retention days must be nonnegative. Asynchronous OTLP
+not a limit of one. File retention days must be nonnegative; sequence width
+must also fit the `int` accepted by `std::setw`. Asynchronous OTLP
 HTTP and payload backends require positive `max_batch_size` and `max_queue_size`.
 Unavailable gzip or zstd codecs are reported at the file, OTLP HTTP or MDBX
 compression field. Diagnostics include the logger index and field path.

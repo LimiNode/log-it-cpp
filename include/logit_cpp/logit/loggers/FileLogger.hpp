@@ -481,6 +481,7 @@ namespace logit {
                     }
                 }
                 m_current_file_size = 0;
+                m_recent_rotations.clear();
                 m_last_log_ts.store(0, std::memory_order_release);
                 m_last_log_mono_ts.store(0, std::memory_order_release);
                 open_log_file(get_current_utc_date_ts());
@@ -541,6 +542,7 @@ namespace logit {
         std::string        m_file_name; ///< Name of the currently open log file.
         int64_t            m_current_date_ts = 0; ///< Timestamp of the current log file's date.
         uint64_t           m_current_file_size = 0; ///< Current size of the log file.
+        std::vector<std::string> m_recent_rotations; ///< Bounded identities rotated during the current effective day.
         std::unique_ptr<detail::CompressionWorker> m_compressor; ///< Background compressor.
         std::unique_ptr<detail::SingleThreadExecutor> m_executor; ///< Dedicated executor (null = use global).
         std::atomic<int64_t> m_last_log_ts = ATOMIC_VAR_INIT(0); ///< Timestamp of the last log.
@@ -609,6 +611,7 @@ namespace logit {
             if (m_file.is_open()) {
                 m_file.close();
             }
+            if (m_current_date_ts != date_ts) m_recent_rotations.clear();
             m_current_date_ts = date_ts;
             std::unique_lock<std::mutex> lock(m_file_path_mutex);
             m_file_path = create_file_path(date_ts);
@@ -861,7 +864,7 @@ namespace logit {
             // files. The new job can still run concurrently with normal writes.
             if (m_compressor) m_compressor->wait();
             const std::string base = time_shield::to_iso8601_date(m_current_date_ts);
-            const auto history = FileLogger::list_log_files();
+            auto history = FileLogger::list_log_files();
             const std::string rotated_str = make_rotated_name(base, history);
             if (m_file.is_open()) m_file.close();
 #           if __cplusplus >= 201703L
@@ -881,7 +884,7 @@ namespace logit {
                 return;
             }
             if (m_config.max_rotated_files > 0) {
-                enforce_rotation_retention(base, history);
+                enforce_rotation_retention(base, history, get_file_name(rotated_str));
             }
 
             if (m_config.compress != CompressType::NONE) {
@@ -897,9 +900,19 @@ namespace logit {
             }
         }
 
-        // Reserve one slot for the new archive. Only expire older rotations from
-        // the pre-rename snapshot, counting plain/compressed copies together.
-        void enforce_rotation_retention(const std::string& base, const std::vector<LogFileInfo>& history) {
+        // Known rotations take priority over pre-existing mixed naming policies.
+        // Keep the reader's deterministic order for history whose age is unknown.
+        void enforce_rotation_retention(const std::string& base, std::vector<LogFileInfo>& history,
+                                        const std::string& latest) {
+            m_recent_rotations.push_back(latest);
+            if (m_recent_rotations.size() > m_config.max_rotated_files) {
+                m_recent_rotations.erase(m_recent_rotations.begin());
+            }
+            std::stable_partition(history.begin(), history.end(), [this](const LogFileInfo& file) {
+                const std::string artifact = strip_compression_suffix(file.name);
+                return std::find(m_recent_rotations.begin(), m_recent_rotations.end(), artifact) !=
+                       m_recent_rotations.end();
+            });
             std::string previous;
             std::size_t count = 1;
             for (const auto& file : history) {
@@ -1012,12 +1025,17 @@ namespace logit {
         /// \return True if the filename matches the pattern, false otherwise.
         bool is_valid_log_filename(const std::string& filename) const {
             const std::string plain_name = strip_compression_suffix(filename);
-            static const std::regex current_pattern(R"(^\d{4}-\d{2}-\d{2}\.log$)");
-            static const std::regex sequence_pattern(R"(^\d{4}-\d{2}-\d{2}\.\d+\.log$)");
-            static const std::regex timestamp_pattern(R"(^\d{4}-\d{2}-\d{2}_\d{6}(\d{3})?(\.\d+)?\.log$)");
-            return std::regex_match(plain_name, current_pattern) ||
-                   std::regex_match(plain_name, sequence_pattern) ||
-                   std::regex_match(plain_name, timestamp_pattern);
+            // Pending writes can outlive static destructors before the registry's
+            // exit hook drains them. Keep these shared matchers alive until exit.
+            static const std::regex* const current_pattern =
+                new const std::regex(R"(^\d{4}-\d{2}-\d{2}\.log$)");
+            static const std::regex* const sequence_pattern =
+                new const std::regex(R"(^\d{4}-\d{2}-\d{2}\.\d+\.log$)");
+            static const std::regex* const timestamp_pattern =
+                new const std::regex(R"(^\d{4}-\d{2}-\d{2}_\d{6}(\d{3})?(\.\d+)?\.log$)");
+            return std::regex_match(plain_name, *current_pattern) ||
+                   std::regex_match(plain_name, *sequence_pattern) ||
+                   std::regex_match(plain_name, *timestamp_pattern);
         }
 
         /// \brief Extracts the date timestamp from the log filename.

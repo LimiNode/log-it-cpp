@@ -44,10 +44,11 @@ namespace configuration_runtime_detail {
     template<typename T>
     bool read_integer(const ConfigurationMaterializedLogger& logger,
                       const char* name, T& value,
-                      ConfigurationDiagnostics& diagnostics) {
+                      ConfigurationDiagnostics& diagnostics,
+                      T maximum = (std::numeric_limits<T>::max)()) {
         const auto it = logger.backend.find(name);
         if (it != logger.backend.end() &&
-            configuration_detail::read_integer(it->second, value)) return true;
+            configuration_detail::read_integer(it->second, value, maximum)) return true;
         diagnostics.add(ConfigurationErrorCode::InvalidValue,
                         std::string("backend.") + name,
                         "Materialized integer is missing, incorrectly typed or out of range");
@@ -137,7 +138,8 @@ namespace configuration_runtime_detail {
             else if (string_value == "timestamp_ms") config.naming = RotationNaming::TimestampMs;
             else { diagnostics.add(ConfigurationErrorCode::InvalidValue, "backend.naming", "Unknown rotation naming"); valid = false; }
         } else valid = false;
-        valid = read_integer(logger, "seq_width", config.seq_width, diagnostics) && valid;
+        valid = read_integer(logger, "seq_width", config.seq_width, diagnostics,
+                    static_cast<std::uint32_t>((std::numeric_limits<int>::max)())) && valid;
         valid = read_bool(logger, "use_dedicated_executor", config.use_dedicated_executor, diagnostics) && valid;
         valid = read_integer(logger, "queue_capacity", config.queue_capacity, diagnostics) && valid;
         valid = read_queue_policy(logger, queue_policy, diagnostics) && valid;

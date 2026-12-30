@@ -8,6 +8,8 @@ All notable changes to this project will be documented in this file.
 
 - Flush synchronous file logs at normal exit and drain pending compression
   during file logger waits, reconfiguration, clearing and shutdown.
+- Keep filename matchers alive while late FileLogger and UniqueFileLogger
+  submissions drain during normal process exit.
 - Preserve recent rotations across restarts and compression. Sequence indices
   no longer reuse gaps below retained archives. Limit cleanup to managed files.
 - Read streaming zstd frames and concatenated gzip members completely. Reject

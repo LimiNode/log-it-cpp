@@ -207,11 +207,12 @@ namespace logit {
         template<typename T>
         static bool validate_integer(const ConfigurationLoggerSpec& logger,
                                      const char* name, ConfigurationDiagnostics& diagnostics,
-                                     T minimum = (std::numeric_limits<T>::min)()) {
+                                     T minimum = (std::numeric_limits<T>::min)(),
+                                     T maximum = (std::numeric_limits<T>::max)()) {
             const auto it = logger.backend.find(name);
             if (it == logger.backend.end()) return true;
             T value = 0;
-            if (configuration_detail::read_integer(it->second, value) && value >= minimum) return true;
+            if (configuration_detail::read_integer(it->second, value, maximum) && value >= minimum) return true;
             diagnostics.add(ConfigurationErrorCode::InvalidValue,
                             std::string("backend.") + name,
                             "Integer has an invalid type or is outside the supported range");
@@ -271,7 +272,8 @@ namespace logit {
                                   diagnostics) && valid;
             valid = validate_type(logger, "naming", ConfigurationValue::Type::String,
                                   diagnostics) && valid;
-            valid = validate_integer<std::uint32_t>(logger, "seq_width", diagnostics) && valid;
+            valid = validate_integer<std::uint32_t>(logger, "seq_width", diagnostics, 0,
+                        static_cast<std::uint32_t>((std::numeric_limits<int>::max)())) && valid;
             valid = validate_enum(logger, "compress", "none", "gzip", "zstd", "external_cmd",
                                   diagnostics) && valid;
             valid = validate_codec(logger, "compress", diagnostics) && valid;

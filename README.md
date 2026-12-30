@@ -322,6 +322,10 @@ compression. `shutdown()` also closes the file. Neither operation guarantees
 `fsync`. A subsequent rotation can wait for the previous compressor. The
 per-day `max_rotated_files` limit excludes the active log; zero is unlimited.
 Sequence numbers continue above retained archives, including compressed ones.
+Retention prioritizes rotations created by the current instance. For mixed
+pre-existing naming policies, remaining slots use deterministic filename order;
+the logger does not reconstruct their creation chronology.
+Filename matchers remain available while accepted writes drain at process exit.
 A truncated gzip member or zstd frame fails the entire file read.
 
 ---

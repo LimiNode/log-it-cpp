@@ -194,6 +194,7 @@ void test_backend_limits() {
     using Value = logit::ConfigurationValue;
     check_invalid_field("file", "max_rotated_files", Value::make_unsigned(4294967297ULL));
     check_invalid_field("file", "seq_width", Value::make_unsigned(4294967296ULL));
+    check_invalid_field("file", "seq_width", Value::make_unsigned(2147483648ULL));
     check_invalid_field("file", "auto_delete_days", Value::make_signed(-1));
     check_invalid_field("unique_file", "auto_delete_days", Value::make_signed(2147483648LL));
     check_invalid_field("file", "compress_level", Value::make_signed(-2147483649LL));
@@ -229,6 +230,12 @@ void test_backend_limits() {
              logit::BuiltinConfigurationLoggerFactory(), existing, diagnostics));
     require(existing.size() == 1 && existing.front() == previous);
     require(diagnostics.items()[0].path == "loggers[0].backend.max_rotated_files");
+    plan.loggers[0].backend["max_rotated_files"] = Value::make_unsigned(2);
+    plan.loggers[0].backend["seq_width"] = Value::make_unsigned(2147483648ULL);
+    require(!logit::instantiate_configuration(plan, RecordingBindingResolver(),
+             logit::BuiltinConfigurationLoggerFactory(), existing, diagnostics));
+    require(existing.size() == 1 && existing.front() == previous);
+    require(diagnostics.items()[0].path == "loggers[0].backend.seq_width");
 }
 
 #ifdef LOGIT_WITH_OTLP

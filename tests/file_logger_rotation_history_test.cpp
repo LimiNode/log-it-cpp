@@ -6,6 +6,34 @@
 #include <string>
 
 namespace {
+    void check_mixed_naming_history(logit::CompressType codec) {
+        logit::FileLogger::Config cfg;
+        cfg.directory = "mixed_history_" + std::to_string(
+            std::chrono::steady_clock::now().time_since_epoch().count());
+        cfg.async = false;
+        cfg.max_rotated_files = 2;
+        cfg.max_file_size_bytes = 16;
+        cfg.compress = codec;
+        cfg.compress_async = true;
+        logit::FileLogger logger(cfg);
+        const auto current = logger.get_string_param(logit::LoggerParam::LastFilePath);
+        const auto base = current.substr(0, current.size() - 4);
+        std::ofstream(base + "_120000.log") << "older";
+        const logit::LogRecord rec(logit::LogLevel::LOG_LVL_INFO, LOGIT_CURRENT_TIMESTAMP_MS(),
+                                   "test", 1, "test", "", "", -1, false);
+        for (int i = 1; i <= 4; ++i) {
+            logger.log(rec, "message-" + std::to_string(i));
+        }
+        logger.wait();
+        const auto files = logger.list_log_files();
+        assert(files.size() == 3);
+        for (unsigned i = 0; i < files.size(); ++i) {
+            const auto result = logger.read_log_file(files[i].path);
+            assert(result.ok);
+            assert(result.content.find("message-" + std::to_string(4 - i)) == 0);
+        }
+    }
+
     void check_rotation_boundary(bool block_rename) {
         logit::FileLogger::Config cfg;
         cfg.directory = "boundary_" + std::to_string(
@@ -87,15 +115,18 @@ namespace {
 }
 
 int main() {
+    check_mixed_naming_history(logit::CompressType::NONE);
     check_rotation_boundary(true);
     check_rotation_boundary(false);
     check_history(logit::CompressType::NONE, false, 1);
     check_history(logit::CompressType::NONE, true, 2);
 #ifdef LOGIT_HAS_ZLIB
+    check_mixed_naming_history(logit::CompressType::GZIP);
     check_history(logit::CompressType::GZIP, false, 0);
     check_history(logit::CompressType::GZIP, true, 2);
 #endif
 #ifdef LOGIT_HAS_ZSTD
+    check_mixed_naming_history(logit::CompressType::ZSTD);
     check_history(logit::CompressType::ZSTD, false, 0);
     check_history(logit::CompressType::ZSTD, true, 2);
 #endif
