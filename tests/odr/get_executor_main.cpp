@@ -12,7 +12,10 @@ int main() {
 				<< "	Task Executor B address: " << static_cast<const void*>(executor_b) 
 				<< std::endl;
 				
+	// This test bypasses Logger and its atexit shutdown hook.
+	executor_a->shutdown();
 	if (executor_a != executor_b) {
+		executor_b->shutdown();
 		std::cout << "There are 2 different Task Executor instances!" << std::endl;
 		return 1;
 	}

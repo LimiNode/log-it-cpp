@@ -69,6 +69,18 @@ feature availability могут быть диагностированы `materia
 а не JSON conversion. Floating-point значения JSON отклоняются, поскольку в
 schema v1 предусмотрены только signed и unsigned integer значения.
 
+При материализации встроенных логгеров целые числа проверяются на соответствие
+диапазону целевого поля C++. Например, `max_rotated_files: 4294967297` — это
+ошибка, а не лимит в один архив. Срок хранения файлов не может быть отрицательным,
+а ширина номера должна помещаться в `int`, который принимает `std::setw`.
+Для асинхронных OTLP HTTP и payload значения `max_batch_size` и `max_queue_size`
+должны быть положительными. Если gzip или zstd недоступны, диагностика указывает
+на поле сжатия файла, OTLP HTTP или MDBX с полным путём и индексом логгера.
+
+При подготовке OTLP и Prometheus payload требуется вызываемый `on_payload`.
+У MDBX обработчик `on_error` необязателен, но переданная функция должна быть
+вызываемой. Указатель на пустую `std::function` не подходит.
+
 Следующие этапы вызываются явно через `materialize_configuration()` и
 `instantiate_configuration()`. Frontend не читает файлы, не вводит собственные
 defaults, не разрешает callback'и и не создаёт logger'ы. `instantiate_configuration()`

@@ -19,6 +19,7 @@
 #include <cstdio>
 #include <memory>
 #include <sstream>
+#include <limits>
 #include <iomanip>
 #include <regex>
 #include <time_shield/text/time_parser.hpp>
@@ -195,8 +196,6 @@ namespace logit {
         /// \brief Destructor to stop logging and close file.
         virtual ~FileLogger() {
             shutdown();
-            stop_logging();
-            if (m_compressor) m_compressor->wait();
         }
 
         /// \brief Updates executor-related configuration at runtime.
@@ -211,17 +210,7 @@ namespace logit {
                 std::lock_guard<std::mutex> lifecycle_lock(m_lifecycle_mutex);
                 if (m_shutdown.load(std::memory_order_acquire)) return;
 
-                if (m_config.async) {
-                    if (m_executor) {
-                        m_executor->wait();
-                    } else {
-                        detail::TaskExecutor::get_instance().wait();
-                    }
-                    {
-                        std::lock_guard<std::mutex> lock(m_mutex);
-                        if (m_file.is_open()) m_file.flush();
-                    }
-                }
+                drain_locked(false);
 
                 {
                     std::lock_guard<std::mutex> lock(m_mutex);
@@ -469,8 +458,6 @@ namespace logit {
         /// \brief Clears managed log files and reopens the current log file.
         LogClearResult clear_logs(const LogClearOptions& options = LogClearOptions()) override {
             (void)options;
-            wait();
-
             std::lock_guard<std::mutex> lifecycle_lock(m_lifecycle_mutex);
             LogClearResult result;
             if (m_shutdown.load(std::memory_order_acquire)) {
@@ -481,6 +468,7 @@ namespace logit {
             }
 
             try {
+                drain_locked(false);
                 std::lock_guard<std::mutex> lock(m_mutex);
                 const std::vector<LogFileInfo> files = list_log_files();
                 if (m_file.is_open()) {
@@ -493,6 +481,7 @@ namespace logit {
                     }
                 }
                 m_current_file_size = 0;
+                m_recent_rotations.clear();
                 m_last_log_ts.store(0, std::memory_order_release);
                 m_last_log_mono_ts.store(0, std::memory_order_release);
                 open_log_file(get_current_utc_date_ts());
@@ -511,35 +500,39 @@ namespace logit {
             return result;
         }
 
-        /// \brief Waits for all asynchronous tasks to complete.
+        /// \brief Flushes accepted records and waits for pending compression.
         void wait() override {
             std::lock_guard<std::mutex> lifecycle_lock(m_lifecycle_mutex);
-            if (!m_config.async) return;
-            if (m_executor) {
-                m_executor->wait();
-            } else {
-                detail::TaskExecutor::get_instance().wait();
-            }
-            std::lock_guard<std::mutex> lock(m_mutex);
-            if (m_file.is_open()) m_file.flush();
+            if (!m_shutdown.load(std::memory_order_acquire)) drain_locked(false);
         }
 
-        /// \brief Stops logger-owned asynchronous resources after draining pending writes.
+        /// \brief Drains and closes the stream even if the registry retains this object.
         void shutdown() override {
-            {
-                std::lock_guard<std::mutex> lifecycle_lock(m_lifecycle_mutex);
-                if (m_shutdown.exchange(true, std::memory_order_acq_rel)) return;
-            }
-            if (m_executor) {
-                m_executor->shutdown();
-                std::lock_guard<std::mutex> lock(m_mutex);
-                if (m_file.is_open()) m_file.flush();
-            } else if (m_config.async) {
-                wait();
-            }
+            std::lock_guard<std::mutex> lifecycle_lock(m_lifecycle_mutex);
+            if (m_shutdown.exchange(true, std::memory_order_acq_rel)) return;
+            drain_locked(true);
         }
 
     private:
+        // Caller prevents new submissions. Never wait for writes under m_mutex.
+        void drain_locked(bool stop) {
+            if (m_executor) {
+                if (stop) m_executor->shutdown();
+                else m_executor->wait();
+            } else if (m_config.async) {
+                detail::TaskExecutor::get_instance().wait();
+            }
+            std::lock_guard<std::mutex> lock(m_mutex);
+            if (m_file.is_open()) {
+                if (stop) m_file.close();
+                else m_file.flush();
+            }
+            if (m_compressor) {
+                if (stop) m_compressor.reset();
+                else m_compressor->wait();
+            }
+        }
+
         mutable std::mutex m_mutex;    ///< Mutex to protect file operations.
         std::mutex         m_lifecycle_mutex; ///< Serializes direct log() calls with shutdown().
         Config             m_config;   ///< Configuration for the file logger.
@@ -549,6 +542,7 @@ namespace logit {
         std::string        m_file_name; ///< Name of the currently open log file.
         int64_t            m_current_date_ts = 0; ///< Timestamp of the current log file's date.
         uint64_t           m_current_file_size = 0; ///< Current size of the log file.
+        std::vector<std::string> m_recent_rotations; ///< Bounded identities rotated during the current effective day.
         std::unique_ptr<detail::CompressionWorker> m_compressor; ///< Background compressor.
         std::unique_ptr<detail::SingleThreadExecutor> m_executor; ///< Dedicated executor (null = use global).
         std::atomic<int64_t> m_last_log_ts = ATOMIC_VAR_INIT(0); ///< Timestamp of the last log.
@@ -593,15 +587,6 @@ namespace logit {
             }
         }
 
-        /// \brief Stops the logging process by closing the file and waiting for tasks.
-        void stop_logging() {
-            wait();
-            std::lock_guard<std::mutex> lock(m_mutex);
-            if (m_file.is_open()) {
-                m_file.close();
-            }
-        }
-
         /// \brief Initializes the logging directory.
         void initialize_directory() {
             create_directories(get_directory_path());
@@ -611,10 +596,13 @@ namespace logit {
         /// \return The path to the logging directory.
         std::string get_directory_path() const {
 #           if defined(_WIN32)
-            return get_exec_dir() + "\\" + m_config.directory;
+            std::string path = get_exec_dir() + "\\" + m_config.directory;
 #           else
-            return get_exec_dir() + "/" + m_config.directory;
+            std::string path = get_exec_dir() + "/" + m_config.directory;
 #           endif
+            // Directory iterators return parent paths without a trailing separator.
+            while (path.size() > 1 && (path.back() == '/' || path.back() == '\\')) path.pop_back();
+            return path;
         }
 
         /// \brief Opens a new log file based on the provided date timestamp.
@@ -623,6 +611,7 @@ namespace logit {
             if (m_file.is_open()) {
                 m_file.close();
             }
+            if (m_current_date_ts != date_ts) m_recent_rotations.clear();
             m_current_date_ts = date_ts;
             std::unique_lock<std::mutex> lock(m_file_path_mutex);
             m_file_path = create_file_path(date_ts);
@@ -853,12 +842,13 @@ namespace logit {
         /// \param timestamp_ms The timestamp of the log message in milliseconds.
         void write_log(const std::string& message, const int64_t& timestamp_ms) {
             const int64_t message_date_ts = time_shield::start_of_day(time_shield::ms_to_sec(timestamp_ms));
-            if (message_date_ts != m_current_date_ts) {
+            if (message_date_ts != m_current_date_ts || !m_file.is_open()) {
+                if (m_compressor) m_compressor->wait();
                 open_log_file(message_date_ts);
             }
             if (m_config.max_file_size_bytes > 0) {
                 const uint64_t add = static_cast<uint64_t>(message.size() + 1);
-                if (m_current_file_size + add > m_config.max_file_size_bytes) {
+                if (m_current_file_size && m_current_file_size + add > m_config.max_file_size_bytes) {
                     rotate_current_file();
                 }
             }
@@ -870,47 +860,32 @@ namespace logit {
         }
 
         void rotate_current_file() {
-            if (m_file.is_open()) m_file.close();
-
+            // Complete the previous rotation before inspecting names or expiring
+            // files. The new job can still run concurrently with normal writes.
+            if (m_compressor) m_compressor->wait();
             const std::string base = time_shield::to_iso8601_date(m_current_date_ts);
-            const std::string dir  = get_directory_path();
-            std::string rotated_str;
+            auto history = FileLogger::list_log_files();
+            const std::string rotated_str = make_rotated_name(base, history);
+            if (m_file.is_open()) m_file.close();
 #           if __cplusplus >= 201703L
-#               if defined(_WIN32)
-            fs::path cur = (fs::u8path(dir) / (base + ".log")).lexically_normal();
-            fs::path rotated = fs::u8path(make_rotated_name(base, dir)).lexically_normal();
-#               else
-            fs::path cur = (fs::path(dir) / (base + ".log")).lexically_normal();
-            fs::path rotated = fs::path(make_rotated_name(base, dir)).lexically_normal();
-#               endif
             std::error_code ec;
-            fs::rename(cur, rotated, ec);
-            if (ec) {
-                throw std::runtime_error("Failed to rename log file: " + ec.message());
-            }
-#               if defined(_WIN32)
-            rotated_str = rotated.u8string();
-#               else
-            rotated_str = rotated.string();
-#               endif
+            fs::rename(fs::u8path(m_file_path), fs::u8path(rotated_str), ec);
+            const bool renamed = !ec;
+#           elif defined(_WIN32)
+            const bool renamed = std::rename(utf8_to_ansi(m_file_path).c_str(),
+                                             utf8_to_ansi(rotated_str).c_str()) == 0;
 #           else
-#               if defined(_WIN32)
-            const std::string cur  = dir + "\\" + base + ".log";
-#               else
-            const std::string cur  = dir + "/" + base + ".log";
-#               endif
-            rotated_str = make_rotated_name(base, dir);
-#               if defined(_WIN32)
-            if (std::rename(utf8_to_ansi(cur).c_str(), utf8_to_ansi(rotated_str).c_str()) != 0) {
-#               else
-            if (std::rename(cur.c_str(), rotated_str.c_str()) != 0) {
-#               endif
-                throw std::runtime_error("Failed to rename log file");
-            }
+            const bool renamed = std::rename(m_file_path.c_str(), rotated_str.c_str()) == 0;
 #           endif
-
             open_log_file(m_current_date_ts);
-            m_current_file_size = 0;
+            if (!renamed) {
+                // Keep appending to the original file and retry on the next write.
+                std::cerr << "Failed to rotate log file: " << m_file_path << std::endl;
+                return;
+            }
+            if (m_config.max_rotated_files > 0) {
+                enforce_rotation_retention(base, history, get_file_name(rotated_str));
+            }
 
             if (m_config.compress != CompressType::NONE) {
                 if (m_config.compress_async) {
@@ -923,137 +898,62 @@ namespace logit {
                     detail::compress_file(m_config.compress, rotated_str, m_config.compress_level, m_config.external_cmd);
                 }
             }
-
-            if (m_config.max_rotated_files > 0) {
-                enforce_rotation_retention(base, m_config.max_rotated_files, dir);
-            }
         }
 
-        void enforce_rotation_retention(const std::string& base, uint32_t max_files, const std::string& dir) {
-#           if __cplusplus >= 201703L
-            std::vector<fs::path> files;
-            for (const auto& entry : fs::directory_iterator(dir)) {
-                if (!fs::is_regular_file(entry.status())) continue;
-                std::string name = entry.path().filename().string();
-                if (name.rfind(base, 0) == 0 && name != base + ".log") {
-                    files.emplace_back(entry.path());
-                }
+        // Known rotations take priority over pre-existing mixed naming policies.
+        // Keep the reader's deterministic order for history whose age is unknown.
+        void enforce_rotation_retention(const std::string& base, std::vector<LogFileInfo>& history,
+                                        const std::string& latest) {
+            m_recent_rotations.push_back(latest);
+            if (m_recent_rotations.size() > m_config.max_rotated_files) {
+                m_recent_rotations.erase(m_recent_rotations.begin());
             }
-            if (files.size() <= max_files) return;
-            // Extract timestamp and optional index for chronological sorting
-            auto extract = [&base](const std::string& name) {
-                int64_t ts = 0;
-                int      idx = 0;
-                std::string rest = name.substr(base.size());
-                if (!rest.empty() && (rest[0] == '_' || rest[0] == '.')) {
-                    rest = rest.substr(1);
-                    size_t dot = rest.find('.');
-                    ts = std::strtoll(rest.substr(0, dot).c_str(), nullptr, 10);
-                    if (dot != std::string::npos) {
-                        size_t dot2 = rest.find('.', dot + 1);
-                        if (dot2 != std::string::npos) {
-                            idx = std::atoi(rest.substr(dot + 1, dot2 - dot - 1).c_str());
-                        }
-                    }
-                }
-                return std::make_pair(ts, idx);
-            };
-            std::sort(files.begin(), files.end(), [&](const fs::path& a, const fs::path& b) {
-                auto pa = extract(a.filename().string());
-                auto pb = extract(b.filename().string());
-                return (pa.first == pb.first) ? (pa.second < pb.second) : (pa.first < pb.first);
+            std::stable_partition(history.begin(), history.end(), [this](const LogFileInfo& file) {
+                const std::string artifact = strip_compression_suffix(file.name);
+                return std::find(m_recent_rotations.begin(), m_recent_rotations.end(), artifact) !=
+                       m_recent_rotations.end();
             });
-            size_t to_remove = files.size() - max_files;
-            for (size_t i = 0; i < to_remove; ++i) {
-                fs::remove(files[i]);
-            }
-#           else
-            std::vector<std::string> files;
-            std::vector<std::string> file_list = get_list_files(dir);
-            for (const auto& path : file_list) {
-                std::string name = path.substr(path.find_last_of("/\\") + 1);
-                if (name.rfind(base, 0) == 0 && name != base + ".log") {
-                    files.emplace_back(path);
+            std::string previous;
+            std::size_t count = 1;
+            for (const auto& file : history) {
+                if (file.name.compare(0, base.size(), base) != 0) continue;
+                const auto key = make_file_sort_key(file);
+                if (key.kind_rank == 0) continue;
+                if (key.artifact_name != previous) {
+                    previous = key.artifact_name;
+                    ++count;
                 }
+                if (count > m_config.max_rotated_files) remove_file_path(file.path);
             }
-            if (files.size() <= max_files) return;
-            // Extract timestamp and optional index for chronological sorting
-            auto extract = [&base](const std::string& name) {
-                int64_t ts = 0;
-                int      idx = 0;
-                std::string rest = name.substr(base.size());
-                if (!rest.empty() && (rest[0] == '_' || rest[0] == '.')) {
-                    rest = rest.substr(1);
-                    size_t dot = rest.find('.');
-                    ts = std::strtoll(rest.substr(0, dot).c_str(), nullptr, 10);
-                    if (dot != std::string::npos) {
-                        size_t dot2 = rest.find('.', dot + 1);
-                        if (dot2 != std::string::npos) {
-                            idx = std::atoi(rest.substr(dot + 1, dot2 - dot - 1).c_str());
-                        }
-                    }
-                }
-                return std::make_pair(ts, idx);
-            };
-            std::sort(files.begin(), files.end(), [&](const std::string& a, const std::string& b) {
-                auto pa = extract(a.substr(a.find_last_of("/\\") + 1));
-                auto pb = extract(b.substr(b.find_last_of("/\\") + 1));
-                return (pa.first == pb.first) ? (pa.second < pb.second) : (pa.first < pb.first);
-            });
-            size_t to_remove = files.size() - max_files;
-            for (size_t i = 0; i < to_remove; ++i) {
-#               if defined(_WIN32)
-                remove(utf8_to_ansi(files[i]).c_str());
-#               else
-                remove(files[i].c_str());
-#               endif
-            }
-#           endif
         }
 
-        std::string make_rotated_name(const std::string& base, const std::string& dir) const {
-            switch (m_config.naming) {
-            case RotationNaming::Sequence:
-                return make_sequence_name(base, dir);
-            case RotationNaming::Timestamp:
-            case RotationNaming::TimestampMs:
-                return make_timestamp_name(base, dir);
+        // Do not fill holes left by retention: lower numbers are older, even
+        // when starting a new process or switching compression codecs.
+        std::string make_rotated_name(const std::string& base, const std::vector<LogFileInfo>& history) const {
+            const bool sequence = m_config.naming == RotationNaming::Sequence;
+            const std::string prefix = sequence ? base : timestamp_prefix(base);
+            long long last = sequence ? 0 : -1;
+            for (const auto& file : history) {
+                if (file.name.compare(0, prefix.size(), prefix) != 0 ||
+                    file.name[prefix.size()] != '.') continue;
+                const auto key = make_file_sort_key(file);
+                if (key.kind_rank != (sequence ? 1 : 2)) continue;
+                last = (std::max)(last, sequence ? key.primary : key.secondary);
             }
-            return make_sequence_name(base, dir);
+            if (last == (std::numeric_limits<long long>::max)()) {
+                throw std::overflow_error("Rotation index exhausted");
+            }
+            std::ostringstream name;
+            name << get_directory_path() << "/" << prefix;
+            if (last >= 0) {
+                name << '.';
+                if (sequence) name << std::setw(m_config.seq_width) << std::setfill('0');
+                name << last + 1;
+            }
+            return name.str() + ".log";
         }
 
-        std::string make_sequence_name(const std::string& base, const std::string& dir) const {
-            uint32_t idx = 1;
-            std::string rotated;
-#           if __cplusplus >= 201703L
-            for (;; ++idx) {
-                std::ostringstream oss;
-                oss << dir << "/" << base << '.' << std::setw(m_config.seq_width)
-                    << std::setfill('0') << idx << ".log";
-                rotated = oss.str();
-                if (!fs::exists(rotated)) break;
-            }
-#           else
-            auto file_exists = [](const std::string& path) {
-#               if defined(_WIN32)
-                std::ifstream f(utf8_to_ansi(path).c_str());
-#               else
-                std::ifstream f(path.c_str());
-#               endif
-                return f.good();
-            };
-            for (;; ++idx) {
-                std::ostringstream oss;
-                oss << dir << "/" << base << '.' << std::setw(m_config.seq_width)
-                    << std::setfill('0') << idx << ".log";
-                rotated = oss.str();
-                if (!file_exists(rotated)) break;
-            }
-#           endif
-            return rotated;
-        }
-
-        std::string make_timestamp_name(const std::string& base, const std::string& dir) const {
+        std::string timestamp_prefix(const std::string& base) const {
             int64_t ts_ms = LOGIT_CURRENT_TIMESTAMP_MS();
             time_t sec = static_cast<time_t>(time_shield::ms_to_sec(ts_ms));
             std::tm tm{};
@@ -1067,35 +967,11 @@ namespace logit {
             std::string timepart(buf);
             if (m_config.naming == RotationNaming::TimestampMs) {
                 char msbuf[4];
-                std::snprintf(msbuf, sizeof(msbuf), "%03d", static_cast<int>(ts_ms % 1000));
+                const unsigned millis = static_cast<unsigned>((ts_ms % 1000 + 1000) % 1000);
+                std::snprintf(msbuf, sizeof(msbuf), "%03u", millis);
                 timepart += msbuf;
             }
-            std::string rotated = dir + "/" + base + "_" + timepart + ".log";
-#           if __cplusplus >= 201703L
-            if (!fs::exists(rotated)) return rotated;
-            uint32_t idx = 1;
-            for (;; ++idx) {
-                std::string candidate = rotated.substr(0, rotated.size() - 4) + "." + std::to_string(idx) + ".log";
-                if (!fs::exists(candidate)) return candidate;
-            }
-#           else
-            auto file_exists = [](const std::string& path) {
-#               if defined(_WIN32)
-                std::ifstream f(utf8_to_ansi(path).c_str());
-#               else
-                std::ifstream f(path.c_str());
-#               endif
-                return f.good();
-            };
-            if (!file_exists(rotated)) return rotated;
-            uint32_t idx = 1;
-            for (;; ++idx) {
-                std::ostringstream oss;
-                oss << rotated.substr(0, rotated.size() - 4) << '.' << idx << ".log";
-                std::string candidate = oss.str();
-                if (!file_exists(candidate)) return candidate;
-            }
-#           endif
+            return base + "_" + timepart;
         }
 
         /// \brief Removes old log files based on the auto-delete days configuration.
@@ -1124,8 +1000,10 @@ namespace logit {
                 }
             }
 #           else
-            std::vector<std::string> file_list = get_list_files(get_directory_path());
+            const std::string directory = get_directory_path();
+            const auto file_list = get_list_files(directory);
             for (const auto& file_path : file_list) {
+                if (!is_direct_child_path(file_path, directory)) continue;
                 // Extract the file name
                 std::string filename = file_path.substr(file_path.find_last_of("/\\") + 1);
                 if (is_valid_log_filename(filename)) {
@@ -1147,12 +1025,17 @@ namespace logit {
         /// \return True if the filename matches the pattern, false otherwise.
         bool is_valid_log_filename(const std::string& filename) const {
             const std::string plain_name = strip_compression_suffix(filename);
-            static const std::regex current_pattern(R"(^\d{4}-\d{2}-\d{2}\.log$)");
-            static const std::regex sequence_pattern(R"(^\d{4}-\d{2}-\d{2}\.\d+\.log$)");
-            static const std::regex timestamp_pattern(R"(^\d{4}-\d{2}-\d{2}_\d{6}(\d{3})?(\.\d+)?\.log$)");
-            return std::regex_match(plain_name, current_pattern) ||
-                   std::regex_match(plain_name, sequence_pattern) ||
-                   std::regex_match(plain_name, timestamp_pattern);
+            // Pending writes can outlive static destructors before the registry's
+            // exit hook drains them. Keep these shared matchers alive until exit.
+            static const std::regex* const current_pattern =
+                new const std::regex(R"(^\d{4}-\d{2}-\d{2}\.log$)");
+            static const std::regex* const sequence_pattern =
+                new const std::regex(R"(^\d{4}-\d{2}-\d{2}\.\d+\.log$)");
+            static const std::regex* const timestamp_pattern =
+                new const std::regex(R"(^\d{4}-\d{2}-\d{2}_\d{6}(\d{3})?(\.\d+)?\.log$)");
+            return std::regex_match(plain_name, *current_pattern) ||
+                   std::regex_match(plain_name, *sequence_pattern) ||
+                   std::regex_match(plain_name, *timestamp_pattern);
         }
 
         /// \brief Extracts the date timestamp from the log filename.

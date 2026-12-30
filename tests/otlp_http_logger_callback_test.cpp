@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <future>
+#include <limits>
 #include <locale>
 #include <memory>
 #include <mutex>
@@ -229,6 +230,7 @@ void wait_for_retry() {
 
 void split_payload() {
     Collector collector;
+    collector.config.max_batch_size = (std::numeric_limits<std::size_t>::max)();
     collector.config.max_payload_bytes = 1024;
     collector.config.max_in_flight_requests = 8;
     Logger logger(collector.config);

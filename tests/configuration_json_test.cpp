@@ -111,6 +111,27 @@ void test_parsed_and_programmatic_json_use_schema_integer_types() {
     require(logit::materialize_configuration(document, materializer, plan, diagnostics));
 }
 
+void test_backend_integer_narrowing_is_rejected_after_parsing() {
+    const std::string input = R"json({
+        "schema_version": 1,
+        "loggers": [{
+            "id": "file",
+            "type": "file",
+            "backend": {"max_rotated_files": 4294967297}
+        }]
+    })json";
+    logit::ConfigurationDocument document;
+    logit::ConfigurationDiagnostics diagnostics;
+    require(logit::parse_configuration_json(input, document, diagnostics));
+    logit::ConfigurationPlan plan;
+    plan.schema_version = 77;
+    require(!logit::materialize_configuration(document, logit::BuiltinConfigurationMaterializer(),
+                                              plan, diagnostics));
+    require(diagnostics.has_code(logit::ConfigurationErrorCode::InvalidValue));
+    require(diagnostics.items()[0].path == "loggers[0].backend.max_rotated_files");
+    require(plan.schema_version == 77);
+}
+
 void test_frontend_rejects_invalid_input_atomically() {
     logit::ConfigurationDocument output;
     output.schema_version = 77;
@@ -194,6 +215,7 @@ int main() {
     test_valid_json_maps_and_materializes();
     test_nested_backend_values_are_preserved();
     test_parsed_and_programmatic_json_use_schema_integer_types();
+    test_backend_integer_narrowing_is_rejected_after_parsing();
     test_frontend_rejects_invalid_input_atomically();
     test_frontend_rejects_unknown_strategy_and_named_values();
     test_json_reaches_prepared_runtime_strategy();

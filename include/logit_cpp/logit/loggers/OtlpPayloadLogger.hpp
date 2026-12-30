@@ -14,6 +14,7 @@
 #include "otlp/OtlpJsonSerializer.hpp"
 #include "otlp/OtlpPayloadSplitter.hpp"
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
@@ -22,6 +23,7 @@
 #include <functional>
 #include <limits>
 #include <mutex>
+#include <stdexcept>
 #include <string>
 #include <thread>
 #include <vector>
@@ -55,6 +57,9 @@ namespace logit {
         explicit OtlpPayloadLogger(const Config& config)
             : m_config(config) {
             if (m_config.async) {
+                if (!m_config.max_queue_size || !m_config.max_batch_size) {
+                    throw std::invalid_argument("Async OTLP requires positive max_queue_size and max_batch_size");
+                }
                 m_worker = std::thread(&OtlpPayloadLogger::worker_loop, this);
             }
         }
@@ -243,7 +248,6 @@ namespace logit {
         void worker_loop() {
             while (true) {
                 std::vector<OtlpLogItem> batch;
-                batch.reserve(m_config.max_batch_size);
 
                 {
                     std::unique_lock<std::mutex> lock(m_mutex);
@@ -266,6 +270,8 @@ namespace logit {
 
                     m_idle = false;
 
+                    // The configured limit need not fit in a single allocation.
+                    batch.reserve((std::min)(m_config.max_batch_size, m_queue.size()));
                     while (!m_queue.empty() && batch.size() < m_config.max_batch_size) {
                         batch.push_back(m_queue.front());
                         m_queue.pop_front();

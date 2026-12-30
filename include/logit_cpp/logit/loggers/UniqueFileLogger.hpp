@@ -495,6 +495,8 @@ namespace logit {
 
         /// \brief Starts the logging process by initializing the directory and removing old logs.
         void start_logging() {
+            // Compile matchers before iostream/locale teardown, even for an empty directory.
+            is_valid_log_filename("2024-01-01_00-00-00-000-test.log");
             std::lock_guard<std::mutex> lock(m_mutex);
             try {
                 initialize_directory();
@@ -764,9 +766,10 @@ namespace logit {
         /// \param filename The filename to check.
         /// \return True if the filename matches the pattern, false otherwise.
         bool is_valid_log_filename(const std::string& filename) const {
-            static const std::regex pattern(
+            // Matchers must outlive static destruction while accepted writes drain.
+            static const std::regex* const pattern = new const std::regex(
                 R"(^(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}-\d{3})-[-_A-Za-z0-9]+\.log(\.gz|\.zst)?$)");
-            return std::regex_match(filename, pattern);
+            return std::regex_match(filename, *pattern);
         }
 
         /// \brief Extracts the date timestamp from the filename.

@@ -1,8 +1,10 @@
 #include <cstdio>
 #include <cstdlib>
 #include <functional>
+#include <limits>
 #include <map>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -93,11 +95,13 @@ struct RecordingBindingResolver : logit::ConfigurationBindingResolver {
 };
 
 struct PayloadBindingResolver : logit::ConfigurationBindingResolver {
+    bool empty_callback = false;
     bool resolve(const logit::ConfigurationMaterializedLogger& logger,
                  logit::ConfigurationBindingSet& bindings,
                  logit::ConfigurationDiagnostics&) const override {
         if (!logger.required_bindings.empty()) {
             std::function<void(std::string)> callback = [](std::string) {};
+            if (empty_callback) callback = nullptr;
             bindings.set("on_payload",
                          std::shared_ptr<std::function<void(std::string)>>(new std::function<void(std::string)>(callback)));
         }
@@ -108,6 +112,7 @@ struct PayloadBindingResolver : logit::ConfigurationBindingResolver {
 struct OptionalErrorBindingResolver : logit::ConfigurationBindingResolver {
     bool provide_error = false;
     bool provide_wrong_type = false;
+    bool provide_empty = false;
 
     bool resolve(const logit::ConfigurationMaterializedLogger&,
                  logit::ConfigurationBindingSet& bindings,
@@ -117,6 +122,7 @@ struct OptionalErrorBindingResolver : logit::ConfigurationBindingResolver {
                 bindings.set("on_error", std::shared_ptr<int>(new int(1)));
             } else {
                 std::function<void(const std::string&)> callback = [](const std::string&) {};
+                if (provide_empty) callback = nullptr;
                 bindings.set("on_error",
                              std::shared_ptr<std::function<void(const std::string&)>>(
                                  new std::function<void(const std::string&)>(callback)));
@@ -165,6 +171,113 @@ logit::ConfigurationDocument valid_document() {
     document.loggers.push_back(logger);
     return document;
 }
+
+void check_invalid_field(const std::string& type, const std::string& name,
+                         const logit::ConfigurationValue& value,
+                         logit::ConfigurationErrorCode code = logit::ConfigurationErrorCode::InvalidValue) {
+    auto doc = valid_document();
+    logit::ConfigurationLoggerSpec invalid;
+    invalid.id = "invalid";
+    invalid.type = type;
+    invalid.backend[name] = value;
+    doc.loggers.push_back(invalid);
+    logit::ConfigurationPlan plan;
+    plan.schema_version = 42;
+    logit::ConfigurationDiagnostics diagnostics;
+    require(!logit::materialize_configuration(doc, logit::BuiltinConfigurationMaterializer(), plan, diagnostics));
+    require(plan.schema_version == 42);
+    require(diagnostics.has_code(code));
+    require(diagnostics.items()[0].path == "loggers[1].backend." + name);
+}
+
+void test_backend_limits() {
+    using Value = logit::ConfigurationValue;
+    check_invalid_field("file", "max_rotated_files", Value::make_unsigned(4294967297ULL));
+    check_invalid_field("file", "seq_width", Value::make_unsigned(4294967296ULL));
+    check_invalid_field("file", "seq_width", Value::make_unsigned(2147483648ULL));
+    check_invalid_field("file", "auto_delete_days", Value::make_signed(-1));
+    check_invalid_field("unique_file", "auto_delete_days", Value::make_signed(2147483648LL));
+    check_invalid_field("file", "compress_level", Value::make_signed(-2147483649LL));
+#ifndef LOGIT_HAS_ZLIB
+    check_invalid_field("file", "compress", Value::make_string("gzip"),
+                        logit::ConfigurationErrorCode::UnavailableBackend);
+#ifdef LOGIT_WITH_OTLP
+    check_invalid_field("otlp_http", "compression", Value::make_string("gzip"),
+                        logit::ConfigurationErrorCode::UnavailableBackend);
+#endif
+#endif
+#ifndef LOGIT_HAS_ZSTD
+    check_invalid_field("file", "compress", Value::make_string("zstd"),
+                        logit::ConfigurationErrorCode::UnavailableBackend);
+#ifdef LOGIT_WITH_OTLP
+    check_invalid_field("otlp_http", "compression", Value::make_string("zstd"),
+                        logit::ConfigurationErrorCode::UnavailableBackend);
+#endif
+#endif
+#ifdef LOGIT_WITH_PROMETHEUS_SERVER
+    check_invalid_field("prometheus_http", "port", Value::make_unsigned(65536));
+#endif
+    auto document = valid_document();
+    document.loggers[0].backend["max_rotated_files"] =
+        Value::make_unsigned((std::numeric_limits<std::uint32_t>::max)());
+    logit::ConfigurationPlan plan;
+    logit::ConfigurationDiagnostics diagnostics;
+    require(logit::materialize_configuration(document, logit::BuiltinConfigurationMaterializer(), plan, diagnostics));
+    plan.loggers[0].backend["max_rotated_files"] = Value::make_unsigned(4294967297ULL);
+    std::vector<std::shared_ptr<logit::ILogger>> existing(1, std::make_shared<logit::MemoryLogger>());
+    const auto previous = existing.front();
+    require(!logit::instantiate_configuration(plan, RecordingBindingResolver(),
+             logit::BuiltinConfigurationLoggerFactory(), existing, diagnostics));
+    require(existing.size() == 1 && existing.front() == previous);
+    require(diagnostics.items()[0].path == "loggers[0].backend.max_rotated_files");
+    plan.loggers[0].backend["max_rotated_files"] = Value::make_unsigned(2);
+    plan.loggers[0].backend["seq_width"] = Value::make_unsigned(2147483648ULL);
+    require(!logit::instantiate_configuration(plan, RecordingBindingResolver(),
+             logit::BuiltinConfigurationLoggerFactory(), existing, diagnostics));
+    require(existing.size() == 1 && existing.front() == previous);
+    require(diagnostics.items()[0].path == "loggers[0].backend.seq_width");
+}
+
+#ifdef LOGIT_WITH_OTLP
+template<typename Backend>
+void check_otlp_limits(const std::string& type) {
+    for (const std::string& field : {std::string("max_batch_size"), std::string("max_queue_size")}) {
+        check_invalid_field(type, field, logit::ConfigurationValue::make_unsigned(0));
+        typename Backend::Config config;
+        config.drop_on_overflow = false;
+        if (field == "max_queue_size") config.max_queue_size = 0;
+        else config.max_batch_size = 0;
+        bool rejected = false;
+        try {
+            Backend backend(config);
+        } catch (const std::invalid_argument&) {
+            rejected = true;
+        }
+        require(rejected);
+        config.async = false;
+        Backend synchronous(config);
+        synchronous.shutdown();
+    }
+}
+#endif
+
+#if defined(LOGIT_WITH_PROMETHEUS) || defined(LOGIT_WITH_OTLP)
+void check_empty_callback(const std::string& type) {
+    auto doc = valid_document();
+    doc.loggers[0].backend.clear();
+    doc.loggers[0].type = type;
+    logit::ConfigurationDiagnostics diagnostics;
+    logit::ConfigurationPlan plan;
+    require(logit::materialize_configuration(doc, logit::BuiltinConfigurationMaterializer(), plan, diagnostics));
+    PayloadBindingResolver resolver;
+    resolver.empty_callback = true;
+    logit::ConfigurationPreparedSet prepared;
+    require(!logit::prepare_configuration(plan, resolver, logit::BuiltinConfigurationLoggerFactory(),
+                                         prepared, diagnostics));
+    require(diagnostics.has_code(logit::ConfigurationErrorCode::MissingProgrammaticBinding));
+    require(diagnostics.items()[0].path == "loggers[0].binding.on_payload");
+}
+#endif
 
 void test_validation_and_materialization() {
     const logit::ConfigurationDocument document = valid_document();
@@ -707,6 +820,13 @@ void test_builtin_runtime_factory_supports_payload_backends() {
         require(loggers.size() == 1);
         require(loggers[0] == sentinel);
 
+        optional_resolver.provide_wrong_type = false;
+        optional_resolver.provide_empty = true;
+        require(!logit::instantiate_configuration(plan, optional_resolver, factory, loggers, diagnostics));
+        require(diagnostics.has_code(logit::ConfigurationErrorCode::InstantiationFailed));
+        require(diagnostics.items()[0].path == "loggers[0].binding.on_error");
+        require(loggers.size() == 1 && loggers[0] == sentinel);
+
         std::remove(path.c_str());
         std::remove((path + "-lck").c_str());
     }
@@ -823,6 +943,15 @@ void test_builtin_runtime_factory_supports_payload_backends() {
 } // namespace
 
 int main() {
+    test_backend_limits();
+#ifdef LOGIT_WITH_OTLP
+    check_otlp_limits<logit::OtlpPayloadLogger>("otlp_payload");
+    check_otlp_limits<logit::OtlpHttpLogger>("otlp_http");
+    check_empty_callback("otlp_payload");
+#endif
+#ifdef LOGIT_WITH_PROMETHEUS
+    check_empty_callback("prometheus_payload");
+#endif
     test_validation_and_materialization();
     test_structural_diagnostics();
     test_nested_values_are_representable();

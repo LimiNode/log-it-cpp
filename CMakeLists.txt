@@ -21,7 +21,7 @@ option(LOGIT_WITH_WIN_EVENT_LOG "Enable Windows Event Log backend" ON)
 if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
     option(LOGIT_EMSCRIPTEN "Build for Emscripten" ON)
 endif()
-option(LOGIT_FORCE_ASYNC_OFF "Force disable async logging" OFF)
+option(LOGIT_FORCE_ASYNC_OFF "Define LOGIT_DEFAULT_ASYNC_OFF (native backends still use Config::async)" OFF)
 option(LOGIT_USE_MPSC_RING "Enable lock-free TaskExecutor queue" ON)
 
 if(NOT DEFINED CMAKE_CXX_STANDARD)

@@ -93,6 +93,12 @@ are split at `max_payload_bytes`; each chunk is delivered independently. The
 logger does not retry callback failures, but counts them in
 `LoggerParam::FailedExportCount`.
 
+Both `OtlpHttpLogger` and `OtlpPayloadLogger` require `max_queue_size > 0`
+and `max_batch_size > 0` when `async = true`. Zero does not mean unlimited.
+The constructors throw `std::invalid_argument` before starting a worker;
+configuration materialization reports the offending backend field instead.
+Synchronous delivery does not use either limit.
+
 ## Export model
 
 The backend sends OTLP/HTTP JSON requests:

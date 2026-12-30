@@ -95,10 +95,10 @@ namespace logit {
                     m_worker = std::thread(&MdbxLogger::worker_loop, this);
                 }
             } catch (const std::exception& e) {
-                report_init_error(std::string("MdbxLogger initialization error: ") + e.what());
+                report_error("MdbxLogger initialization error", e.what());
                 throw;
             } catch (...) {
-                report_init_error("MdbxLogger initialization error");
+                report_error("MdbxLogger initialization error");
                 throw;
             }
         }
@@ -599,13 +599,9 @@ namespace logit {
                     try {
                         cb(snapshot);
                     } catch (const std::exception& e) {
-                        if (m_config.on_error) {
-                            m_config.on_error(std::string("MdbxLogger callback error: ") + e.what());
-                        }
+                        report_error("MdbxLogger callback error", e.what());
                     } catch (...) {
-                        if (m_config.on_error) {
-                            m_config.on_error("MdbxLogger callback error");
-                        }
+                        report_error("MdbxLogger callback error");
                     }
                 }
             }
@@ -831,11 +827,14 @@ namespace logit {
             }
         }
 
-        void report_init_error(const std::string& message) const noexcept {
+        void report_error(const char* message, const char* reason = nullptr) const {
             if (m_config.on_error) {
                 try {
-                    m_config.on_error(message);
+                    std::string text(message);
+                    if (reason) text.append(": ").append(reason);
+                    m_config.on_error(text);
                 } catch (...) {
+                    // A secondary failure must not mask the error or stop the worker.
                 }
             }
         }
@@ -919,7 +918,6 @@ namespace logit {
         void worker_loop() {
             while (true) {
                 std::vector<MdbxLogItem> batch;
-                batch.reserve(m_config.max_batch_size);
 
                 {
                     std::unique_lock<std::mutex> lock(m_mutex);
@@ -939,6 +937,7 @@ namespace logit {
                     }
 
                     m_idle = false;
+                    batch.reserve((std::min)(m_config.max_batch_size, m_queue.size()));
                     while (!m_queue.empty() && batch.size() < m_config.max_batch_size) {
                         batch.push_back(std::move(m_queue.front()));
                         m_queue.pop_front();
@@ -972,15 +971,11 @@ namespace logit {
                 txn.commit();
             } catch (const std::exception& e) {
                 m_failed_writes.fetch_add(1, std::memory_order_acq_rel);
-                if (m_config.on_error) {
-                    m_config.on_error(std::string("MdbxLogger write error: ") + e.what());
-                }
+                report_error("MdbxLogger write error", e.what());
                 return;
             } catch (...) {
                 m_failed_writes.fetch_add(1, std::memory_order_acq_rel);
-                if (m_config.on_error) {
-                    m_config.on_error("MdbxLogger write error");
-                }
+                report_error("MdbxLogger write error");
                 return;
             }
 

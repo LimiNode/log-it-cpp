@@ -36,7 +36,8 @@ From `CMakeLists.txt` and `README.md`, the most relevant toggles are:
   system packages are missing.
 - `LOGIT_WITH_SYSLOG` - enable the POSIX syslog backend on supported targets.
 - `LOGIT_WITH_WIN_EVENT_LOG` - enable the Windows Event Log backend on Windows.
-- `LOGIT_FORCE_ASYNC_OFF` - force synchronous logging.
+- `LOGIT_FORCE_ASYNC_OFF` - defines `LOGIT_DEFAULT_ASYNC_OFF`; native tests
+  requiring synchronous delivery must still set `Config::async = false`.
 - `LOGIT_USE_MPSC_RING` - enable the lock-free task queue.
 
 When zlib, zstd, kurlyk, or mdbx-containers are supplied from submodules,

@@ -10,6 +10,7 @@
 #include <cassert>
 #include <cstdio>
 #include <iostream>
+#include <limits>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -738,34 +739,39 @@ void test_callback_order() {
     cleanup_db(path);
 }
 
-void test_callback_exception_safe() {
+void test_callback_exception_safe(bool async) {
     const std::string path = make_db_path("cb_ex");
     cleanup_db(path);
 
     {
         logit::MdbxLogger::Config config;
         config.path = path;
-        config.async = false;
+        config.async = async;
+        config.max_batch_size = (std::numeric_limits<std::size_t>::max)();
         std::vector<std::string> errors;
         config.on_error = [&errors](const std::string& msg) {
             errors.push_back(msg);
+            throw std::runtime_error("error handler failed");
         };
 
         logit::MdbxLogger logger(config);
-        bool second_called = false;
+        int delivered = 0;
 
         logger.add_log_callback(
             [](const logit::LogRecordSnapshot&) {
                 throw std::runtime_error("boom");
             });
         logger.add_log_callback(
-            [&second_called](const logit::LogRecordSnapshot&) {
-                second_called = true;
+            [&delivered](const logit::LogRecordSnapshot&) {
+                ++delivered;
             });
 
         logger.log(make_record(logit::LogLevel::LOG_LVL_INFO, 10000, 100), "ok");
-        assert(second_called);
-        assert(!errors.empty());
+        logger.wait();
+        logger.log(make_record(logit::LogLevel::LOG_LVL_INFO, 10001, 101), "next");
+        logger.wait();
+        assert(delivered == 2);
+        assert(errors.size() == 2);
 
         logger.shutdown();
     }
@@ -794,7 +800,8 @@ int main() {
     test_callback_sync();
     test_callback_async();
     test_callback_order();
-    test_callback_exception_safe();
+    test_callback_exception_safe(false);
+    test_callback_exception_safe(true);
     std::cout << "PASS: mdbx_logger_test" << std::endl;
     return 0;
 }

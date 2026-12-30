@@ -95,22 +95,22 @@ namespace logit { namespace detail {
         std::ifstream in(src.c_str(), std::ios::binary);
         if (!in) return false;
 
+        std::vector<char> buf(256 * 1024);
         char mode[8] = "wb6";
         mode[2] = char('0' + clamp_level(level, 1, 9));
         gzFile out = gzopen(dst_tmp.c_str(), mode);
         if (!out) return false;
         gzbuffer(out, 256 * 1024);
 
-        std::vector<char> buf(256 * 1024);
         while (in) {
             in.read(&buf[0], buf.size());
             std::streamsize got = in.gcount();
             if (got > 0) {
                 int written = gzwrite(out, &buf[0], static_cast<unsigned>(got));
-                if (written == 0) { gzclose(out); return false; }
+                if (written != got) { gzclose(out); return false; }
             }
         }
-        return gzclose(out) == Z_OK;
+        return gzclose(out) == Z_OK && in.eof() && !in.bad();
 #       else
         (void)src; (void)dst_tmp; (void)level; return false;
 #       endif
@@ -129,16 +129,16 @@ namespace logit { namespace detail {
         std::ofstream out(dst_tmp.c_str(), std::ios::binary | std::ios::trunc);
         if (!in || !out) return false;
 
+        const size_t inChunk  = ZSTD_CStreamInSize();
+        const size_t outChunk = ZSTD_CStreamOutSize();
+        std::vector<char> inBuf(inChunk), outBuf(outChunk);
         ZSTD_CCtx* cctx = ZSTD_createCCtx();
         if (!cctx) return false;
         ZSTD_CCtx_setParameter(cctx, ZSTD_c_compressionLevel, clamp_level(level, 1, 19));
 
-        const size_t inChunk  = ZSTD_CStreamInSize();
-        const size_t outChunk = ZSTD_CStreamOutSize();
-        std::vector<char> inBuf(inChunk), outBuf(outChunk);
-
         for (;;) {
             in.read(&inBuf[0], inBuf.size());
+            if (in.bad() || (in.fail() && !in.eof())) { ZSTD_freeCCtx(cctx); return false; }
             size_t rd = static_cast<size_t>(in.gcount());
             ZSTD_inBuffer zin  = { &inBuf[0], rd, 0 };
             const int last = in.eof() ? 1 : 0;
@@ -153,7 +153,7 @@ namespace logit { namespace detail {
                 if (!out) { ZSTD_freeCCtx(cctx); return false; }
                 if (last && ret == 0 && zin.pos == zin.size) {
                     ZSTD_freeCCtx(cctx);
-                    out.flush();
+                    out.close();
                     return out.good();
                 }
                 if (!last && zin.pos == zin.size) break;
@@ -241,7 +241,11 @@ namespace logit { namespace detail {
                 m_busy = true;
             }
 
-            compress_file(m_type, src, m_level, m_external_cmd);
+            try {
+                compress_file(m_type, src, m_level, m_external_cmd);
+            } catch (...) {
+                // Leave the original archive in place and release waiters below.
+            }
 
             {
                 std::lock_guard<std::mutex> lk(m_mx);
