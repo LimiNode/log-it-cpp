@@ -43,6 +43,7 @@ else()
         file_logger_rotation_naming_timestamp_ms_test.cpp
         file_logger_rotation_naming_timestamp_retention_test.cpp
         file_logger_rotation_naming_timestamp_test.cpp
+        file_logger_rotation_history_test.cpp
         file_logger_rotation_test.cpp
         file_logger_test.cpp
         file_logger_set_queue_config_test.cpp
@@ -196,6 +197,14 @@ else()
             endif()
         endif()
     endforeach()
+
+    add_executable(file_logger_exit_test file_logger_exit_test.cpp)
+    target_link_libraries(file_logger_exit_test PRIVATE log-it-cpp)
+    add_test(NAME file_logger_exit_test COMMAND ${CMAKE_COMMAND}
+             -DWRITER=$<TARGET_FILE:file_logger_exit_test>
+             -P "${CMAKE_CURRENT_SOURCE_DIR}/file_logger_exit_test.cmake")
+    set_tests_properties(file_logger_exit_test file_logger_rotation_history_test
+                         PROPERTIES TIMEOUT 30)
 
     add_executable(configuration_registration_shutdown_test configuration_registration_shutdown_test.cpp)
     target_link_libraries(configuration_registration_shutdown_test PRIVATE log-it-cpp)
