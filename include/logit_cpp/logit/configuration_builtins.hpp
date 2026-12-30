@@ -204,6 +204,43 @@ namespace logit {
             return false;
         }
 
+        template<typename T>
+        static bool validate_integer(const ConfigurationLoggerSpec& logger,
+                                     const char* name, ConfigurationDiagnostics& diagnostics,
+                                     T minimum = (std::numeric_limits<T>::min)()) {
+            const auto it = logger.backend.find(name);
+            if (it == logger.backend.end()) return true;
+            T value = 0;
+            if (configuration_detail::read_integer(it->second, value) && value >= minimum) return true;
+            diagnostics.add(ConfigurationErrorCode::InvalidValue,
+                            std::string("backend.") + name,
+                            "Integer has an invalid type or is outside the supported range");
+            return false;
+        }
+
+        static bool validate_codec(const ConfigurationLoggerSpec& logger, const char* name,
+                                   ConfigurationDiagnostics& diagnostics) {
+            const auto it = logger.backend.find(name);
+            std::string value;
+            if (it == logger.backend.end() || !it->second.get_string(value)) return true;
+#if !defined(LOGIT_HAS_ZLIB)
+            if (value == "gzip") {
+                diagnostics.add(ConfigurationErrorCode::UnavailableBackend,
+                                std::string("backend.") + name, "gzip is unavailable in this build");
+                return false;
+            }
+#endif
+#if !defined(LOGIT_HAS_ZSTD)
+            if (value == "zstd") {
+                diagnostics.add(ConfigurationErrorCode::UnavailableBackend,
+                                std::string("backend.") + name, "zstd is unavailable in this build");
+                return false;
+            }
+#endif
+            (void)diagnostics;
+            return true;
+        }
+
         static bool validate_common_types(const ConfigurationLoggerSpec& logger,
                                           ConfigurationDiagnostics& diagnostics) {
             bool valid = true;
@@ -211,8 +248,7 @@ namespace logit {
                                   diagnostics) && valid;
             valid = validate_type(logger, "use_dedicated_executor",
                                   ConfigurationValue::Type::Boolean, diagnostics) && valid;
-            valid = validate_type(logger, "queue_capacity",
-                                  ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
+            valid = validate_integer<std::size_t>(logger, "queue_capacity", diagnostics) && valid;
             valid = validate_type(logger, "queue_policy", ConfigurationValue::Type::String,
                                   diagnostics) && valid;
             return valid;
@@ -223,31 +259,26 @@ namespace logit {
             bool valid = true;
             valid = validate_type(logger, "directory", ConfigurationValue::Type::String,
                                   diagnostics) && valid;
-            valid = validate_type(logger, "auto_delete_days", ConfigurationValue::Type::SignedInteger,
-                                  diagnostics) && valid;
-            valid = validate_type(logger, "max_file_size_bytes",
-                                  ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "max_rotated_files",
-                                  ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
+            valid = validate_integer<int>(logger, "auto_delete_days", diagnostics, 0) && valid;
+            valid = validate_integer<std::uint64_t>(logger, "max_file_size_bytes", diagnostics) && valid;
+            valid = validate_integer<std::uint32_t>(logger, "max_rotated_files", diagnostics) && valid;
             valid = validate_type(logger, "compress", ConfigurationValue::Type::String,
                                   diagnostics) && valid;
-            valid = validate_type(logger, "compress_level", ConfigurationValue::Type::SignedInteger,
-                                  diagnostics) && valid;
+            valid = validate_integer<int>(logger, "compress_level", diagnostics) && valid;
             valid = validate_type(logger, "compress_async", ConfigurationValue::Type::Boolean,
                                   diagnostics) && valid;
             valid = validate_type(logger, "external_cmd", ConfigurationValue::Type::String,
                                   diagnostics) && valid;
             valid = validate_type(logger, "naming", ConfigurationValue::Type::String,
                                   diagnostics) && valid;
-            valid = validate_type(logger, "seq_width", ConfigurationValue::Type::UnsignedInteger,
-                                  diagnostics) && valid;
+            valid = validate_integer<std::uint32_t>(logger, "seq_width", diagnostics) && valid;
             valid = validate_enum(logger, "compress", "none", "gzip", "zstd", "external_cmd",
                                   diagnostics) && valid;
+            valid = validate_codec(logger, "compress", diagnostics) && valid;
             valid = validate_enum(logger, "naming", "sequence", "timestamp", "timestamp_ms",
                                   diagnostics) && valid;
             if (logger.type == "unique_file") {
-                valid = validate_type(logger, "hash_length", ConfigurationValue::Type::UnsignedInteger,
-                                      diagnostics) && valid;
+                valid = validate_integer<std::size_t>(logger, "hash_length", diagnostics) && valid;
             }
             return valid;
         }
@@ -255,12 +286,9 @@ namespace logit {
         static bool validate_memory_types(const ConfigurationLoggerSpec& logger,
                                           ConfigurationDiagnostics& diagnostics) {
             bool valid = true;
-            valid = validate_type(logger, "max_records", ConfigurationValue::Type::UnsignedInteger,
-                                  diagnostics) && valid;
-            valid = validate_type(logger, "max_bytes", ConfigurationValue::Type::UnsignedInteger,
-                                  diagnostics) && valid;
-            valid = validate_type(logger, "max_age_ms", ConfigurationValue::Type::SignedInteger,
-                                  diagnostics) && valid;
+            valid = validate_integer<std::size_t>(logger, "max_records", diagnostics) && valid;
+            valid = validate_integer<std::size_t>(logger, "max_bytes", diagnostics) && valid;
+            valid = validate_integer<std::int64_t>(logger, "max_age_ms", diagnostics) && valid;
             return valid;
         }
 
@@ -269,69 +297,49 @@ namespace logit {
             bool valid = true;
             valid = validate_type(logger, "path", ConfigurationValue::Type::String, diagnostics) && valid;
             valid = validate_type(logger, "app_name", ConfigurationValue::Type::String, diagnostics) && valid;
-            valid = validate_type(logger, "session_id", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
+            valid = validate_integer<std::uint64_t>(logger, "session_id", diagnostics) && valid;
             valid = validate_type(logger, "async", ConfigurationValue::Type::Boolean, diagnostics) && valid;
             valid = validate_type(logger, "drop_on_overflow", ConfigurationValue::Type::Boolean, diagnostics) && valid;
-            valid = validate_type(logger, "max_queue_size", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "max_batch_size", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "flush_interval_ms", ConfigurationValue::Type::SignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "large_payload_threshold", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "payload_preview_size", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
+            valid = validate_integer<std::size_t>(logger, "max_queue_size", diagnostics) && valid;
+            valid = validate_integer<std::size_t>(logger, "max_batch_size", diagnostics) && valid;
+            valid = validate_integer<int>(logger, "flush_interval_ms", diagnostics) && valid;
+            valid = validate_integer<std::size_t>(logger, "large_payload_threshold", diagnostics) && valid;
+            valid = validate_integer<std::size_t>(logger, "payload_preview_size", diagnostics) && valid;
             valid = validate_type(logger, "store_large_payloads_separately", ConfigurationValue::Type::Boolean, diagnostics) && valid;
             valid = validate_type(logger, "payload_compression", ConfigurationValue::Type::String, diagnostics) && valid;
-            valid = validate_type(logger, "payload_compression_level", ConfigurationValue::Type::SignedInteger, diagnostics) && valid;
+            valid = validate_integer<int>(logger, "payload_compression_level", diagnostics) && valid;
             valid = validate_enum(logger, "payload_compression", "none", "gzip", "zstd",
                                   diagnostics) && valid;
-            ConfigurationFieldMap::const_iterator compression = logger.backend.find("payload_compression");
-            if (compression != logger.backend.end()) {
-                std::string value;
-                if (compression->second.get_string(value)) {
-#if !defined(LOGIT_HAS_ZLIB)
-                    if (value == "gzip") {
-                        diagnostics.add(ConfigurationErrorCode::UnavailableBackend,
-                                        "backend.payload_compression",
-                                        "MDBX gzip payload compression is unavailable in this build");
-                        valid = false;
-                    }
-#endif
-#if !defined(LOGIT_HAS_ZSTD)
-                    if (value == "zstd") {
-                        diagnostics.add(ConfigurationErrorCode::UnavailableBackend,
-                                        "backend.payload_compression",
-                                        "MDBX zstd payload compression is unavailable in this build");
-                        valid = false;
-                    }
-#endif
-                }
-            }
-            return valid;
+            return validate_codec(logger, "payload_compression", diagnostics) && valid;
         }
 
         static bool validate_otlp_types(const ConfigurationLoggerSpec& logger,
                                         ConfigurationDiagnostics& diagnostics) {
             bool valid = true;
             valid = validate_otlp_format(logger, diagnostics) && valid;
+            bool async = true;
+            const auto async_field = logger.backend.find("async");
+            if (async_field != logger.backend.end()) async_field->second.get_boolean(async);
+            const std::size_t minimum = async ? 1 : 0;
             valid = validate_type(logger, "host", ConfigurationValue::Type::String, diagnostics) && valid;
             valid = validate_type(logger, "path", ConfigurationValue::Type::String, diagnostics) && valid;
-            valid = validate_type(logger, "max_queue_size", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "max_batch_size", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "max_in_flight_requests", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "export_interval_ms",
-                                  logger.type == "otlp_payload"
-                                      ? ConfigurationValue::Type::UnsignedInteger
-                                      : ConfigurationValue::Type::SignedInteger,
-                                  diagnostics) && valid;
-            valid = validate_type(logger, "request_timeout_sec", ConfigurationValue::Type::SignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "retry_attempts", ConfigurationValue::Type::SignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "retry_delay_ms", ConfigurationValue::Type::SignedInteger, diagnostics) && valid;
-            valid = validate_type(logger, "max_payload_bytes", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
+            valid = validate_integer<std::size_t>(logger, "max_queue_size", diagnostics, minimum) && valid;
+            valid = validate_integer<std::size_t>(logger, "max_batch_size", diagnostics, minimum) && valid;
+            valid = validate_integer<std::size_t>(logger, "max_in_flight_requests", diagnostics) && valid;
+            valid = (logger.type == "otlp_payload"
+                ? validate_integer<unsigned>(logger, "export_interval_ms", diagnostics)
+                : validate_integer<int>(logger, "export_interval_ms", diagnostics)) && valid;
+            valid = validate_integer<int>(logger, "request_timeout_sec", diagnostics) && valid;
+            valid = validate_integer<long>(logger, "retry_attempts", diagnostics) && valid;
+            valid = validate_integer<long>(logger, "retry_delay_ms", diagnostics) && valid;
+            valid = validate_integer<std::size_t>(logger, "max_payload_bytes", diagnostics) && valid;
             valid = validate_type(logger, "compression", ConfigurationValue::Type::String, diagnostics) && valid;
-            valid = validate_type(logger, "compression_level", ConfigurationValue::Type::SignedInteger, diagnostics) && valid;
+            valid = validate_integer<int>(logger, "compression_level", diagnostics) && valid;
             valid = validate_type(logger, "drop_on_overflow", ConfigurationValue::Type::Boolean, diagnostics) && valid;
             valid = validate_type(logger, "async", ConfigurationValue::Type::Boolean, diagnostics) && valid;
             valid = validate_type(logger, "cancel_on_shutdown", ConfigurationValue::Type::Boolean, diagnostics) && valid;
             valid = validate_enum(logger, "compression", "none", "gzip", "zstd", diagnostics) && valid;
-            return valid;
+            return validate_codec(logger, "compression", diagnostics) && valid;
         }
 
         static bool validate_enum(const ConfigurationLoggerSpec& logger, const char* name,
@@ -371,7 +379,7 @@ namespace logit {
             bool valid = validate_prometheus_format(logger, diagnostics);
             if (logger.type == "prometheus_http") {
                 valid = validate_type(logger, "address", ConfigurationValue::Type::String, diagnostics) && valid;
-                valid = validate_type(logger, "port", ConfigurationValue::Type::UnsignedInteger, diagnostics) && valid;
+                valid = validate_integer<unsigned short>(logger, "port", diagnostics) && valid;
                 valid = validate_type(logger, "path", ConfigurationValue::Type::String, diagnostics) && valid;
                 valid = validate_type(logger, "health_path", ConfigurationValue::Type::String, diagnostics) && valid;
                 valid = validate_type(logger, "enable_health_endpoint", ConfigurationValue::Type::Boolean, diagnostics) && valid;

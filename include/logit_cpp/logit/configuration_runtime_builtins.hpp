@@ -41,30 +41,17 @@ namespace configuration_runtime_detail {
         return true;
     }
 
-    inline bool read_unsigned(const ConfigurationMaterializedLogger& logger,
-                              const char* name, std::uint64_t& value,
-                              ConfigurationDiagnostics& diagnostics) {
-        ConfigurationFieldMap::const_iterator it = logger.backend.find(name);
-        if (it == logger.backend.end() || !it->second.get_unsigned(value)) {
-            diagnostics.add(ConfigurationErrorCode::InvalidValue,
-                            std::string("backend.") + name,
-                            "Materialized field must be an unsigned integer");
-            return false;
-        }
-        return true;
-    }
-
-    inline bool read_signed(const ConfigurationMaterializedLogger& logger,
-                            const char* name, std::int64_t& value,
-                            ConfigurationDiagnostics& diagnostics) {
-        ConfigurationFieldMap::const_iterator it = logger.backend.find(name);
-        if (it == logger.backend.end() || !it->second.get_signed(value)) {
-            diagnostics.add(ConfigurationErrorCode::InvalidValue,
-                            std::string("backend.") + name,
-                            "Materialized field must be a signed integer");
-            return false;
-        }
-        return true;
+    template<typename T>
+    bool read_integer(const ConfigurationMaterializedLogger& logger,
+                      const char* name, T& value,
+                      ConfigurationDiagnostics& diagnostics) {
+        const auto it = logger.backend.find(name);
+        if (it != logger.backend.end() &&
+            configuration_detail::read_integer(it->second, value)) return true;
+        diagnostics.add(ConfigurationErrorCode::InvalidValue,
+                        std::string("backend.") + name,
+                        "Materialized integer is missing, incorrectly typed or out of range");
+        return false;
     }
 
     inline bool read_object(const ConfigurationMaterializedLogger& logger,
@@ -128,20 +115,12 @@ namespace configuration_runtime_detail {
                                  ConfigurationDiagnostics& diagnostics) {
         bool valid = true;
         std::string string_value;
-        std::uint64_t unsigned_value = 0;
-        std::int64_t signed_value = 0;
         QueuePolicy queue_policy = QueuePolicy::Block;
         valid = read_string(logger, "directory", config.directory, diagnostics) && valid;
         valid = read_bool(logger, "async", config.async, diagnostics) && valid;
-        if (read_signed(logger, "auto_delete_days", signed_value, diagnostics))
-            config.auto_delete_days = static_cast<int>(signed_value);
-        else valid = false;
-        if (read_unsigned(logger, "max_file_size_bytes", unsigned_value, diagnostics))
-            config.max_file_size_bytes = unsigned_value;
-        else valid = false;
-        if (read_unsigned(logger, "max_rotated_files", unsigned_value, diagnostics))
-            config.max_rotated_files = static_cast<std::uint32_t>(unsigned_value);
-        else valid = false;
+        valid = read_integer(logger, "auto_delete_days", config.auto_delete_days, diagnostics) && valid;
+        valid = read_integer(logger, "max_file_size_bytes", config.max_file_size_bytes, diagnostics) && valid;
+        valid = read_integer(logger, "max_rotated_files", config.max_rotated_files, diagnostics) && valid;
         if (read_string(logger, "compress", string_value, diagnostics)) {
             if (string_value == "none") config.compress = CompressType::NONE;
             else if (string_value == "gzip") config.compress = CompressType::GZIP;
@@ -149,7 +128,7 @@ namespace configuration_runtime_detail {
             else if (string_value == "external_cmd") config.compress = CompressType::EXTERNAL_CMD;
             else { diagnostics.add(ConfigurationErrorCode::InvalidValue, "backend.compress", "Unknown compression"); valid = false; }
         } else valid = false;
-        if (read_signed(logger, "compress_level", signed_value, diagnostics)) config.compress_level = static_cast<int>(signed_value); else valid = false;
+        valid = read_integer(logger, "compress_level", config.compress_level, diagnostics) && valid;
         valid = read_bool(logger, "compress_async", config.compress_async, diagnostics) && valid;
         valid = read_string(logger, "external_cmd", config.external_cmd, diagnostics) && valid;
         if (read_string(logger, "naming", string_value, diagnostics)) {
@@ -158,9 +137,9 @@ namespace configuration_runtime_detail {
             else if (string_value == "timestamp_ms") config.naming = RotationNaming::TimestampMs;
             else { diagnostics.add(ConfigurationErrorCode::InvalidValue, "backend.naming", "Unknown rotation naming"); valid = false; }
         } else valid = false;
-        if (read_unsigned(logger, "seq_width", unsigned_value, diagnostics)) config.seq_width = static_cast<std::uint32_t>(unsigned_value); else valid = false;
+        valid = read_integer(logger, "seq_width", config.seq_width, diagnostics) && valid;
         valid = read_bool(logger, "use_dedicated_executor", config.use_dedicated_executor, diagnostics) && valid;
-        if (read_unsigned(logger, "queue_capacity", unsigned_value, diagnostics)) config.queue_capacity = static_cast<std::size_t>(unsigned_value); else valid = false;
+        valid = read_integer(logger, "queue_capacity", config.queue_capacity, diagnostics) && valid;
         valid = read_queue_policy(logger, queue_policy, diagnostics) && valid;
         config.queue_policy = queue_policy;
         return valid;
@@ -170,15 +149,13 @@ namespace configuration_runtime_detail {
                                         UniqueFileLogger::Config& config,
                                         ConfigurationDiagnostics& diagnostics) {
         bool valid = true;
-        std::uint64_t unsigned_value = 0;
-        std::int64_t signed_value = 0;
         QueuePolicy queue_policy = QueuePolicy::Block;
         valid = read_string(logger, "directory", config.directory, diagnostics) && valid;
         valid = read_bool(logger, "async", config.async, diagnostics) && valid;
-        if (read_signed(logger, "auto_delete_days", signed_value, diagnostics)) config.auto_delete_days = static_cast<int>(signed_value); else valid = false;
-        if (read_unsigned(logger, "hash_length", unsigned_value, diagnostics)) config.hash_length = static_cast<std::size_t>(unsigned_value); else valid = false;
+        valid = read_integer(logger, "auto_delete_days", config.auto_delete_days, diagnostics) && valid;
+        valid = read_integer(logger, "hash_length", config.hash_length, diagnostics) && valid;
         valid = read_bool(logger, "use_dedicated_executor", config.use_dedicated_executor, diagnostics) && valid;
-        if (read_unsigned(logger, "queue_capacity", unsigned_value, diagnostics)) config.queue_capacity = static_cast<std::size_t>(unsigned_value); else valid = false;
+        valid = read_integer(logger, "queue_capacity", config.queue_capacity, diagnostics) && valid;
         valid = read_queue_policy(logger, queue_policy, diagnostics) && valid;
         config.queue_policy = queue_policy;
         return valid;
@@ -188,11 +165,9 @@ namespace configuration_runtime_detail {
                                    MemoryLogger::Config& config,
                                    ConfigurationDiagnostics& diagnostics) {
         bool valid = true;
-        std::uint64_t unsigned_value = 0;
-        std::int64_t signed_value = 0;
-        if (read_unsigned(logger, "max_records", unsigned_value, diagnostics)) config.max_records = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_unsigned(logger, "max_bytes", unsigned_value, diagnostics)) config.max_bytes = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_signed(logger, "max_age_ms", signed_value, diagnostics)) config.max_age_ms = signed_value; else valid = false;
+        valid = read_integer(logger, "max_records", config.max_records, diagnostics) && valid;
+        valid = read_integer(logger, "max_bytes", config.max_bytes, diagnostics) && valid;
+        valid = read_integer(logger, "max_age_ms", config.max_age_ms, diagnostics) && valid;
         return valid;
     }
 
@@ -202,19 +177,17 @@ namespace configuration_runtime_detail {
                                  MdbxLogger::Config& config,
                                  ConfigurationDiagnostics& diagnostics) {
         bool valid = true;
-        std::uint64_t unsigned_value = 0;
-        std::int64_t signed_value = 0;
         std::string compression;
         valid = read_string(logger, "path", config.path, diagnostics) && valid;
         valid = read_string(logger, "app_name", config.app_name, diagnostics) && valid;
-        if (read_unsigned(logger, "session_id", unsigned_value, diagnostics)) config.session_id = unsigned_value; else valid = false;
+        valid = read_integer(logger, "session_id", config.session_id, diagnostics) && valid;
         valid = read_bool(logger, "async", config.async, diagnostics) && valid;
         valid = read_bool(logger, "drop_on_overflow", config.drop_on_overflow, diagnostics) && valid;
-        if (read_unsigned(logger, "max_queue_size", unsigned_value, diagnostics)) config.max_queue_size = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_unsigned(logger, "max_batch_size", unsigned_value, diagnostics)) config.max_batch_size = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_signed(logger, "flush_interval_ms", signed_value, diagnostics)) config.flush_interval_ms = static_cast<int>(signed_value); else valid = false;
-        if (read_unsigned(logger, "large_payload_threshold", unsigned_value, diagnostics)) config.large_payload_threshold = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_unsigned(logger, "payload_preview_size", unsigned_value, diagnostics)) config.payload_preview_size = static_cast<std::size_t>(unsigned_value); else valid = false;
+        valid = read_integer(logger, "max_queue_size", config.max_queue_size, diagnostics) && valid;
+        valid = read_integer(logger, "max_batch_size", config.max_batch_size, diagnostics) && valid;
+        valid = read_integer(logger, "flush_interval_ms", config.flush_interval_ms, diagnostics) && valid;
+        valid = read_integer(logger, "large_payload_threshold", config.large_payload_threshold, diagnostics) && valid;
+        valid = read_integer(logger, "payload_preview_size", config.payload_preview_size, diagnostics) && valid;
         valid = read_bool(logger, "store_large_payloads_separately", config.store_large_payloads_separately, diagnostics) && valid;
         if (read_string(logger, "payload_compression", compression, diagnostics)) {
             if (compression == "none") config.payload_compression = MdbxPayloadCompression::None;
@@ -229,14 +202,14 @@ namespace configuration_runtime_detail {
         } else {
             valid = false;
         }
-        if (read_signed(logger, "payload_compression_level", signed_value, diagnostics)) config.payload_compression_level = static_cast<int>(signed_value); else valid = false;
+        valid = read_integer(logger, "payload_compression_level", config.payload_compression_level, diagnostics) && valid;
         if (bindings.contains_name("on_error")) {
             std::shared_ptr<std::function<void(const std::string&)> > callback =
                 bindings.get<std::function<void(const std::string&)> >("on_error");
-            if (!callback) {
+            if (!callback || !*callback) {
                 diagnostics.add(ConfigurationErrorCode::InstantiationFailed,
                                 "binding.on_error",
-                                "MDBX on_error binding has an incompatible type");
+                                "MDBX on_error binding must be a callable of the expected type");
                 valid = false;
             } else {
                 config.on_error = *callback;
@@ -286,20 +259,18 @@ namespace configuration_runtime_detail {
                                       OtlpHttpLogger::Config& config,
                                       ConfigurationDiagnostics& diagnostics) {
         bool valid = read_otlp_format(logger, config.format, diagnostics);
-        std::uint64_t unsigned_value = 0;
-        std::int64_t signed_value = 0;
         valid = read_string(logger, "host", config.host, diagnostics) && valid;
         valid = read_string(logger, "path", config.path, diagnostics) && valid;
-        if (read_unsigned(logger, "max_queue_size", unsigned_value, diagnostics)) config.max_queue_size = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_unsigned(logger, "max_batch_size", unsigned_value, diagnostics)) config.max_batch_size = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_unsigned(logger, "max_in_flight_requests", unsigned_value, diagnostics)) config.max_in_flight_requests = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_signed(logger, "export_interval_ms", signed_value, diagnostics)) config.export_interval_ms = static_cast<int>(signed_value); else valid = false;
-        if (read_signed(logger, "request_timeout_sec", signed_value, diagnostics)) config.request_timeout_sec = static_cast<int>(signed_value); else valid = false;
-        if (read_signed(logger, "retry_attempts", signed_value, diagnostics)) config.retry_attempts = static_cast<long>(signed_value); else valid = false;
-        if (read_signed(logger, "retry_delay_ms", signed_value, diagnostics)) config.retry_delay_ms = static_cast<long>(signed_value); else valid = false;
-        if (read_unsigned(logger, "max_payload_bytes", unsigned_value, diagnostics)) config.max_payload_bytes = static_cast<std::size_t>(unsigned_value); else valid = false;
+        valid = read_integer(logger, "max_queue_size", config.max_queue_size, diagnostics) && valid;
+        valid = read_integer(logger, "max_batch_size", config.max_batch_size, diagnostics) && valid;
+        valid = read_integer(logger, "max_in_flight_requests", config.max_in_flight_requests, diagnostics) && valid;
+        valid = read_integer(logger, "export_interval_ms", config.export_interval_ms, diagnostics) && valid;
+        valid = read_integer(logger, "request_timeout_sec", config.request_timeout_sec, diagnostics) && valid;
+        valid = read_integer(logger, "retry_attempts", config.retry_attempts, diagnostics) && valid;
+        valid = read_integer(logger, "retry_delay_ms", config.retry_delay_ms, diagnostics) && valid;
+        valid = read_integer(logger, "max_payload_bytes", config.max_payload_bytes, diagnostics) && valid;
         valid = read_otlp_compression(logger, config.compression, diagnostics) && valid;
-        if (read_signed(logger, "compression_level", signed_value, diagnostics)) config.compression_level = static_cast<int>(signed_value); else valid = false;
+        valid = read_integer(logger, "compression_level", config.compression_level, diagnostics) && valid;
         valid = read_bool(logger, "drop_on_overflow", config.drop_on_overflow, diagnostics) && valid;
         valid = read_bool(logger, "async", config.async, diagnostics) && valid;
         valid = read_bool(logger, "cancel_on_shutdown", config.cancel_on_shutdown, diagnostics) && valid;
@@ -311,15 +282,14 @@ namespace configuration_runtime_detail {
                                          OtlpPayloadLogger::Config& config,
                                          ConfigurationDiagnostics& diagnostics) {
         bool valid = read_otlp_format(logger, config.format, diagnostics);
-        std::uint64_t unsigned_value = 0;
         valid = read_bool(logger, "async", config.async, diagnostics) && valid;
-        if (read_unsigned(logger, "max_payload_bytes", unsigned_value, diagnostics)) config.max_payload_bytes = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_unsigned(logger, "max_batch_size", unsigned_value, diagnostics)) config.max_batch_size = static_cast<std::size_t>(unsigned_value); else valid = false;
-        if (read_unsigned(logger, "max_queue_size", unsigned_value, diagnostics)) config.max_queue_size = static_cast<std::size_t>(unsigned_value); else valid = false;
+        valid = read_integer(logger, "max_payload_bytes", config.max_payload_bytes, diagnostics) && valid;
+        valid = read_integer(logger, "max_batch_size", config.max_batch_size, diagnostics) && valid;
+        valid = read_integer(logger, "max_queue_size", config.max_queue_size, diagnostics) && valid;
         valid = read_bool(logger, "drop_on_overflow", config.drop_on_overflow, diagnostics) && valid;
-        if (read_unsigned(logger, "export_interval_ms", unsigned_value, diagnostics)) config.export_interval_ms = static_cast<unsigned>(unsigned_value); else valid = false;
+        valid = read_integer(logger, "export_interval_ms", config.export_interval_ms, diagnostics) && valid;
         std::shared_ptr<std::function<void(std::string)>> callback = bindings.get<std::function<void(std::string)>>("on_payload");
-        if (!callback) {
+        if (!callback || !*callback) {
             diagnostics.add(ConfigurationErrorCode::MissingProgrammaticBinding,
                             "binding.on_payload",
                             "OTLP payload factory requires on_payload");
@@ -384,6 +354,7 @@ namespace configuration_runtime_detail {
             const ConfigurationMaterializedLogger& logger,
             const ConfigurationBindingSet& bindings,
             ConfigurationDiagnostics& diagnostics) const override {
+            (void)bindings; // Only optional backends consume programmatic bindings.
             try {
                 if (logger.type == "file") {
                     FileLogger::Config config;
@@ -423,10 +394,9 @@ namespace configuration_runtime_detail {
                 if (logger.type == "prometheus_http") {
                     PrometheusHttpServerLogger::Config config;
                     if (!configuration_runtime_detail::read_prometheus_format(logger, config.format, diagnostics)) return std::shared_ptr<ILogger>();
-                    std::uint64_t unsigned_value = 0;
                     bool valid = true;
                     valid = configuration_runtime_detail::read_string(logger, "address", config.address, diagnostics) && valid;
-                    if (configuration_runtime_detail::read_unsigned(logger, "port", unsigned_value, diagnostics)) config.port = static_cast<unsigned short>(unsigned_value); else valid = false;
+                    valid = configuration_runtime_detail::read_integer(logger, "port", config.port, diagnostics) && valid;
                     valid = configuration_runtime_detail::read_string(logger, "path", config.path, diagnostics) && valid;
                     valid = configuration_runtime_detail::read_string(logger, "health_path", config.health_path, diagnostics) && valid;
                     valid = configuration_runtime_detail::read_bool(logger, "enable_health_endpoint", config.enable_health_endpoint, diagnostics) && valid;
@@ -442,7 +412,7 @@ namespace configuration_runtime_detail {
                     valid = configuration_runtime_detail::read_bool(logger, "emit_on_log", config.emit_on_log, diagnostics) && valid;
                     valid = configuration_runtime_detail::read_bool(logger, "emit_on_wait", config.emit_on_wait, diagnostics) && valid;
                     std::shared_ptr<std::function<void(std::string)>> callback = bindings.get<std::function<void(std::string)>>("on_payload");
-                    if (!callback) {
+                    if (!callback || !*callback) {
                         diagnostics.add(ConfigurationErrorCode::MissingProgrammaticBinding,
                                         "binding.on_payload",
                                         "Prometheus payload factory requires on_payload");

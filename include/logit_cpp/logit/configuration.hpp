@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <map>
 #include <memory>
 #include <string>
@@ -218,6 +219,27 @@ namespace logit {
     };
 
     typedef std::map<std::string, ConfigurationValue> ConfigurationFieldMap;
+
+    namespace configuration_detail {
+        // The schema and runtime factory share the same lossless conversion.
+        template<typename T>
+        bool read_integer(const ConfigurationValue& field, T& result) {
+            static_assert(std::numeric_limits<T>::is_integer, "Integer target required");
+            if (std::numeric_limits<T>::is_signed) {
+                std::int64_t value = 0;
+                if (!field.get_signed(value) ||
+                    value < static_cast<std::int64_t>((std::numeric_limits<T>::min)()) ||
+                    value > static_cast<std::int64_t>((std::numeric_limits<T>::max)())) return false;
+                result = static_cast<T>(value);
+            } else {
+                std::uint64_t value = 0;
+                if (!field.get_unsigned(value) ||
+                    value > static_cast<std::uint64_t>((std::numeric_limits<T>::max)())) return false;
+                result = static_cast<T>(value);
+            }
+            return true;
+        }
+    } // namespace configuration_detail
 
     /// \struct ConfigurationFormatterSpec
     /// \brief Data-only formatter settings in the semantic model.

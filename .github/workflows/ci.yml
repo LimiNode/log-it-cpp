@@ -259,7 +259,7 @@ jobs:
       - name: Build MDBX
         run: cmake --build build-mdbx --parallel 2
       - name: Test MDBX
-        run: ctest --test-dir build-mdbx --output-on-failure -R '^mdbx_logger_.*test$'
+        run: ctest --test-dir build-mdbx --output-on-failure -R '^(mdbx_logger_.*test|configuration_contract_test)$'
       - name: Upload logs
         if: failure()
         uses: actions/upload-artifact@v4
@@ -299,13 +299,18 @@ jobs:
       - name: Build OTLP tests
         run: cmake --build build-otlp --parallel 2
       - name: Run OTLP tests
-        run: ctest --test-dir build-otlp --output-on-failure -R '^otlp_'
+        run: ctest --test-dir build-otlp --output-on-failure -R '^(otlp_|configuration_contract_test$)'
       - name: Run compressed file reader tests
         run: >-
           ctest --test-dir build-otlp
           --output-on-failure
           --timeout 10
-          -R '^file_logger_(gzip_compression|truncated_gzip|zstd_compression)_test$'
+          -R '^file_logger_(gzip_compression|external_cmd_compression|truncated_gzip|zstd_compression|rotation_history)_test$'
+      - name: Validate telemetry configuration without compression codecs
+        run: |
+          cmake -S . -B build-otlp -DLOGIT_WITH_GZIP=OFF -DLOGIT_WITH_ZSTD=OFF -DLOGIT_WITH_PROMETHEUS_SERVER=ON
+          cmake --build build-otlp --target configuration_contract_test
+          ctest --test-dir build-otlp --output-on-failure -R '^configuration_contract_test$'
       - name: Upload OTLP logs
         if: failure()
         uses: actions/upload-artifact@v4

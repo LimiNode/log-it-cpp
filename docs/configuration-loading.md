@@ -74,6 +74,17 @@ defaults, and feature availability may be diagnosed by
 floating-point values are rejected because schema v1 has only signed and
 unsigned integer numeric values.
 
+Built-in materialization checks integer ranges against each destination C++
+field before narrowing. For example, `max_rotated_files: 4294967297` is invalid,
+not a limit of one. File retention days must be nonnegative. Asynchronous OTLP
+HTTP and payload backends require positive `max_batch_size` and `max_queue_size`.
+Unavailable gzip or zstd codecs are reported at the file, OTLP HTTP or MDBX
+compression field. Diagnostics include the logger index and field path.
+
+At runtime, OTLP and Prometheus payload backends require a callable
+`on_payload`. The MDBX `on_error` binding is optional but must be callable
+when supplied. A pointer to an empty `std::function` is not a valid binding.
+
 Call `materialize_configuration()` and `instantiate_configuration()` explicitly
 for the later phases. The frontend does not read files, apply frontend-specific
 defaults, resolve callbacks, or construct loggers. `instantiate_configuration()`
