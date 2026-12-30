@@ -107,6 +107,9 @@ mutate the stopped singleton worker.
 
 * Exactly one consumer thread executes tasks, so work is processed in the order
   accepted by the consumer.
+* Exceptions from a task body do not escape the executor. The worker counts
+  the task as completed, not dropped, and proceeds to the next task. A
+  completed wait is not a guarantee of successful I/O or a retry.
 * When the ring build is enabled, `DropNewest` and `DropOldest` both drop the
   incoming task; accepted tasks keep their order.
 * `wait()` advances a completion frontier until every submission visible at
@@ -122,11 +125,16 @@ mutate the stopped singleton worker.
 
 ## 5. Singleton and lifetime management
 
-`TaskExecutor::get_instance()` intentionally stores the singleton inside a
-`static TaskExecutor* instance = new TaskExecutor();`. This lets the executor
-outlive static destructors inside logger components. Applications may call
+Native `TaskExecutor::get_instance()` constructs the singleton once in aligned
+static storage. This respects the ring's alignment even before C++17 without
+registering an executor destructor. The executor outlives static destructors
+inside logger components. Applications may call
 `shutdown()` explicitly (for example during test teardown), but the singleton
 remains valid until the process terminates.
+
+The public `Logger` registers a shutdown hook. Tests or internal tools that
+use the native executor directly without the registry must call `shutdown()`
+before exit to join the worker.
 
 Logger backends with `Config::use_dedicated_executor=true` own a
 `SingleThreadExecutor` instead of using this singleton. Native builds create one

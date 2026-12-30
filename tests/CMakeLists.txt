@@ -96,6 +96,7 @@ else()
         runtime_log_level_test.cpp
         scope_timer_test.cpp
         single_thread_executor_test.cpp
+        task_executor_exception_test.cpp
         task_executor_resize_race_test.cpp
         task_executor_wait_barrier_test.cpp
         unique_file_logger_drop_test.cpp
@@ -163,7 +164,8 @@ else()
            test_name STREQUAL "unique_file_logger_drop_test")
             set_tests_properties(${test_name} PROPERTIES TIMEOUT 40 LABELS "tsan")
         endif()
-        if(test_name STREQUAL "task_executor_wait_barrier_test")
+        if(test_name STREQUAL "task_executor_wait_barrier_test" OR
+           test_name STREQUAL "task_executor_exception_test")
             set_tests_properties(${test_name} PROPERTIES TIMEOUT 30)
         endif()
         if(LOGIT_WITH_OTLP AND test_name MATCHES "^otlp_http_logger_(integration|callback|gzip|zstd)_test$")
@@ -214,6 +216,19 @@ else()
         set_tests_properties(configuration_registration_${order} PROPERTIES TIMEOUT 30)
     endforeach()
     set_tests_properties(configuration_registration_test PROPERTIES TIMEOUT 30)
+    set_tests_properties(configuration_contract_test PROPERTIES TIMEOUT 60)
+
+    if(LOGIT_USE_MPSC_RING)
+        add_executable(task_executor_exception_deque_test task_executor_exception_test.cpp)
+        target_link_libraries(task_executor_exception_deque_test PRIVATE log-it-cpp)
+        if(MSVC)
+            target_compile_options(task_executor_exception_deque_test PRIVATE /ULOGIT_USE_MPSC_RING)
+        else()
+            target_compile_options(task_executor_exception_deque_test PRIVATE -ULOGIT_USE_MPSC_RING)
+        endif()
+        add_test(NAME task_executor_exception_deque_test COMMAND task_executor_exception_deque_test)
+        set_tests_properties(task_executor_exception_deque_test PROPERTIES TIMEOUT 30)
+    endif()
 
     add_executable(logger_dispatch_concurrent_test logger_dispatch_capability_test.cpp)
     target_compile_features(logger_dispatch_concurrent_test PRIVATE cxx_std_11)

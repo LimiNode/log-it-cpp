@@ -8,6 +8,7 @@
 
 #include <functional>
 #include <atomic>
+#include <new>
 #if defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
   #include <deque>
   #include <mutex>
@@ -32,6 +33,16 @@
 #include "QueuePolicy.hpp"
 
 namespace logit { namespace detail {
+
+    // Keep exception handling outside the queue locks. Both worker variants
+    // must reach their normal completion accounting even when a sink throws.
+    inline void invoke_executor_task(std::function<void()>& task) {
+        try {
+            task();
+        } catch (...) {
+            // Match SingleThreadExecutor. A failed invocation is not a queue drop.
+        }
+    }
 
 #   if defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
     
@@ -155,7 +166,7 @@ namespace logit { namespace detail {
                     task = std::move(m_tasks.front());
                     m_tasks.pop_front();
                 }
-                task();
+                invoke_executor_task(task);
             }
         }
     };
@@ -175,7 +186,10 @@ namespace logit { namespace detail {
         /// logger destructors so logging remains available during process
         /// shutdown.
         static TaskExecutor& get_instance() {
-            static TaskExecutor* instance = new TaskExecutor();
+            // C++11 new need not honor the ring's extended alignment. Static
+            // storage supplies it without registering a destructor at exit.
+            alignas(TaskExecutor) static unsigned char storage[sizeof(TaskExecutor)];
+            static TaskExecutor* instance = ::new (storage) TaskExecutor();
             return *instance;
         }
 
@@ -467,7 +481,7 @@ namespace logit { namespace detail {
                 lock.unlock();
                 m_queue_condition.notify_one();
     
-                task();
+                invoke_executor_task(task);
     
                 lock.lock();
                 m_active_tasks.fetch_sub(1, std::memory_order_relaxed);
@@ -494,7 +508,7 @@ namespace logit { namespace detail {
 
                     drained_any = true;
     
-                    task();
+                    invoke_executor_task(task);
 
                     complete_task_();
     
@@ -598,7 +612,9 @@ namespace logit { namespace detail {
               m_dropped_tasks(0),
               m_active_tasks(0)
     #else
-            : m_resizing(false),
+            : m_submitted_tasks(0),
+              m_completed_tasks(0),
+              m_resizing(false),
               m_active_producers(0),
               m_worker_thread(),
               m_stop_flag(false),
@@ -606,8 +622,6 @@ namespace logit { namespace detail {
               m_overflow_policy(QueuePolicy::Block),
               m_dropped_tasks(0),
               m_active_tasks(0),
-              m_submitted_tasks(0),
-              m_completed_tasks(0),
               m_mpsc_queue(m_default_ring_cap)
     #endif
         {

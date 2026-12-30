@@ -473,6 +473,13 @@ jobs:
       - name: Test (asan-ubsan)
         if: matrix.suite == 'asan-ubsan'
         run: ctest --test-dir build --output-on-failure
+      - name: Check C++11 MPSC executor alignment
+        if: matrix.suite == 'asan-ubsan'
+        run: |
+          g++ -std=c++11 -pthread -DLOGIT_USE_MPSC_RING=1 -fsanitize=alignment -fno-sanitize-recover=alignment \
+            -Iinclude/logit_cpp -Iexternal/time-shield-cpp/include tests/task_executor_exception_test.cpp \
+            -o build/executor-alignment
+          timeout 30s ./build/executor-alignment
 
       - name: Configure (tsan)
         if: matrix.suite == 'tsan'
