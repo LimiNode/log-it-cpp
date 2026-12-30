@@ -1,13 +1,13 @@
 #include <logit.hpp>
 #if defined(LOGIT_HAS_ZLIB)
 #include <zlib.h>
+#include <chrono>
 #include <string>
-#include <cstdlib>
 
 int main() {
-    std::system("rm -rf gzip_test");
     logit::FileLogger::Config cfg;
-    cfg.directory = "gzip_test";
+    cfg.directory = "gzip_test_" + std::to_string(
+        std::chrono::steady_clock::now().time_since_epoch().count());
     cfg.compress = logit::CompressType::GZIP;
     cfg.max_file_size_bytes = 20;
     cfg.compress_async = false;

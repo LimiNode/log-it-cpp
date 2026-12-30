@@ -85,6 +85,15 @@ int main() {
             if (valid.ok && valid.content == payload &&
                 read_binary_file(compressed_path, compressed_bytes) &&
                 compressed_bytes.size() > 8) {
+                // Concatenated gzip members are one logical file. A bad final
+                // member must never turn into a successful prefix read.
+                compressed_bytes += compressed_bytes;
+                if (!write_binary_file(compressed_path, compressed_bytes)) return 1;
+                const auto both = logger.read_log_file(compressed_path);
+                const auto batch = logger.read_log_files({compressed_path});
+                if (!both.ok || both.content != payload + payload ||
+                    batch.size() != 1 || !batch.front().ok ||
+                    batch.front().content != both.content) return 1;
                 compressed_bytes.resize(compressed_bytes.size() - 8);
                 if (write_binary_file(compressed_path, compressed_bytes)) {
                     const logit::LogFileReadResult truncated =

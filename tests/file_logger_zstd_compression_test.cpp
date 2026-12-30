@@ -4,21 +4,21 @@
 #include <string>
 #include <vector>
 #include <fstream>
-#include <cstdlib>
+#include <chrono>
 
 int main() {
-    std::system("rm -rf zstd_test");
     logit::FileLogger::Config cfg;
-    cfg.directory = "zstd_test";
+    cfg.directory = "zstd_test_" + std::to_string(
+        std::chrono::steady_clock::now().time_since_epoch().count());
     cfg.compress = logit::CompressType::ZSTD;
     cfg.compress_level = 3;
-    cfg.max_file_size_bytes = 20;
+    const std::string msg(ZSTD_CStreamInSize() * 2, 'z');
+    cfg.max_file_size_bytes = msg.size() + 2;
     cfg.compress_async = false;
     logit::Logger::get_instance().add_logger(
         std::unique_ptr<logit::FileLogger>(new logit::FileLogger(cfg)),
         std::unique_ptr<logit::SimpleLogFormatter>(new logit::SimpleLogFormatter("%v")));
 
-    const std::string msg = "0123456789";
     LOGIT_INFO(msg);
     LOGIT_INFO(msg);
     LOGIT_WAIT();
@@ -44,13 +44,18 @@ int main() {
     std::vector<char> compressed(static_cast<size_t>(size));
     if (!in.read(compressed.data(), size)) return 1;
 
-    unsigned long long raw_size = ZSTD_getFrameContentSize(compressed.data(), compressed.size());
-    if (raw_size == ZSTD_CONTENTSIZE_ERROR || raw_size == ZSTD_CONTENTSIZE_UNKNOWN) return 1;
-    std::vector<char> decompressed(static_cast<size_t>(raw_size));
-    size_t ret = ZSTD_decompress(decompressed.data(), raw_size, compressed.data(), compressed.size());
+    in.close();
+    std::vector<char> decompressed(msg.size() + 2);
+    size_t ret = ZSTD_decompress(decompressed.data(), decompressed.size(), compressed.data(), compressed.size());
     if (ZSTD_isError(ret)) return 1;
     std::string out(decompressed.data(), ret);
-    const bool ok = out.find(msg) != std::string::npos;
+    if (out != read.content || out != read_many[0].content) return 1;
+    std::ofstream truncated(rotated.c_str(), std::ios::binary | std::ios::trunc);
+    truncated.write(compressed.data(), size - 1);
+    truncated.close();
+    if (!truncated) return 1;
+    const auto bad = LOGIT_READ_LOG_FILE(0, rotated);
+    const bool ok = !bad.ok && bad.content.empty();
     LOGIT_SHUTDOWN();
     return ok ? 0 : 1;
 }

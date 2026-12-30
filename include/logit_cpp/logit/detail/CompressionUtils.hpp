@@ -6,6 +6,8 @@
 /// \brief Shared gzip/zstd compression helpers used by OTLP and MDBX backends.
 
 #include <cstddef>
+#include <memory>
+#include <vector>
 #include <string>
 
 #if defined(LOGIT_HAS_ZLIB)
@@ -80,55 +82,40 @@ inline bool compress_string_gzip(const std::string& input, std::string& output, 
 inline bool decompress_string_gzip(const std::string& input, std::string& output) {
     output.clear();
 #if defined(LOGIT_HAS_ZLIB)
-    z_stream zs;
-    zs.zalloc = Z_NULL;
-    zs.zfree = Z_NULL;
-    zs.opaque = Z_NULL;
-    zs.next_in = reinterpret_cast<Bytef*>(const_cast<char*>(input.data()));
-    zs.avail_in = static_cast<uInt>(input.size());
-    zs.next_out = Z_NULL;
-    zs.avail_out = 0;
+    z_stream zs = {};
+    if (inflateInit2(&zs, 15 + 32) != Z_OK) return false;
+    struct EndInflate {
+        z_stream* stream;
+        ~EndInflate() { inflateEnd(stream); }
+    } guard{&zs};
 
-    int window_bits = 15 + 32; // automatic header detection (gzip/zlib)
-    if (inflateInit2(&zs, window_bits) != Z_OK) {
-        return false;
-    }
-
-    int ret = Z_OK;
+    std::string decoded;
+    unsigned char buffer[32768];
     std::size_t offset = 0;
-    const std::size_t buf_size = 32768;
-
-    do {
-        output.resize(offset + buf_size);
-        zs.next_out = reinterpret_cast<Bytef*>(&output[offset]);
-        zs.avail_out = static_cast<uInt>(buf_size);
-
-        const uInt previous_avail_in = zs.avail_in;
-        const uLong previous_total_out = zs.total_out;
-        ret = inflate(&zs, Z_NO_FLUSH);
-
-        // Only these two results are valid for the loop below.  In particular,
-        // Z_BUF_ERROR means that inflate made no progress (typically because a
-        // compressed stream was truncated after consuming all input).
-        if (ret != Z_OK && ret != Z_STREAM_END) {
-            inflateEnd(&zs);
-            output.clear();
+    for (;;) {
+        if (!zs.avail_in && offset < input.size()) {
+            const std::size_t remaining = input.size() - offset;
+            const std::size_t chunk = remaining < sizeof(buffer) ? remaining : sizeof(buffer);
+            zs.next_in = reinterpret_cast<Bytef*>(const_cast<char*>(input.data() + offset));
+            zs.avail_in = static_cast<uInt>(chunk);
+            offset += chunk;
+        }
+        zs.next_out = buffer;
+        zs.avail_out = sizeof(buffer);
+        const uInt before = zs.avail_in;
+        const int ret = inflate(&zs, Z_NO_FLUSH);
+        if (ret != Z_OK && ret != Z_STREAM_END) return false;
+        const std::size_t produced = sizeof(buffer) - zs.avail_out;
+        decoded.append(reinterpret_cast<const char*>(buffer), produced);
+        if (ret == Z_STREAM_END) {
+            if (!zs.avail_in && offset == input.size()) break;
+            // Keep unconsumed input, but reset checksums for the next member.
+            if (inflateReset(&zs) != Z_OK) return false;
+        } else if (before == zs.avail_in && !produced) {
             return false;
         }
-
-        offset = zs.total_out;
-
-        if (ret == Z_OK &&
-            zs.avail_in == previous_avail_in &&
-            zs.total_out == previous_total_out) {
-            inflateEnd(&zs);
-            output.clear();
-            return false;
-        }
-    } while (ret != Z_STREAM_END);
-
-    output.resize(zs.total_out);
-    inflateEnd(&zs);
+    }
+    output.swap(decoded);
     return true;
 #else
     (void)input; (void)output;
@@ -175,22 +162,22 @@ inline bool compress_string_zstd(const std::string& input, std::string& output, 
 inline bool decompress_string_zstd(const std::string& input, std::string& output) {
     output.clear();
 #if defined(LOGIT_HAS_ZSTD)
-    std::size_t const d_size = ZSTD_getFrameContentSize(input.data(), input.size());
-    if (d_size == ZSTD_CONTENTSIZE_ERROR || d_size == ZSTD_CONTENTSIZE_UNKNOWN) {
-        return false;
-    }
-
-    output.resize(d_size);
-    std::size_t const result = ZSTD_decompress(
-        &output[0], output.size(),
-        input.data(), input.size());
-
-    if (ZSTD_isError(result)) {
-        output.clear();
-        return false;
-    }
-
-    output.resize(result);
+    // The streaming file writer need not advertise a decompressed size.
+    std::unique_ptr<ZSTD_DStream, decltype(&ZSTD_freeDStream)> stream(
+        ZSTD_createDStream(), &ZSTD_freeDStream);
+    if (!stream || ZSTD_isError(ZSTD_initDStream(stream.get()))) return false;
+    ZSTD_inBuffer source = {input.data(), input.size(), 0};
+    std::vector<char> buffer(ZSTD_DStreamOutSize());
+    std::string decoded;
+    std::size_t remaining;
+    do {
+        const std::size_t before = source.pos;
+        ZSTD_outBuffer chunk = {buffer.data(), buffer.size(), 0};
+        remaining = ZSTD_decompressStream(stream.get(), &chunk, &source);
+        if (ZSTD_isError(remaining) || (source.pos == before && !chunk.pos)) return false;
+        decoded.append(buffer.data(), chunk.pos);
+    } while (remaining || source.pos < source.size);
+    output.swap(decoded);
     return true;
 #else
     (void)input; (void)output;
